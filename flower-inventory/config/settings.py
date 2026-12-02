@@ -22,6 +22,9 @@ if not SECRET_KEY:
 
 ALLOWED_HOSTS = [h for h in os.environ.get("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1").split(",") if h]
 CSRF_TRUSTED_ORIGINS = [h for h in os.environ.get("DJANGO_CSRF_TRUSTED_ORIGINS", "").split(",") if h]
+if os.environ.get("CODESPACES") == "true":  # GitHub Codespaces（ブラウザで試す）のとき
+    ALLOWED_HOSTS += [".app.github.dev"]
+    CSRF_TRUSTED_ORIGINS += ["https://*.app.github.dev"]
 
 INSTALLED_APPS = [
     "django.contrib.admin",

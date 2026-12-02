@@ -15,4 +15,4 @@ echo "   店長　　 ユーザー名 tencho / パスワード demo1234"
 echo "   スタッフ ユーザー名 staff  / パスワード demo1234"
 echo " 止めるときは、この画面で Ctrl+C を押します"
 echo "================================================"
-python manage.py runserver 127.0.0.1:8000
+python manage.py runserver "${HOST:-127.0.0.1}:8000"

@@ -1,0 +1,10 @@
+{
+  "name": "お花在庫管理システム（お試し）",
+  "image": "mcr.microsoft.com/devcontainers/python:1-3.12",
+  "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}/flower-inventory",
+  "postAttachCommand": "HOST=0.0.0.0 nohup ./start.sh > /tmp/start.log 2>&1 &",
+  "forwardPorts": [8000],
+  "portsAttributes": {
+    "8000": { "label": "お花在庫管理システム", "onAutoForward": "openBrowser", "visibility": "private" }
+  }
+}
