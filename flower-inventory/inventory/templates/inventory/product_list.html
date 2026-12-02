@@ -2,10 +2,21 @@
 {% block title %}商品｜{{ APP_NAME }}｜{{ COMPANY_NAME }}{% endblock %}
 {% block content %}
 <h1>商品</h1>
-<p class="muted">商品を増やす方法は3つあります。<br>
-① <a href="{% url 'airregi_sync' %}">Airレジ同期</a>でファイルを取り込み、「まだ登録していない商品」から選ぶ（おすすめ）<br>
-② 下のCSVで一括登録・一括更新する<br>
-③ <a href="{% url 'admin:inventory_product_add' %}">1件ずつ登録する</a></p>
+<p class="muted">商品を増やす方法は4つあります。<br>
+① 下の「Airレジの商品一括編集ファイルから登録」で、Airレジの商品をまとめて登録する（おすすめ）<br>
+② <a href="{% url 'airregi_sync' %}">Airレジ同期</a>でファイルを取り込み、「まだ登録していない商品」から選ぶ<br>
+③ 下のCSVで一括登録・一括更新する<br>
+④ <a href="{% url 'admin:inventory_product_add' %}">1件ずつ登録する</a></p>
+
+<div class="card">
+  <h2 style="margin-top:0">Airレジの商品一括編集ファイルから登録</h2>
+  <p class="muted">Airレジのバックオフィス「商品 → 商品一括編集」でダウンロードした .xls ファイルを、そのまま選んでください。<br>
+  新しい商品は追加し、登録済みの商品は商品名とカテゴリをAirレジに合わせます。在庫数は、次の<a href="{% url 'airregi_sync' %}">Airレジ同期</a>でAirレジの在庫数から始まります。</p>
+  <form method="post" action="{% url 'product_airregi_import' %}" enctype="multipart/form-data">{% csrf_token %}
+    <label class="drop"><input type="file" name="file" accept=".xls,application/vnd.ms-excel" required><strong data-filename>.xls ファイルをドラッグ＆ドロップ、またはタップして選ぶ</strong></label>
+    <button class="btn">取り込む</button>
+  </form>
+</div>
 
 <div class="card">
   <h2 style="margin-top:0">CSVで一括登録・更新</h2>

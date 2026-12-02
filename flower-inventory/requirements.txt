@@ -1,3 +1,4 @@
 Django>=5.2,<6
 whitenoise>=6.7
 gunicorn>=22
+xlrd>=2.0

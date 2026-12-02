@@ -23,4 +23,5 @@ urlpatterns = [
     path("products/", views.product_list, name="product_list"),
     path("products/csv/", views.product_csv_template, name="product_csv_template"),
     path("products/csv/import/", views.product_csv_import, name="product_csv_import"),
+    path("products/airregi/import/", views.product_airregi_import, name="product_airregi_import"),
 ]

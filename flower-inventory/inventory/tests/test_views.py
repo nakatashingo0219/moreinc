@@ -13,7 +13,7 @@ SAMPLE = Path(__file__).resolve().parents[2] / "samples" / "airregi_stock_sample
 
 class ViewTests(TestCase):
     def setUp(self):
-        call_command("setup_shop", verbosity=0)
+        call_command("setup_shop", sample=True, verbosity=0)
         self.manager = User.objects.create_user("tencho", password="pw123456", is_staff=True, is_superuser=True)
         self.staff = User.objects.create_user("staff", password="pw123456")
         self.front = Location.objects.get(name="店頭")
@@ -69,7 +69,7 @@ class ViewTests(TestCase):
         self.assertContains(r, "まだ登録していない商品（2件）")
         sync = AirregiSync.objects.get()
 
-        self.client.post(reverse("airregi_register", args=[sync.pk]), {"key": ["20101|0"]})
+        self.client.post(reverse("airregi_register", args=[sync.pk]), {"key": ["20101|"]})
         self.assertTrue(Product.objects.filter(code="AR20101").exists())
 
         p = Product.objects.get(code="P002")

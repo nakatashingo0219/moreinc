@@ -196,7 +196,8 @@ def parse(data: bytes, filename: str) -> ParsedFile:
             AirregiRow(
                 line_index=idx,
                 product_id=pid,
-                variation_id=row[COL_VARIATION_ID].strip(),
+                # バリエーションがない商品は「0」。商品一括編集ファイルでは空欄なので、空欄にそろえる
+                variation_id="" if row[COL_VARIATION_ID].strip() == "0" else row[COL_VARIATION_ID].strip(),
                 name=row[COL_NAME].strip(),
                 variation1=row[COL_VAR1].strip(),
                 variation2=row[COL_VAR2].strip(),

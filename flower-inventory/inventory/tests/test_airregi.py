@@ -15,7 +15,7 @@ class ParseTests(SimpleTestCase):
         self.assertEqual(parsed.newline, "\r\n")
         self.assertEqual(len(parsed.items), 22)
         first = parsed.items[0]
-        self.assertEqual(first.key, ("20001", "0"))
+        self.assertEqual(first.key, ("20001", ""))
         self.assertEqual(first.name, "パキラ 3号")
         self.assertEqual(first.code, "P001")
         self.assertEqual(first.current_qty, 6)
@@ -52,7 +52,7 @@ class BuildTests(SimpleTestCase):
     def test_only_three_columns_change(self):
         data = SAMPLE.read_bytes()
         parsed = airregi.parse(data, "stock.csv")
-        out = airregi.build(parsed, {("20002", "0"): airregi.RowUpdate(5, "入荷", "入荷+5")})
+        out = airregi.build(parsed, {("20002", ""): airregi.RowUpdate(5, "入荷", "入荷+5")})
         before = data.decode("cp932").splitlines()
         after = out.decode("cp932").splitlines()
         self.assertEqual(len(before), len(after))
@@ -75,11 +75,11 @@ class BuildTests(SimpleTestCase):
     def test_rejects_out_of_range_and_bad_kind(self):
         parsed = airregi.parse(SAMPLE.read_bytes(), "stock.csv")
         with self.assertRaises(airregi.AirregiCsvError):
-            airregi.build(parsed, {("20001", "0"): airregi.RowUpdate(10_000_000, "入荷", "")})
+            airregi.build(parsed, {("20001", ""): airregi.RowUpdate(10_000_000, "入荷", "")})
         with self.assertRaises(airregi.AirregiCsvError):
-            airregi.build(parsed, {("20001", "0"): airregi.RowUpdate(1, "制作", "")})
+            airregi.build(parsed, {("20001", ""): airregi.RowUpdate(1, "制作", "")})
         with self.assertRaises(airregi.AirregiCsvError):
-            airregi.build(parsed, {("99999", "0"): airregi.RowUpdate(1, "入荷", "")})
+            airregi.build(parsed, {("99999", ""): airregi.RowUpdate(1, "入荷", "")})
 
 
 class MemoTests(SimpleTestCase):

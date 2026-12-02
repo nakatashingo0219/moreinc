@@ -86,7 +86,7 @@ class AirregiSyncTests(Base):
     def test_first_import_links_by_code_and_starts_from_airregi_qty(self):
         sync = self.first_import()
         p = self.p("P001")
-        self.assertEqual(p.airregi_key, ("20001", "0"))
+        self.assertEqual(p.airregi_key, ("20001", ""))
         self.assertEqual(p.airregi_baseline, 6)
         self.assertEqual(qty(p, self.front), 6)
         self.assertEqual(len(sync.summary["unmatched"]), 2)
@@ -164,7 +164,7 @@ class AirregiSyncTests(Base):
 
     def test_register_unmatched(self):
         sync = self.first_import()
-        created = services.register_from_airregi(sync, [("20101", "0"), ("20102", "1")], self.user)
+        created = services.register_from_airregi(sync, [("20101", ""), ("20102", "1")], self.user)
         self.assertEqual([c.code for c in created], ["AR20101", "AR20102-1"])
         rose = Product.objects.get(code="AR20101")
         self.assertEqual(rose.name, "バラ（赤）")

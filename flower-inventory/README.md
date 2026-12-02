@@ -74,7 +74,7 @@ python manage.py runserver
 | `tencho` | `demo1234` | 店長（すべての画面） |
 | `staff` | `demo1234` | スタッフ（Airレジ同期・商品・設定以外） |
 
-**Airレジ同期のお試し**：`tencho` でログインし、「Airレジ同期」で `samples/airregi_stock_sample.csv` を取り込みます。サンプルの20品目が商品コードでひも付き、在庫数が入ります。
+**Airレジ同期のお試し**：`tencho` でログインし、「Airレジ同期」で `samples/airregi_stock_demo.csv` を取り込みます。Airレジに登録済みの30商品（`setup_shop` で登録したもの）に、仮の在庫数が入ります。
 
 同じネットワークのタブレットから試すときは、`python manage.py runserver 0.0.0.0:8000` で起動します。そのうえで、環境変数 `DJANGO_ALLOWED_HOSTS` にパソコンのIPアドレスを加えてください（例：`localhost,127.0.0.1,192.168.1.10`）。
 
@@ -111,7 +111,7 @@ python manage.py migrate
 python manage.py collectstatic --noinput
 ```
 
-保管場所とサンプル20品目を登録します。実際の商品リストが届いている場合は、`--no-products` を付けて保管場所だけを登録し、商品はAirレジ同期またはCSVで登録してください。
+保管場所と、Airレジに登録済みの30商品（要件定義書の付録A）を登録します。Airレジの商品が増えたときは、店長でログインして「商品」→「Airレジの商品一括編集ファイルから登録」で、Airレジからダウンロードした最新の .xls ファイルを取り込んでください。
 
 ```bash
 python manage.py setup_shop
@@ -135,7 +135,7 @@ gunicorn config.wsgi --bind 0.0.0.0:$PORT --workers 2
 
 1. Airレジの「レジ基本設定」で「在庫管理」をオンにする。
 2. このシステムで管理する商品を、Airレジでも「管理対象」にする（在庫管理画面 → 管理対象・在庫通知一括編集）。
-3. Airレジの「商品コード」に、このシステムと同じ商品コード（例 `P001`）を入れておくと、最初の取り込みで自動的にひも付きます。商品コードがなくても、取り込み後に「まだ登録していない商品」から選んで登録できます。
+3. 商品は、Airレジの「商品 → 商品一括編集」でダウンロードした .xls ファイルを、このシステムの「商品」画面で取り込むと、Airレジの商品IDでひも付いて登録されます（`setup_shop` で登録した30商品は最初からひも付いています）。
 
 ### 2.5 バックアップ
 
@@ -174,7 +174,8 @@ sqlite3 /var/data/db.sqlite3 ".backup '/var/backup/db-$(date +%Y%m%d).sqlite3'"
 flower-inventory/
 ├── config/                 Django の設定
 ├── inventory/
-│   ├── airregi.py          Airレジ CSV の読み書き（Django に依存しない）
+│   ├── airregi.py          Airレジ 在庫CSV の読み書き（Django に依存しない）
+│   ├── airregi_products.py Airレジ 商品一括編集ファイル（.xls）の読み込み
 │   ├── services.py         在庫を動かす処理（入出庫・同期・棚卸し・通知）
 │   ├── models.py           データの構造
 │   ├── views.py            画面
@@ -182,7 +183,9 @@ flower-inventory/
 │   ├── static/             CSS・JavaScript
 │   ├── management/commands/setup_shop.py   初期データの登録
 │   └── tests/              自動テスト
-├── samples/airregi_stock_sample.csv        Airレジ CSV のサンプル（仮の20品目、Shift_JIS）
+├── samples/airregi_stock_sample.csv        Airレジ 在庫CSV のサンプル（テスト用の仮の20品目、Shift_JIS）
+├── samples/airregi_stock_demo.csv          Airレジ 在庫CSV のお試し用（実際の30商品、在庫数は仮、Shift_JIS）
+├── samples/airregi_products_sample.xls     Airレジ 商品一括編集ファイルのサンプル（形式は実物どおり、中身は仮）
 └── docs/requirements.md    要件定義書
 ```
 

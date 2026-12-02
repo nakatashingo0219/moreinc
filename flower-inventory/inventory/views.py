@@ -12,7 +12,7 @@ from django.urls import reverse
 from django.utils import timezone
 from django.views.decorators.http import require_POST
 
-from . import airregi, services
+from . import airregi, airregi_products, services
 from .models import AirregiSync, Location, Movement, Product, Stock, Stocktake, StocktakeLine
 
 # 画面から記録できる種類
@@ -515,4 +515,23 @@ def product_csv_import(request):
         messages.error(request, "取り込めませんでした。" + " / ".join(errors[:10]))
     else:
         messages.success(request, f"商品を {created}件 追加、{updated}件 更新しました。")
+    return redirect("product_list")
+
+
+@admin_required
+@require_POST
+def product_airregi_import(request):
+    f = request.FILES.get("file")
+    if not f:
+        messages.error(request, "ファイルを選んでください。")
+        return redirect("product_list")
+    try:
+        result = services.import_airregi_products(f.read())
+    except airregi_products.AirregiProductFileError as e:
+        messages.error(request, str(e))
+        return redirect("product_list")
+    msg = f"Airレジの商品 {result['rows']}件 を読み込み、{result['created']}件 追加、{result['updated']}件 更新しました。"
+    if result["linked"]:
+        msg += "（商品コードでひも付け：" + "、".join(result["linked"]) + "）"
+    messages.success(request, msg)
     return redirect("product_list")

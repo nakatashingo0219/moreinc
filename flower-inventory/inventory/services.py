@@ -10,7 +10,7 @@ from django.db import transaction
 from django.db.models import F, Sum
 from django.utils import timezone
 
-from . import airregi
+from . import airregi, airregi_products
 from .models import (
     AirregiSync,
     AirregiSyncLine,
@@ -276,6 +276,52 @@ def import_airregi(data: bytes, filename: str, user=None, previous_uploaded: boo
     }
     sync.save()
     return sync
+
+
+# 切り花は冷蔵ケースに置く。ほかは基本の場所
+CATEGORY_LOCATION = {"切花": "フラワーキーパー（冷蔵ケース）"}
+
+
+@transaction.atomic
+def import_airregi_products(data: bytes):
+    """Airレジの「商品一括編集」ファイル（.xls）から商品を登録・更新する。
+
+    - すでにひも付いている商品は、商品名とカテゴリだけをAirレジに合わせる
+    - 商品コードが同じでまだひも付いていない商品は、ひも付ける
+    - それ以外は新しく登録する（在庫数は、最初のAirレジ同期でAirレジの在庫数から始まる）
+    """
+    items = airregi_products.parse(data)
+    linked = {p.airregi_key: p for p in Product.objects.exclude(airregi_product_id="")}
+    unlinked_by_code = {p.code: p for p in Product.objects.filter(airregi_product_id="")}
+    locations = {loc.name: loc for loc in Location.objects.all()}
+    default_loc = Location.default()
+    created, updated, linked_now = [], [], []
+    for item in items:
+        name = item.display_name
+        product = linked.get(item.key)
+        if product is None and item.code and item.code in unlinked_by_code:
+            product = unlinked_by_code.pop(item.code)
+            product.airregi_product_id, product.airregi_variation_id = item.key
+            product.airregi_baseline = None
+            linked_now.append(name)
+        if product is not None:
+            product.name, product.category = name, item.category
+            product.save()
+            updated.append(product)
+            continue
+        base = item.code or f"AR{item.product_id}" + (f"-{item.variation_id}" if item.variation_id else "")
+        product = Product.objects.create(
+            code=_unique_code(base),
+            name=name,
+            category=item.category,
+            default_location=locations.get(CATEGORY_LOCATION.get(item.category, "")) or default_loc,
+            is_active=item.visible,
+            memo=item.memo,
+            airregi_product_id=item.product_id,
+            airregi_variation_id=item.variation_id,
+        )
+        created.append(product)
+    return {"rows": len(items), "created": len(created), "updated": len(updated), "linked": linked_now}
 
 
 @transaction.atomic
