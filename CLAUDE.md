@@ -8,10 +8,10 @@
 ## プロジェクト：お花在庫管理システム（flower-inventory/）
 株式会社きむらフローリスト（店舗型の生花店。正式な商号はひらがな）向けの在庫管理システム。Python 3.12+ / Django 5.2 / SQLite。
 
-- 要件定義書：`flower-inventory/docs/requirements.md`（v0.4）
+- 要件定義書：`flower-inventory/docs/requirements.md`（v0.5）
 - セットアップ・使い方・Airレジ連携の仕組み：`flower-inventory/README.md`
 - テスト：`cd flower-inventory && python manage.py test inventory`（39件）
-- 動作確認：`python manage.py setup_shop --demo-users` で tencho / staff（パスワード demo1234）を作れる
+- お試し起動：`flower-inventory/start.sh`（Windowsは start.bat）で、ログインできる状態まで一気に起動する。または `python manage.py setup_shop --demo-users` で tencho / staff（パスワード demo1234）を作れる
 
 ### 決まっていること
 - 数量だけを管理する（価格は持たない）。アレンジ・花束の構成管理は保留。
