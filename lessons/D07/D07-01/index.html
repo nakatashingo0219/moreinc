@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>D07-01 目的設定と予算の決め方｜Google広告×AI 進め方編</title>
+<style>
+/* 仮デザイン。共通テンプレート確定後は、この <style> を差し替える */
+:root{--ink:#1f2933;--sub:#5b6775;--line:#dde3ea;--bg:#f5f7f9;--card:#fff;--ac:#1d5fd1;--soft:#eaf1fc;--warn:#fff6e0;--ng:#b42318;--ok:#067647}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",Meiryo,sans-serif;line-height:1.8}
+main{max-width:760px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.6rem;line-height:1.4;margin:.2em 0}
+h2{font-size:1.2rem;margin:40px 0 12px;padding-left:10px;border-left:5px solid var(--ac);line-height:1.4}
+h3{font-size:1rem;margin:20px 0 6px}
+.meta{color:var(--sub);font-size:.85rem}
+.card,.field-note,.warn{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:12px 0}
+.field-note{background:var(--soft);border-color:#bcd2f5}
+.field-note b:first-child,.warn b:first-child{display:block}
+.warn{background:var(--warn);border-color:#f0d58c}
+.flow{display:grid;gap:8px;grid-template-columns:repeat(4,1fr);padding:0;list-style:none}
+.flow li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:.9rem;text-align:center}
+.flow span{display:block;color:var(--ac);font-weight:700}
+.table-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:var(--card);font-size:.9rem}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft)}
+td.num{text-align:right;white-space:nowrap}
+.formula{background:var(--card);border:1px dashed var(--ac);border-radius:10px;padding:12px 16px;font-weight:700}
+.calc{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.calc label{font-size:.85rem;color:var(--sub);display:block}
+input[type=number]{width:100%;font-size:1rem;padding:8px;border:1px solid var(--line);border-radius:8px}
+.result{margin-top:12px}
+pre{white-space:pre-wrap;background:#14202e;color:#eef3f8;border-radius:10px;padding:14px;font-size:.85rem}
+button{font:inherit;background:var(--ac);color:#fff;border:0;border-radius:8px;padding:8px 18px;cursor:pointer}
+fieldset{border:1px solid var(--line);border-radius:10px;background:var(--card);margin:12px 0;padding:10px 16px}
+fieldset label{display:block;padding:3px 0}
+.answer{display:none;margin:6px 0 0;font-size:.9rem}
+.answer.ok{display:block;color:var(--ok)}
+.answer.ng{display:block;color:var(--ng)}
+summary{cursor:pointer;font-weight:700}
+@media(max-width:600px){.flow,.calc{grid-template-columns:1fr 1fr}}
+@media(max-width:420px){.calc{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+
+<header class="lesson-header">
+  <p class="meta">D07 Google広告×AI 進め方編 ／ D07-01 ／ v1（たたき台） ／ 学習時間の目安 10分</p>
+  <h1>目的設定と予算の決め方</h1>
+  <p>広告の管理画面を開く前に、「何のために出すのか」と「いくらまでなら出せるのか」を数字で決めます。</p>
+</header>
+
+<section class="lesson-goals card">
+  <b>このレッスンを終えると、できること</b>
+  <ul>
+    <li>自社の現状の数字を整理できる</li>
+    <li>広告の目的を、数字の目標にできる</li>
+    <li>利益とROIから予算の案を作り、出すかどうかを判断できる</li>
+  </ul>
+</section>
+
+<ol class="lesson-flow flow">
+  <li><span>STEP 1</span>現状を把握する</li>
+  <li><span>STEP 2</span>目的を決める</li>
+  <li><span>STEP 3</span>利益とROIを試算する</li>
+  <li><span>STEP 4</span>予算を決める</li>
+</ol>
+
+<h2>STEP 1　まず、自社の現状を数字で把握する</h2>
+<div class="lesson-field-note field-note">
+  <b>現場のポイント：つまずきやすいのは「目的の前」</b>
+  初めて広告を出すときは、売上目標や今の数字を把握できていないことがよくあります。現状が分からないと、予算も決められません。
+</div>
+<p>次の数字を書き出します。正確な値がなければ、直近3か月の平均など、概算で始めます。</p>
+<div class="table-wrap"><table>
+  <tr><th>調べる数字</th><th>意味</th></tr>
+  <tr><td>月の売上・件数</td><td>今の実力。目標との差を知る出発点</td></tr>
+  <tr><td>客単価</td><td>1回の購入・契約の金額</td></tr>
+  <tr><td>粗利（1件あたり）</td><td>客単価から、原価・送料・手数料などを引いた残り</td></tr>
+  <tr><td>成約率</td><td>問い合わせのうち、契約になる割合（通販で直接買われるなら不要）</td></tr>
+  <tr><td>今の集客経路</td><td>紹介、SNS、検索、チラシなど。どこから何件来ているか</td></tr>
+</table></div>
+
+<h2>STEP 2　目的を決め、数字の目標にする</h2>
+<p>「認知を広げたい」「売上を上げたい」だけでは、結果を判断できません。<b>何を・いつまでに・いくつ</b>の形にします。</p>
+<div class="table-wrap"><table>
+  <tr><th>Google広告の目標</th><th>向いている場面</th><th>数字の目標の例</th></tr>
+  <tr><td>販売促進</td><td>通販や予約で、直接売りたい</td><td>月10件の注文</td></tr>
+  <tr><td>見込み顧客の獲得</td><td>問い合わせや登録を増やしたい</td><td>月8件の問い合わせ</td></tr>
+  <tr><td>ウェブサイトのトラフィック</td><td>まずサイトを見てもらいたい</td><td>月300回の訪問</td></tr>
+</table></div>
+<p class="meta">このほかにも目標があり、キャンペーンの種類で選べるものが変わります（D07-03で扱います）。</p>
+<p>売れた件数や問い合わせ数を測るには「コンバージョン計測」の設定が必要です（D07-02で扱います）。</p>
+
+<h2>STEP 3　利益とROIを試算する</h2>
+<div class="lesson-field-note field-note">
+  <b>現場のポイント：一番大事なのはROI（投資回収率）</b>
+  少額で始める場合こそ、先に商品の利益を把握します。そのうえで、少額の中でどう販売して利益を出すかを試算し、期待値を出してから予算を決めます。
+</div>
+<p class="formula">ROI（％）＝（広告から得た粗利 − 広告費）÷ 広告費 × 100</p>
+<p>ROIが0％なら、広告費をちょうど回収した状態です。売上ではなく<b>粗利</b>で計算します。</p>
+<p>期待値は、次の順に計算します。</p>
+<ol>
+  <li>クリック数 ＝ 広告費 ÷ クリック単価</li>
+  <li>注文数 ＝ クリック数 × 購入率（問い合わせ型は、さらに × 成約率）</li>
+  <li>粗利 ＝ 注文数 × 1件あたりの粗利</li>
+</ol>
+<div class="warn"><b>注意</b>クリック単価と購入率は、始める前は仮の値です。クリック単価はGoogle広告の「キーワード プランナー」の予測が参考になります（利用にはアカウントと支払い情報の設定が必要です）。予測は見積もりで、成果を保証するものではありません。</div>
+
+<h3>サンプル：架空の焼き菓子通販「こむぎ工房」</h3>
+<p>客単価4,000円、原価・送料などが1,600円、<b>粗利2,400円</b>。広告費は月30,000円で考えます。</p>
+<div class="table-wrap"><table>
+  <tr><th>見込み</th><th>クリック単価</th><th>購入率</th><th>注文数</th><th>粗利</th><th>ROI</th></tr>
+  <tr><td>低め</td><td class="num">80円</td><td class="num">1%</td><td class="num">約3.8件</td><td class="num">9,000円</td><td class="num">−70%</td></tr>
+  <tr><td>標準</td><td class="num">60円</td><td class="num">2%</td><td class="num">10件</td><td class="num">24,000円</td><td class="num">−20%</td></tr>
+  <tr><td>高め</td><td class="num">50円</td><td class="num">3%</td><td class="num">18件</td><td class="num">43,200円</td><td class="num">＋44%</td></tr>
+</table></div>
+<p>標準の見込みでは赤字です。このまま出すのではなく、売り方を見直します。たとえば詰め合わせ（客単価6,000円・粗利3,600円）にして、購入率が同じ2%なら、粗利36,000円でROIは<b>＋20%</b>です。</p>
+
+<h3>自社の数字で試算する</h3>
+<div class="lesson-calculator card">
+  <div class="calc">
+    <div><label for="budget">月の広告費（円）</label><input id="budget" type="number" min="0" value="30000"></div>
+    <div><label for="profit">1件あたりの粗利（円）</label><input id="profit" type="number" min="0" value="2400"></div>
+    <div><label for="cpc">クリック単価（円）</label><input id="cpc" type="number" min="1" value="60"></div>
+    <div><label for="cvr">購入率・問い合わせ率（%）</label><input id="cvr" type="number" min="0" step="0.1" value="2"></div>
+    <div><label for="close">成約率（%）直接販売は100</label><input id="close" type="number" min="0" max="100" value="100"></div>
+  </div>
+  <div class="result" id="result" aria-live="polite"></div>
+</div>
+
+<h2>STEP 4　予算を決め、出すかどうかを判断する</h2>
+<p>Google広告では「1日の平均予算」を設定します。月の予算を30.4で割ると目安になります。</p>
+<p class="formula">月30,000円 ÷ 30.4 ＝ 1日あたり約987円</p>
+<div class="warn"><b>日によって費用は変わります</b>ほとんどのキャンペーンでは、1日の費用は平均予算の最大2倍まで、1か月の費用は平均予算の30.4倍までです。</div>
+<div class="lesson-field-note field-note">
+  <b>現場のポイント：決まっていないなら、まだ出さない</b>
+  現状の把握（STEP 1）と、利益・ROIの試算（STEP 3）ができていない状態では、広告は出さないほうがよいと考えます。
+</div>
+<h3>出す前のチェック</h3>
+<div class="lesson-checklist card">
+  <label><input type="checkbox"> 現状の売上・件数・客単価を書き出した</label><br>
+  <label><input type="checkbox"> 1件あたりの粗利が分かる</label><br>
+  <label><input type="checkbox"> 目的を「何を・いつまでに・いくつ」で言える</label><br>
+  <label><input type="checkbox"> 低め・標準・高めのROIを試算した</label><br>
+  <label><input type="checkbox"> 低めの結果でも、失って困らない金額にしている</label><br>
+  <label><input type="checkbox"> 見直す日（例：2週間後）を決めた</label>
+</div>
+
+<h2>AIに手伝ってもらう</h2>
+<p>数字を置き換えて、AIに貼り付けます。顧客名などの個人情報や、社外秘の情報は入力しないでください。</p>
+<div class="lesson-prompt">
+<pre id="prompt">あなたは中小企業のWeb広告の相談役です。
+次の情報をもとに、Google広告の目的と予算の案を作ってください。
+
+【商品・サービス】
+【客単価】　　　円
+【1件あたりの粗利】　　　円
+【現状の月の件数・売上】
+【目標（何を・いつまでに・いくつ）】
+【想定する月の広告費の上限】　　　円
+
+出力してほしいもの：
+1. 現状と目標の差
+2. 低め・標準・高めの3通りの期待値（クリック単価と購入率は仮定と明記し、計算式も示す）
+3. ROI＝（粗利−広告費）÷広告費 の表
+4. 今は出さないほうがよい理由があれば、その内容
+5. 足りない情報があれば、先に質問する</pre>
+<button type="button" id="copy">指示文をコピー</button>
+</div>
+<p class="meta">AIの計算と仮定は、必ず自分で確かめます。</p>
+
+<h2>実践課題</h2>
+<div class="lesson-task card">
+  <b>架空の会社：整体院「ひだまり」</b>
+  <ul>
+    <li>初回の粗利：5,000円</li>
+    <li>ホームページから問い合わせた人のうち、来院する割合：50%</li>
+    <li>問い合わせ率：3%　／　クリック単価：100円（仮定）</li>
+    <li>月の広告費の候補：30,000円　／　今の新規は月10人</li>
+  </ul>
+  <p>① 目的を「何を・いつまでに・いくつ」で書く　② 初回の粗利でのROIを計算する　③ 出すかどうかを、理由とともに判断する</p>
+  <details><summary>模範解答</summary>
+    <p>① 例：3か月後までに、広告経由の新規来院を月5人にする。</p>
+    <p>② 30,000円÷100円＝300クリック。300×3%＝問い合わせ9件。9×50%＝来院4.5人。粗利22,500円。ROIは（22,500−30,000）÷30,000＝<b>−25%</b>。</p>
+    <p>③ 初回だけでは赤字で、目的の月5人にも届きません。2回目以降の来院でどれだけ回収できるかを確認し、分からなければ、失ってもよい金額で期間を決めて試すか、問い合わせ率の改善を先に行います。</p>
+  </details>
+  <details><summary>評価の基準</summary>
+    <ul>
+      <li>目的に、対象・期限・数がそろっている</li>
+      <li>売上ではなく粗利で計算している</li>
+      <li>成約率（来院する割合）を掛けている</li>
+      <li>判断に、理由と次の行動がある</li>
+    </ul>
+  </details>
+</div>
+
+<h2>確認テスト</h2>
+<form class="lesson-quiz" id="quiz">
+  <fieldset data-answer="1" data-why="現状の数字がないと、目標も予算も決められません。"><legend>Q1. 最初にすることは？</legend>
+    <label><input type="radio" name="q1" value="0"> 広告文を作る</label>
+    <label><input type="radio" name="q1" value="1"> 自社の現状の数字を把握する</label>
+    <label><input type="radio" name="q1" value="2"> 予算を競合に合わせる</label>
+  </fieldset>
+  <fieldset data-answer="2" data-why="（36,000−30,000）÷30,000＝20%です。"><legend>Q2. 広告費30,000円で粗利36,000円。ROIは？</legend>
+    <label><input type="radio" name="q2" value="0"> 120%</label>
+    <label><input type="radio" name="q2" value="1"> 6%</label>
+    <label><input type="radio" name="q2" value="2"> 20%</label>
+  </fieldset>
+  <fieldset data-answer="0" data-why="ほとんどのキャンペーンでは、平均日予算の30.4倍が1か月の上限です。"><legend>Q3. 1日の平均予算が1,000円のとき、1か月の費用の上限は（ほとんどのキャンペーンで）？</legend>
+    <label><input type="radio" name="q3" value="0"> 30,400円</label>
+    <label><input type="radio" name="q3" value="1"> 60,800円</label>
+    <label><input type="radio" name="q3" value="2"> 上限はない</label>
+  </fieldset>
+  <fieldset data-answer="1" data-why="現状把握と試算ができるまでは、出稿を待ちます。"><legend>Q4. 粗利が分からず、目的も決まっていません。どうする？</legend>
+    <label><input type="radio" name="q4" value="0"> 少額ならすぐ出す</label>
+    <label><input type="radio" name="q4" value="1"> まだ出さず、数字を整理する</label>
+    <label><input type="radio" name="q4" value="2"> AIに任せて出す</label>
+  </fieldset>
+  <button type="submit">答え合わせ</button>
+  <p id="score" aria-live="polite"></p>
+</form>
+
+<h2>まとめ</h2>
+<ul class="lesson-summary card">
+  <li>予算より先に、現状の数字を把握する</li>
+  <li>目的は「何を・いつまでに・いくつ」にする</li>
+  <li>ROIは粗利で計算し、幅を持って試算する</li>
+  <li>現状把握と試算ができないうちは、出さない</li>
+</ul>
+
+<footer class="lesson-footer meta">
+  <p>Google広告の仕様の確認日：2026年12月26日。画面や仕様は変わるため、最新の公式ヘルプを確認してください。<br>
+  <a href="https://support.google.com/google-ads/answer/6385083?hl=ja">1日の平均予算について</a> ／
+  <a href="https://support.google.com/google-ads/answer/7450050?hl=ja">キャンペーン目標について</a> ／
+  <a href="https://support.google.com/google-ads/answer/7337243?hl=ja">キーワード プランナーを使う</a></p>
+  <p>本文の会社名と数値は、すべて学習用の架空のものです。</p>
+</footer>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const yen = n => Math.round(n).toLocaleString('ja-JP') + '円';
+function calc(){
+  const [b,p,c,v,s] = ['budget','profit','cpc','cvr','close'].map(i => parseFloat($(i).value));
+  if (![b,p,c,v,s].every(Number.isFinite) || b <= 0 || c <= 0 || p < 0 || v < 0 || s < 0) {
+    $('result').textContent = 'すべての欄に数字を入れてください（広告費とクリック単価は1以上）。'; return;
+  }
+  const orders = b / c * v / 100 * s / 100, gross = orders * p, roi = Math.round((gross - b) / b * 100);
+  const need = p > 0 && s > 0 ? c / (p * s / 100) * 100 : null;
+  $('result').innerHTML = `注文数 約<b>${orders.toFixed(1)}件</b>　粗利 <b>${yen(gross)}</b>　ROI <b style="color:${roi<0?'var(--ng)':'var(--ok)'}">${roi}%</b><br>` +
+    `1日の平均予算の目安：${yen(b/30.4)}` + (need === null ? '' : `<br>赤字にならないために必要な購入率・問い合わせ率：${need.toFixed(1)}%以上`);
+}
+document.querySelectorAll('.lesson-calculator input').forEach(i => i.addEventListener('input', calc));
+calc();
+$('copy').addEventListener('click', async e => {
+  try { await navigator.clipboard.writeText($('prompt').textContent); e.target.textContent = 'コピーしました'; }
+  catch { getSelection().selectAllChildren($('prompt')); e.target.textContent = '選択しました。コピーしてください'; }
+});
+$('quiz').addEventListener('submit', e => {
+  e.preventDefault();
+  let n = 0; const all = [...$('quiz').querySelectorAll('fieldset')];
+  all.forEach(f => {
+    const picked = f.querySelector('input:checked'), ok = picked && picked.value === f.dataset.answer;
+    let a = f.querySelector('.answer');
+    if (!a) { a = document.createElement('p'); f.appendChild(a); }
+    a.className = 'answer ' + (ok ? 'ok' : 'ng');
+    a.textContent = (ok ? '正解。' : picked ? '不正解。' : '未回答です。') + (picked ? f.dataset.why : '');
+    if (ok) n++;
+  });
+  $('score').textContent = `${all.length}問中 ${n}問正解`;
+});
+</script>
+</body>
+</html>
