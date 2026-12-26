@@ -40,12 +40,27 @@ $('quiz').addEventListener('submit', event => {
   $('score').textContent = `${all.length}問中 ${n}問正解`;
 });
 
+// 画像を押すと、大きく表示する(スマホでは横に動かして見る)
+const viewer = document.createElement('dialog');
+viewer.className = 'shot-viewer';
+viewer.innerHTML = '<button type="button">閉じる ×</button><div><img alt=""></div>';
+viewer.addEventListener('click', event => { if (event.target.tagName !== 'IMG') viewer.close(); });
+document.body.append(viewer);
+
 // assets に画像を置くと、「画像を入れる場所」の枠が画像に置き換わる
 document.querySelectorAll('.capture-pending').forEach(box => {
   const small = box.querySelector('small');
   const img = new Image();
   img.alt = box.querySelector('p').textContent;
-  img.style.cssText = 'max-width:100%;height:auto';
-  img.onload = () => box.replaceWith(img);
+  const zoom = document.createElement('button');
+  zoom.type = 'button';
+  zoom.className = 'shot';
+  zoom.append(img);
+  zoom.addEventListener('click', () => {
+    viewer.querySelector('img').src = img.src;
+    viewer.querySelector('img').alt = img.alt;
+    viewer.showModal();
+  });
+  img.onload = () => box.replaceWith(zoom);
   img.src = small.dataset.src || small.textContent;
 });

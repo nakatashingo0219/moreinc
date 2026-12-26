@@ -27,3 +27,13 @@
 .tree div div{margin-top:12px}
 .tree b{display:block;color:var(--navy)}
 .tree small{display:block;font-size:13px;color:var(--muted)}
+/* 実際の画面の画像 */
+.shot{display:block;margin:22px 0;padding:0;border:1px solid var(--border-strong);border-radius:6px;overflow:hidden;background:none;cursor:zoom-in;max-width:100%}
+.shot img{display:block;max-width:100%;max-height:760px;height:auto}
+.shot-viewer{width:min(96vw,1200px);max-width:none;max-height:94vh;padding:12px;border:0;border-radius:8px}
+.shot-viewer button{font:inherit;display:block;margin:0 0 10px auto;padding:8px 14px;border:1px solid var(--border-strong);border-radius:4px;background:#fff;cursor:pointer}
+.shot-viewer div{overflow:auto;max-height:80vh}
+.shot-viewer img{display:block;max-width:none;margin:auto}
+.lesson-section details+.subheading{margin-top:36px}
+.lesson-section .shot+.table-scroll th:first-child{white-space:nowrap}
+.lesson-section ul{padding-left:1.4em}
