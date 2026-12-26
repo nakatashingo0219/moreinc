@@ -18,6 +18,25 @@
 @media(max-width:600px){.lesson--workshop .data-table{min-width:520px}}
 /* 選択式の実習フォーム */
 .calc select{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--border-strong);border-radius:4px;background:#fff;color:#102f46}
+.sorter .answer{min-height:1.6em;margin:4px 0 0;font-size:13px;font-weight:600}
+.sorter .ok{color:#7be0b0}
+.sorter .ng{color:#ffc9c2}
+/* 階層の図(箱の中の箱) */
+.tree{margin:24px 0}
+.tree div{padding:16px 18px;border:1px solid var(--primary);border-radius:8px;background:#087fac12}
+.tree div div{margin-top:12px}
+.tree b{display:block;color:var(--navy)}
+.tree small{display:block;font-size:13px;color:var(--muted)}
+/* 実際の画面の画像 */
+.shot{display:block;margin:22px 0;padding:0;border:1px solid var(--border-strong);border-radius:6px;overflow:hidden;background:none;cursor:zoom-in;max-width:100%}
+.shot img{display:block;max-width:100%;max-height:760px;height:auto}
+.shot-viewer{width:min(96vw,1200px);max-width:none;max-height:94vh;padding:12px;border:0;border-radius:8px}
+.shot-viewer button{font:inherit;display:block;margin:0 0 10px auto;padding:8px 14px;border:1px solid var(--border-strong);border-radius:4px;background:#fff;cursor:pointer}
+.shot-viewer div{overflow:auto;max-height:80vh}
+.shot-viewer img{display:block;max-width:none;margin:auto}
+.lesson-section details+.subheading{margin-top:36px}
+.lesson-section .shot+.table-scroll th:first-child{white-space:nowrap}
+.lesson-section ul{padding-left:1.4em}
 /* 1問ずつ答えが決まる練習問題 */
 .drill{margin:18px 0}
 .drill-item{margin:12px 0;padding:16px 20px;background:#fff;border:1px solid var(--border);border-radius:5px}
@@ -31,3 +50,27 @@
 .drill-options label{display:flex;gap:10px;align-items:baseline;padding:7px 0;cursor:pointer}
 .assignment:has(.drill){display:block}
 .lesson-section p+.subheading{margin-top:36px}
+/* 迷ったときの答えと、流れの図 */
+.ok-note{border-left-color:#067647;background:#eefaf4;color:#102f46}
+.ok-note strong{color:#067647}
+.ok-note ul{margin:8px 0;padding-left:1.4em}
+.flow4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:22px 0}
+.flow3{grid-template-columns:repeat(3,1fr);margin:10px 0 0}
+.flow4>div{padding:16px;border:1px solid var(--primary);border-radius:8px;background:#fff;color:var(--navy);font-weight:600}
+.flow4 b{display:block;color:var(--primary-dark)}
+.flow4 small{display:block;font-weight:400;color:var(--muted)}
+.status-figure{margin:24px 0}
+.status-figure figcaption{font-size:13px;color:var(--muted)}
+@media(max-width:600px){.flow4{grid-template-columns:1fr}}
+.data-table th:first-child,.data-table .nowrap{white-space:nowrap}
+.ok-note+.table-scroll td:first-child{white-space:nowrap}
+/* 検索広告のイメージ図 */
+.ad-figure{margin:24px 0;padding:20px 22px;border:1px dashed var(--border-strong);border-radius:8px;background:#fff}
+.ad-figure>small{display:block;margin-bottom:10px;color:var(--muted)}
+.ad-figure strong{color:var(--navy);font-size:18px}
+.ad-figure p{margin:6px 0}
+.ad-figure .callouts{color:var(--muted);font-size:14px}
+.ad-figure div{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ad-figure span{padding:6px 12px;border:1px solid var(--primary);border-radius:4px;color:var(--primary-dark)}
+@media(max-width:600px){.lesson--reference .data-table:has(th:nth-child(4)){min-width:560px}}
+@media(max-width:600px){.data-table td:first-child{min-width:5.5em}}

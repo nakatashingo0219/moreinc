@@ -1,27 +1,18 @@
 'use strict';
 const $ = id => document.getElementById(id);
-// 数え方は公式ヘルプの考え方(販売は全件、見込み客の獲得は初回のみ)に合わせる
-const ACTIONS = {
-  buy: { name: '注文の完了', count: '全件', why: '1件ごとに売上になるため' },
-  form: { name: 'お問い合わせ・資料請求の送信', count: '初回のみ', why: '同じ人が何回送っても、見込みのお客様は1人のため' },
-  reserve: { name: '予約の完了', count: '初回のみ', why: '新しいお客様の人数を知りたい場合。予約1件ごとに売上を見たいなら「全件」' },
-  tel: { name: '電話番号のタップ', count: '初回のみ', why: '同じ人のかけ直しを、重ねて数えないため' },
-  view: { name: 'ページの閲覧', count: '初回のみ', why: '同じ人が何回見ても、1件とするため' }
-};
-function design() {
-  const key = $('action').value, a = ACTIONS[key], isGoal = $('goal').value === 'yes';
-  const when = key === 'tel' ? '電話番号のリンクがクリックされたとき'
-    : key === 'view' ? '見てほしいページが表示されたとき'
-    : $('thanks').value === 'yes' ? 'サンクスページが表示されたとき'
-    : 'まず、サンクスページを作れないか制作会社に相談する';
-  const notes = [];
-  if (key === 'view' && isGoal) notes.push('ページを見ただけでは成果と言えないので、サブをすすめます。');
-  if (key === 'tel') notes.push('タップの数です。実際に通話したかどうかは分かりません。');
-  $('design').innerHTML = `<strong>${a.name}</strong><br>メイン／サブ：<strong>${isGoal && key !== 'view' ? 'メイン' : 'サブ'}</strong><br>` +
-    `数え方：<strong>${a.count}</strong>（${a.why}）<br>いつ数えるか：<strong>${when}</strong>` + notes.map(n => `<br>⚠️ ${n}`).join('');
+const sorters = [...document.querySelectorAll('.sorter select')];
+function sort() {
+  let n = 0;
+  sorters.forEach(select => {
+    const ok = select.value === select.dataset.answer, p = select.parentElement.querySelector('.answer');
+    p.textContent = !select.value ? '' : ok ? '正解' : 'もう一度考えてみましょう';
+    p.className = 'answer ' + (ok ? 'ok' : 'ng');
+    if (ok) n++;
+  });
+  $('sorted').textContent = n === sorters.length ? '6つとも正解です。2つの目安の違いがつかめました。' : `${sorters.length}つ中 ${n}つ正解`;
 }
-['action', 'goal', 'thanks'].forEach(i => $(i).addEventListener('change', design));
-design();
+sorters.forEach(select => select.addEventListener('change', sort));
+sort();
 
 $('copy')?.addEventListener('click', async event => {
   try {
@@ -66,12 +57,27 @@ $('quiz').addEventListener('submit', event => {
   $('score').textContent = `${all.length}問中 ${n}問正解`;
 });
 
+// 画像を押すと、大きく表示する(スマホでは横に動かして見る)
+const viewer = document.createElement('dialog');
+viewer.className = 'shot-viewer';
+viewer.innerHTML = '<button type="button">閉じる ×</button><div><img alt=""></div>';
+viewer.addEventListener('click', event => { if (event.target.tagName !== 'IMG') viewer.close(); });
+document.body.append(viewer);
+
 // assets に画像を置くと、「画像を入れる場所」の枠が画像に置き換わる
 document.querySelectorAll('.capture-pending').forEach(box => {
   const small = box.querySelector('small');
   const img = new Image();
   img.alt = box.querySelector('p').textContent;
-  img.style.cssText = 'max-width:100%;height:auto';
-  img.onload = () => box.replaceWith(img);
+  const zoom = document.createElement('button');
+  zoom.type = 'button';
+  zoom.className = 'shot';
+  zoom.append(img);
+  zoom.addEventListener('click', () => {
+    viewer.querySelector('img').src = img.src;
+    viewer.querySelector('img').alt = img.alt;
+    viewer.showModal();
+  });
+  img.onload = () => box.replaceWith(zoom);
   img.src = small.dataset.src || small.textContent;
 });

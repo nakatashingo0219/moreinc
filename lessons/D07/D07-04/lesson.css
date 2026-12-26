@@ -1,0 +1,33 @@
+/* この講座で足した部品(試算フォーム・指示文・確認テスト・計算式)。style.css のあとに読み込む */
+.formula{margin:20px 0;padding:18px 22px;background:#fff;border:1px dashed var(--primary);border-radius:5px;font-weight:700;color:var(--navy)}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+.calc label{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
+.calc input{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--border-strong);border-radius:4px;background:#fff}
+.calc-result{padding:18px 22px;background:#fff;border-left:3px solid var(--primary);border-radius:4px}
+.prompt-box{white-space:pre-wrap;background:#102b46;color:#eef8fb;padding:20px 22px;border-radius:5px;font-family:inherit;font-size:13px;line-height:1.9;margin:18px 0}
+.quiz fieldset{margin:16px 0;padding:14px 20px;background:#fff;border:1px solid var(--border);border-radius:5px}
+.quiz legend{font-weight:650;color:var(--navy);padding:0 6px}
+.quiz label{display:flex;gap:10px;padding:6px 0;cursor:pointer}
+.quiz .answer{margin-top:8px;font-size:13px;font-weight:600}
+.quiz .answer.ok{color:#067647}
+.quiz .answer.ng{color:#b42318}
+@media(max-width:600px){.calc{grid-template-columns:1fr}}
+/* 暗い背景のセクション(一緒に実習)でも読めるようにする */
+.calc-result{color:#102f46}
+.lesson--workshop .calc label{color:#d7ebf3}
+@media(max-width:600px){.lesson--workshop .data-table{min-width:520px}}
+/* 選択式の実習フォーム */
+.calc select{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--border-strong);border-radius:4px;background:#fff;color:#102f46}
+/* 1問ずつ答えが決まる練習問題 */
+.drill{margin:18px 0}
+.drill-item{margin:12px 0;padding:16px 20px;background:#fff;border:1px solid var(--border);border-radius:5px}
+.drill-item b{display:block;color:var(--navy)}
+.drill-item small{display:block;margin:2px 0 8px;font-size:13px;color:var(--muted)}
+.drill-item input[type=text]{width:100%;max-width:420px;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--border-strong);border-radius:4px;background:#fff;color:#102f46}
+.drill-item .answer{margin:8px 0 0;font-size:13px;font-weight:600}
+.drill-item .ok{color:#067647}
+.drill-item .ng{color:#b42318}
+.drill-score{margin-top:10px;font-weight:700}
+.drill-options label{display:flex;gap:10px;align-items:baseline;padding:7px 0;cursor:pointer}
+.assignment:has(.drill){display:block}
+.lesson-section p+.subheading{margin-top:36px}

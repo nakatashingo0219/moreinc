@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="コンバージョンの意味と、Googleタグマネージャーを使ったGoogle広告のコンバージョン計測の設定を学ぶ教材。">
-<title>D07-03 コンバージョン計測の設定 | Google広告×AI 進め方編</title>
-<meta name="claude:search" content="コンバージョンとは何か、Googleタグマネージャーのタグ・トリガー・プレビュー・公開、サンクスページでの計測を学ぶHTMLレッスン。">
+<meta name="description" content="Google広告の見出し、説明文、サイトリンク、画像などのアセットを増やし、広告を出す前に充実させる教材。">
+<title>D07-03 アセットの充実 | Google広告×AI 進め方編</title>
+<meta name="claude:search" content="Google広告のアセット（見出し、説明文、サイトリンク、コールアウト、画像、動画）の増やし方と、広告アセットの充実度・最適化スコアの違いを学ぶHTMLレッスン。">
 <link rel="stylesheet" href="style.css?v=1">
 <link rel="stylesheet" href="lesson.css?v=1">
 <script src="script.js?v=1" defer></script>
@@ -22,10 +22,12 @@
 <button type="button" class="day-link unavailable" data-lesson="D07-00 そもそもGoogle広告とは"><span>D07-00</span>そもそもGoogle広告とは</button>
 <button type="button" class="day-link unavailable" data-lesson="D07-01 目的設定と予算の決め方"><span>D07-01</span>目的設定と予算の決め方</button>
 <button type="button" class="day-link unavailable" data-lesson="D07-02 最初の広告設定のやり方"><span>D07-02</span>最初の広告設定のやり方</button>
-<a class="day-link active" href="#top" aria-current="page"><span>D07-03</span>コンバージョン計測の設定</a>
-<button type="button" class="day-link unavailable" data-lesson="D07-04 キャンペーン種別の選び方"><span>D07-04</span>キャンペーン種別の選び方</button>
-<button type="button" class="day-link unavailable" data-lesson="D07-05 キーワード・広告文の作り方"><span>D07-05</span>キーワード・広告文の作り方</button>
-<button type="button" class="day-link unavailable" data-lesson="D07-06 審査と配信開始"><span>D07-06</span>審査と配信開始</button>
+<a class="day-link active" href="#top" aria-current="page"><span>D07-03</span>アセットの充実</a>
+<button type="button" class="day-link unavailable" data-lesson="D07-04 コンバージョン計測の設定"><span>D07-04</span>コンバージョン計測の設定</button>
+<button type="button" class="day-link unavailable" data-lesson="D07-05 配信の開始と広告の審査"><span>D07-05</span>配信の開始と広告の審査</button>
+<button type="button" class="day-link unavailable" data-lesson="D07-06 入札戦略と細かい設定の見直し"><span>D07-06</span>入札戦略と細かい設定の見直し</button>
+<button type="button" class="day-link unavailable" data-lesson="D07-07 キーワードの見直し方"><span>D07-07</span>キーワードの見直し方</button>
+<button type="button" class="day-link unavailable" data-lesson="D07-08 キャンペーン種別の選び方"><span>D07-08</span>キャンペーン種別の選び方</button>
 <div class="locked"><span aria-hidden="true">▣</span> D08 <small>運用編 · 準備中</small></div>
 </nav>
 <div class="sidebar-bottom"><span class="eyebrow">YOUR PROGRESS</span><div class="progress-label"><span>達成チェック</span><strong id="side-count">0 / 5</strong></div><progress id="side-progress" max="5" value="0" aria-label="達成チェック"></progress><a href="#review">今日のチェックへ <span>↗</span></a></div>
@@ -37,211 +39,185 @@
 <header class="hero">
 <div>
 <div class="lesson-tag"><strong>D07 <b>03</b></strong><span>Google広告×AI 進め方編</span></div>
-<h1>コンバージョン<br>計測の設定<span class="title-period">.</span></h1>
-<p>「問い合わせが何件あったか」を、正しく数えられるようにしましょう。Googleタグマネージャーを使って、意味から順番に進めます。</p>
+<h1>アセットの<br>充実<span class="title-period">.</span></h1>
+<p>仮で作ったキャンペーンに、文章、リンク、画像を足して、広告を出す準備を進めましょう。</p>
 <div class="meta"><span>◷ 約30分</span><span>初心者向け</span><span>実習あり</span></div>
 <a href="#section-1" class="primary-button">学習をはじめる <span>↓</span></a>
 </div>
-<figure class="hero-image"><div class="capture-pending"><span class="eyebrow">IMAGE · 画像を入れる場所</span><p>完成見本：広告のクリックからサンクスページで1件と数えるまでの「計測の流れ図」</p><small>assets/d07-03_goal_measure.png</small></div><figcaption>TODAY’S CREATION <span>計測の流れ図</span></figcaption></figure>
+<figure class="hero-image"><div class="capture-pending"><span class="eyebrow">IMAGE · 画像を入れる場所</span><p>完成見本：見出し・説明文・サイトリンク・画像を並べた「アセットの準備シート」</p><small>assets/d07-03_goal_sheet.png</small></div><figcaption>TODAY’S CREATION <span>アセットの準備シート</span></figcaption></figure>
 </header>
-<div class="pace-note"><span aria-hidden="true">ⓘ</span><p>約30分は、読む時間と実習の目安です。実際の管理画面での設定は、別に時間をとって進めてください。</p></div>
-<aside class="note"><strong>💡 先に、D07-02を終えておきましょう</strong><p>Google広告のアカウントと、一時停止にしたキャンペーンがある状態から始めます。タグの設置には、ホームページを編集できる人の協力が必要な場合があります。</p></aside>
+<div class="pace-note"><span aria-hidden="true">ⓘ</span><p>約30分は、読む時間と実習の目安です。管理画面に入力しながら進めるときは、もう少し時間をとっておきましょう。</p></div>
+<aside class="note"><strong>💡 先に、D07-02を終えておきましょう</strong><p>検索キャンペーンを1つ作り、一時停止にした状態から始めます。ホームページのURLと、お店や商品の写真があれば、手元に用意しておきましょう。</p></aside>
 <aside class="note env-note"><strong>画面や仕様について</strong><p>Google広告は、画面や仕様がよく変わります。教材の内容は2026年12月26日に公式ヘルプで確認しました。違いがあるときは、最新の公式ヘルプを確認してください。</p></aside>
 <section class="goals" aria-labelledby="goals-title">
 <div><span class="eyebrow">TODAY’S GOAL</span><h2 id="goals-title">今日のゴール</h2><p>学習の終わりに、<br>できるようになること。</p></div>
-<div class="check-list"><label><input type="checkbox" class="goal-check"><span>コンバージョンの意味を説明できる</span></label><label><input type="checkbox" class="goal-check"><span>タグとトリガーの役割が分かる</span></label><label><input type="checkbox" class="goal-check"><span>サンクスページで数える設定の手順が分かる</span></label><label><input type="checkbox" class="goal-check"><span>プレビューで確かめ、公開までできる</span></label></div>
+<div class="check-list"><label><input type="checkbox" class="goal-check"><span>アセットとは何かを説明できる</span></label><label><input type="checkbox" class="goal-check"><span>候補の文章を確かめながら、見出しと説明文を増やせる</span></label><label><input type="checkbox" class="goal-check"><span>お客様の動線に合わせて、サイトリンクを作れる</span></label><label><input type="checkbox" class="goal-check"><span>必要な画像や動画の素材を用意できる</span></label></div>
 </section>
-<details class="lesson-map"><summary>今日の学習の流れ <span class="map-summary">12ステップ ＋</span></summary><div class="detail-body"><ol><li><a href="#section-1">コンバージョンって、何？</a></li><li><a href="#section-2">どうやって数えるの？</a></li><li><a href="#section-3">何を、どう数えるかを決めよう</a></li><li><a href="#section-4">タグマネージャーをホームページに入れる</a></li><li><a href="#section-5">Google広告で「数えるもの」を登録する</a></li><li><a href="#section-6">タグとトリガーを作る</a></li><li><a href="#section-7">プレビューで、発火を確かめる</a></li><li><a href="#section-8">忘れずに「公開」する</a></li><li><a href="#section-9">設定の見直しチェック</a></li><li><a href="#section-10">AIに設定の手順書を作ってもらう</a></li><li><a href="#section-11">設定メモの間違いを見つけよう</a></li><li><a href="#section-12">5問で確かめよう</a></li></ol></div></details>
+<details class="lesson-map"><summary>今日の学習の流れ <span class="map-summary">11ステップ ＋</span></summary><div class="detail-body"><ol><li><a href="#section-1">アセットとは、広告の「材料」のこと</a></li><li><a href="#section-2">「充実度」と「最適化スコア」は、別のもの</a></li><li><a href="#section-3">どちらの目安の話か、分けてみよう</a></li><li><a href="#section-4">キャンペーンの種類ごとに、使う材料を知る</a></li><li><a href="#section-5">見出しと説明文を、候補も使って増やす</a></li><li><a href="#section-6">お客様の動線を考えて、リンクを足す</a></li><li><a href="#section-7">画像と動画の素材を用意する</a></li><li><a href="#section-8">充実度を確かめて、次へ進む</a></li><li><a href="#section-9">足りないアセットを、AIと考える</a></li><li><a href="#section-10">整体院「ひだまり」のアセットを選ぼう</a></li><li><a href="#section-11">5問で確かめよう</a></li></ol></div></details>
 </div>
-<div class="chapter-marker"><span>01 / KNOW</span><p>何のために数えるのかを、知る。</p><small>コンバージョン・仕組み・設計</small></div>
+<div class="chapter-marker"><span>01 / KNOW</span><p>材料と、2つの目安を知る。</p><small>アセット・充実度・最適化スコア</small></div>
 <section id="section-1" class="lesson-section lesson--read">
-<header class="section-heading"><span class="section-number">01</span><div><p class="eyebrow">READ · まず知ろう</p><h2>コンバージョンって、何？</h2></div></header>
-<p><strong>コンバージョン</strong>とは、広告を見た人がとってくれた、お店にとって大切な行動のことです。通販なら「注文」、サービス業なら「問い合わせ」や「予約」がこれにあたります。</p>
-<p>この数を自動で数える設定が、<strong>コンバージョン計測</strong>です。設定しないと、Google広告の画面で分かるのは、おもに「何回見られたか」「何回クリックされたか」までです。</p>
-<div class="table-scroll"><table class="data-table"><thead><tr><th></th><th>計測なし</th><th>計測あり</th></tr></thead><tbody><tr><td>分かること</td><td>300回クリックされた</td><td>300回クリックされ、6件の問い合わせがあった</td></tr><tr><td>広告費30,000円の見方</td><td>高いのか安いのか、判断できない</td><td>問い合わせ1件あたり5,000円だと分かる</td></tr><tr><td>次にすること</td><td>勘で決める</td><td>問い合わせにつながった広告に、予算を寄せる</td></tr></tbody></table></div>
-<aside class="note"><strong>💡 現場のワンポイント：「何のことか分からない」まま進めない</strong><p>コンバージョンの意味や、どう設置するのかが分からず、設定がきちんとできていない方がたくさんいます。このレッスンでは、意味から順番に進めます。</p></aside>
-
+<header class="section-heading"><span class="section-number">01</span><div><p class="eyebrow">READ · まず知ろう</p><h2>アセットとは、広告の「材料」のこと</h2></div></header>
+<p><strong>アセット</strong>とは、広告を組み立てる材料のことです。見出し、説明文、画像、動画、ホームページの各ページへのリンクなどがあります。</p>
+<p>お弁当にたとえると、アセットは「おかず」です。おかずが多いほど、いろいろな組み合わせを作れます。Googleは、検索した人に合いそうな材料を選んで、広告を組み立てます。</p>
+<div class="flow4"><div><b>済 D07-02</b>仮で作って、一時停止</div><div><b>今 D07-03</b>アセットを充実させる</div><div><b>次 D07-04</b>成果の計測を設定する</div><div><b>その次 D07-05</b>広告を出し始める</div></div>
+<p>広告を出すのは、計測の設定まで終わったあとです。このレッスンの間も、キャンペーンは<strong>一時停止のまま</strong>で進めます。一時停止の間は、新しい費用はかかりません。</p>
+<aside class="note"><strong>アセットを足しても、必ず全部が出るわけではありません</strong><p>どのアセットを出すかは、Googleが検索のたびに選びます。足すこと自体は無料です。サイトリンクなどのリンクが押されると、見出しが押されたときと同じように料金がかかります。</p></aside>
 </section>
 <section id="section-2" class="lesson-section lesson--reference">
-<header class="section-heading"><span class="section-number">02</span><div><p class="eyebrow">READ · 仕組みを知ろう</p><h2>どうやって数えるの？</h2></div></header>
-<p>問い合わせを送ると「お問い合わせありがとうございました」と表示されるページがあります。これが<strong>サンクスページ（完了ページ）</strong>です。送信が終わった人だけが見るので、「このページが表示されたら1件」と数えます。</p>
-<div class="flow"><span>広告をクリック</span><b aria-hidden="true">→</b><span>ホームページを見る</span><b aria-hidden="true">→</b><span>問い合わせを送る</span><b aria-hidden="true">→</b><span>サンクスページが表示される</span><b aria-hidden="true">→</b><span>1件と数える</span></div>
-<p>「表示されたら知らせる」仕事をするのが<strong>タグ</strong>です。タグをまとめて管理する無料の道具が、<strong>Googleタグマネージャー（GTM）</strong>です。</p>
-<div class="table-scroll"><table class="data-table"><thead><tr><th>言葉</th><th>意味</th><th>防犯ベルにたとえると</th></tr></thead><tbody><tr><td>タグ</td><td>数えた結果を、Google広告へ知らせる短いコード</td><td>ベル本体</td></tr><tr><td>トリガー</td><td>タグを、いつ動かすかの条件</td><td>「このドアが開いたら鳴らす」という決まり</td></tr><tr><td>発火（はっか）</td><td>条件に合って、タグが動くこと</td><td>ベルが鳴ること</td></tr><tr><td>コンテナ</td><td>ホームページ1つ分のタグとトリガーを入れる箱</td><td>建物1つ分の防犯セット</td></tr><tr><td>公開</td><td>作った設定を、本番のホームページに反映すること</td><td>ベルの電源を入れること</td></tr></tbody></table></div>
-<details><summary>補足：タグマネージャーを使うと、何がよいの？<span aria-hidden="true">＋</span></summary><div class="detail-body"><p>最初にホームページへ1回設置すれば、そのあとのタグの追加や変更は、タグマネージャーの画面で行えます。ホームページのコードを、毎回書き換えずに済みます。</p></div></details>
-<details><summary>補足：Cookie（クッキー）とプライバシー<span aria-hidden="true">＋</span></summary><div class="detail-body"><p>計測では、Cookie（ホームページを見た人のブラウザに保存される小さな情報）を使います。どんな情報を集めるのかを、プライバシーポリシーなどで分かりやすく伝えます。必要な対応に迷うときは、専門家に確認してください。Cookieが使えないなどの理由で、実際の件数と完全には一致しないことがあります。</p></div></details>
-
+<header class="section-heading"><span class="section-number">02</span><div><p class="eyebrow">READ · 似た言葉を整理しよう</p><h2>「充実度」と「最適化スコア」は、別のもの</h2></div></header>
+<p>画面には、よく似た2つの目安が出てきます。見ているものが違うので、先に分けておきましょう。</p>
+<div class="table-scroll"><table class="data-table"><thead><tr><th></th><th>広告アセットの充実度</th><th>最適化スコア</th></tr></thead><tbody><tr><td>見ているもの</td><td><strong>1つの広告</strong>の材料がそろっているか</td><td><strong>キャンペーンやアカウント全体</strong>の設定に、改善できるところがあるか</td></tr><tr><td>表し方</td><td>未完了・低い・平均的・高い・非常に高い</td><td>0〜100%</td></tr><tr><td>上がるとき</td><td>見出しや説明文の数と種類を増やす、キーワードを入れるなど</td><td>「最適化案」（Googleからの提案）を適用したときなど</td></tr><tr><td>見る場所</td><td>広告を作る画面の右側、広告の一覧</td><td>左のメニューの「最適化案」</td></tr><tr><td>一時停止の間</td><td>確かめられる</td><td><strong>出ないことがある</strong>（有効なキャンペーンが対象のため）</td></tr></tbody></table></div>
+<p>材料を足すと、充実度が上がります。「見出しを足しましょう」のような最適化案に応えることにもなるので、最適化スコアの改善にもつながります。</p>
+<aside class="note ok-note"><strong>✅ 迷ったら、これでOK</strong><p>今は、<strong>広告アセットの充実度を「高い」以上</strong>にすることを目安にします。最適化スコアは、広告を出し始めてから見ます。</p></aside>
+<aside class="note"><strong>💡 現場のワンポイント：最適化スコアは85%以上を目指す</strong><p>広告を出し始めたら、85%以上を目安にします。ただし、予算の都合で下がることもあります。提案はAIが出しているので、すべてをそのまま受け入れる必要はありません。どれを選ぶかは、D07-06で説明します。</p></aside>
+<details><summary>詳しく見る：点数が高いと、必ず成果が出る？<span aria-hidden="true">＋</span></summary><div class="detail-body"><p>どちらも、設定を見直すための目安です。注文や問い合わせが増えることを約束するものではありません。また、広告の順番などを決めるときに使われる「品質スコア」とも別のものです。</p></div></details>
 </section>
 <section id="section-3" class="lesson-section lesson--workshop">
-<header class="section-heading"><span class="section-number">03</span><div><p class="eyebrow">READ &amp; TRY · 一緒に実習</p><h2>何を、どう数えるかを決めよう</h2></div></header>
-<p>設定の前に、3つのことを決めます。</p>
-<div class="table-scroll"><table class="data-table"><thead><tr><th>決めること</th><th>選び方</th></tr></thead><tbody><tr><td>メインか、サブか</td><td><strong>メイン</strong>＝広告の目標そのもの。「コンバージョン」の列に入り、入札（クリックにかける金額）の自動調整にも使われる。<strong>サブ</strong>＝参考として見るだけ</td></tr><tr><td>全件か、初回のみか</td><td><strong>全件</strong>＝1人が2回買えば2件。販売向き。<strong>初回のみ</strong>＝同じ人が何回送っても1件。問い合わせ向き</td></tr><tr><td>いつ数えるか</td><td>サンクスページの表示、またはボタンのクリック</td></tr></tbody></table></div>
-<p>架空の焼き菓子通販「こむぎ工房」の目標は「月10件の注文」です。注文を<strong>メイン・全件</strong>、問い合わせを<strong>サブ・初回のみ</strong>にします。</p>
-<article class="howto-card"><span class="eyebrow">TRY · 手順</span><h3>下の欄で、自分でも設計しよう</h3><p class="howto-lead">選ぶと、設計メモの案が表示されます。</p>
+<header class="section-heading"><span class="section-number">03</span><div><p class="eyebrow">READ &amp; TRY · 一緒に実習</p><h2>どちらの目安の話か、分けてみよう</h2></div></header>
+<p>次の6つは、「広告アセットの充実度」と「最適化スコア」の、どちらの話でしょうか。</p>
+<article class="howto-card"><span class="eyebrow">TRY · 手順</span><h3>下の欄で、どちらかを選ぼう</h3><p class="howto-lead">選ぶと、すぐに答えが出ます。</p>
 <ol class="steps">
-<li><span>01</span><div>「注文・購入」のまま、「メイン・全件」になることを確かめる</div></li>
-<li><span>02</span><div>「お問い合わせ・資料請求」に変え、「初回のみ」に変わることを確かめる</div></li>
-<li><span>03</span><div>自社で数えたい行動を選び、結果をメモする</div></li>
+<li><span>01</span><div>6つの項目を、上から順に選ぶ</div></li>
+<li><span>02</span><div>違っていたら、セクション02の表を見直す</div></li>
+<li><span>03</span><div>6つとも「正解」になるまで選び直す</div></li>
 </ol>
 </article>
-<div class="calc"><div><label for="action">数えたい行動</label><select id="action"><option value="buy">注文・購入</option><option value="form">お問い合わせ・資料請求</option><option value="reserve">予約</option><option value="tel">電話番号のタップ</option><option value="view">料金ページなどを見た</option></select></div><div><label for="goal">それは、今回の広告の目標そのもの？</label><select id="goal"><option value="yes">はい</option><option value="no">いいえ（参考に見たい）</option></select></div><div><label for="thanks">終わったあとに、サンクスページが出る？</label><select id="thanks"><option value="yes">はい</option><option value="no">いいえ・分からない</option></select></div></div>
-<div class="calc-result" id="design" aria-live="polite"></div>
+<div class="calc sorter"><div><label for="s1">1つの広告に、材料がそろっているかを見る</label><select id="s1" data-answer="a"><option value="">選んでください</option><option value="a">広告アセットの充実度</option><option value="o">最適化スコア</option></select><p class="answer" aria-live="polite"></p></div><div><label for="s2">0〜100%の数字で出る</label><select id="s2" data-answer="o"><option value="">選んでください</option><option value="a">広告アセットの充実度</option><option value="o">最適化スコア</option></select><p class="answer" aria-live="polite"></p></div><div><label for="s3">「高い」「平均的」などの言葉で出る</label><select id="s3" data-answer="a"><option value="">選んでください</option><option value="a">広告アセットの充実度</option><option value="o">最適化スコア</option></select><p class="answer" aria-live="polite"></p></div><div><label for="s4">アカウント全体の改善できるところを見る</label><select id="s4" data-answer="o"><option value="">選んでください</option><option value="a">広告アセットの充実度</option><option value="o">最適化スコア</option></select><p class="answer" aria-live="polite"></p></div><div><label for="s5">左のメニューの「最適化案」で見る</label><select id="s5" data-answer="o"><option value="">選んでください</option><option value="a">広告アセットの充実度</option><option value="o">最適化スコア</option></select><p class="answer" aria-live="polite"></p></div><div><label for="s6">一時停止の今、目安にする</label><select id="s6" data-answer="a"><option value="">選んでください</option><option value="a">広告アセットの充実度</option><option value="o">最適化スコア</option></select><p class="answer" aria-live="polite"></p></div></div>
+<div class="calc-result" id="sorted" aria-live="polite"></div>
 </section>
-<div class="chapter-marker"><span>02 / SET UP</span><p>順番どおりに、設定する。</p><small>設置・広告側・タグとトリガー</small></div>
-<section id="section-4" class="lesson-section lesson--start">
-<header class="section-heading"><span class="section-number">04</span><div><p class="eyebrow">TRY · 設置しよう</p><h2>タグマネージャーをホームページに入れる</h2></div></header>
-<p>まず、タグマネージャーの箱（コンテナ）を作り、ホームページとつなぎます。この作業は、最初の1回だけです。</p>
-<article class="howto-card"><span class="eyebrow">TRY · 手順</span><h3>コンテナを作って、設置しよう</h3><p class="howto-lead">ホームページを編集できる人と一緒に進めると、安心です。</p>
+<section id="section-4" class="lesson-section lesson--reference">
+<header class="section-heading"><span class="section-number">04</span><div><p class="eyebrow">READ · 種類で変わる</p><h2>キャンペーンの種類ごとに、使う材料を知る</h2></div></header>
+<p>使える材料は、キャンペーンの種類によって違います。D07-02で作ったのは「検索」です。まずは検索の列を見ましょう。</p>
+<div class="table-scroll"><table class="data-table"><thead><tr><th>材料</th><th>検索</th><th>P-MAX</th><th>デマンド ジェネレーション</th></tr></thead><tbody><tr><td>見出し</td><td>3〜15個</td><td>3〜15個</td><td>1〜5個</td></tr><tr><td>説明文</td><td>2〜4個</td><td>2〜5個</td><td>1〜5個</td></tr><tr><td>画像</td><td>使える（条件あり。セクション07）</td><td><strong>必要</strong></td><td>画像の広告で必要</td></tr><tr><td>ロゴ</td><td>使える（条件あり。セクション07）</td><td><strong>必要</strong></td><td><strong>必要</strong></td></tr><tr><td>動画</td><td>使わない</td><td>任意。用意をすすめる</td><td>任意。動画の広告で使う</td></tr><tr><td>サイトリンク</td><td>使える</td><td>使える</td><td>使える場合がある</td></tr></tbody></table></div>
+<ul><li><strong>P-MAX（ピーマックス）</strong>：検索、YouTube、いろいろなサイトなどに、まとめて出す種類</li><li><strong>デマンド ジェネレーション</strong>：YouTubeなどで、画像や動画を見せる種類</li></ul>
+<aside class="note ok-note"><strong>✅ 迷ったら、これでOK</strong><p>検索キャンペーンなら、<strong>見出し→説明文→サイトリンク→コールアウト</strong>の順に進めます。画像は、素材の準備から始めます。</p></aside>
+<details><summary>補足：P-MAXで動画を入れないと、どうなる？<span aria-hidden="true">＋</span></summary><div class="detail-body"><p>入れた文章や画像から、Googleが動画を自動で作ることがあります。自社らしい見せ方にしたい場合は、横・縦・正方形の動画（10秒以上）を用意します。</p></div></details>
+</section>
+<div class="chapter-marker"><span>02 / ADD</span><p>材料を、1つずつ足す。</p><small>見出し・説明文・リンク・画像</small></div>
+<section id="section-5" class="lesson-section lesson--start">
+<header class="section-heading"><span class="section-number">05</span><div><p class="eyebrow">TRY · アセット1</p><h2>見出しと説明文を、候補も使って増やす</h2></div></header>
+<p>D07-02では、見出し3つと説明文2つで先へ進みました。ここで数を増やします。</p>
+<aside class="note"><strong>💡 現場のワンポイント：画面に出る候補を組み合わせる</strong><p>見出しや説明文の入力欄には、候補の文章が出てきます。候補を組み合わせていくと、見出しや説明文を充実させられます。</p></aside>
+<article class="howto-card"><span class="eyebrow">TRY · 手順</span><h3>候補を使って増やそう</h3><p class="howto-lead">目標は、見出し10個と説明文4個です。</p>
 <ol class="steps">
-<li><span>01</span><div>タグマネージャー（tagmanager.google.com）に、仕事用のGoogleアカウントでログインする</div></li>
-<li><span>02</span><div>アカウント（会社名）とコンテナ（ホームページの名前）を作り、使う場所は「ウェブ」を選ぶ</div></li>
-<li><span>03</span><div>「GTM-」で始まるコンテナIDを選び、設置の案内を開く</div></li>
-<li><span>04</span><div>WordPressやWixなどを使っている場合は、「プラットフォームを選択」から案内に沿って設置する</div></li>
-<li><span>05</span><div>それ以外の場合は、表示されたコードを、すべてのページの&lt;head&gt;のなるべく上に貼る</div></li>
-<li><span>06</span><div>ホームページのURLを入れて「テスト」し、設置できたことを確かめる</div></li>
+<li><span>01</span><div>左のメニューの「キャンペーン」から広告の一覧を開き、作った広告を編集する</div></li>
+<li><span>02</span><div>「候補を表示」を押し、使えそうな文章を選ぶ</div></li>
+<li><span>03</span><div>事実と合っているかを、1つずつ確かめる。違うところは直すか、使わない</div></li>
+<li><span>04</span><div>下の表を見て、足りない内容を自分で足す</div></li>
+<li><span>05</span><div>右側の「広告アセットの充実度」が上がったか確かめて、保存する</div></li>
 </ol>
 </article>
-<div class="capture-pending"><span class="eyebrow">IMAGE · 画像を入れる場所</span><p>タグマネージャーの設置の案内画面。コンテナIDと「テスト」の場所に番号を付ける</p><small>assets/d07-03_s04_install.png</small></div>
-<aside class="note"><strong>⚠️ 注意：先に、今入っているタグを確かめる</strong><p>制作会社やプラグインが、すでにタグを入れていることがあります。同じタグを二重に入れると、1件の問い合わせが2件と数えられることがあります。</p></aside>
-
+<aside class="note"><strong>⚠️ 注意：候補の文章は、事実かどうかを必ず確かめる</strong><p>候補は自動で作られます。やっていないサービスや、根拠のない「No.1」などが混ざっていないかを見ます。広告の内容に責任を持つのは、広告を出す会社です。</p></aside>
+<div class="capture-pending"><span class="eyebrow">IMAGE · 画像を入れる場所</span><p>見出しの入力欄で「候補を表示」を押し、候補が並んだ画面</p><small>assets/d07-03_s05_suggest.png</small></div>
+<p>同じ意味の見出しを並べても、充実度は上がりにくくなります。<strong>違う内容</strong>を入れましょう。</p>
+<div class="table-scroll"><table class="data-table"><thead><tr><th>入れる内容</th><th>見出しの例（整体院）</th></tr></thead><tbody><tr><td>お店・サービスの名前</td><td>肩こりの整体なら、ひだまり</td></tr><tr><td>検索されそうな言葉</td><td>肩こり 整体なら当院へ</td></tr><tr><td>場所</td><td>〇〇駅から歩いて5分</td></tr><tr><td>時間</td><td>平日は夜8時まで受付</td></tr><tr><td>特徴</td><td>落ち着ける個室の施術室</td></tr><tr><td>初めての方へ</td><td>初めての方もご相談ください</td></tr><tr><td>料金</td><td>初回の料金をご案内</td></tr><tr><td>行動</td><td>ネットで24時間予約</td></tr></tbody></table></div>
+<aside class="note ok-note"><strong>✅ 迷ったら、これでOK</strong><ul><li>見出し：上の表の内容を1つずつ入れ、残りは候補から選ぶ。全角15文字まで</li><li>説明文：①何をするお店か ②特徴 ③利用の流れ ④してほしい行動。全角45文字まで</li><li>「固定」（ピンのマーク）は使わない。組み合わせが減ってしまうため</li></ul></aside>
 </section>
-<section id="section-5" class="lesson-section lesson--read">
-<header class="section-heading"><span class="section-number">05</span><div><p class="eyebrow">TRY · 広告側の準備</p><h2>Google広告で「数えるもの」を登録する</h2></div></header>
-<p>次に、Google広告の画面で<strong>コンバージョン アクション（数える行動1つ分の設定）</strong>を作り、タグに入れる番号をもらいます。</p>
-<article class="howto-card"><span class="eyebrow">TRY · 手順</span><h3>IDとラベルを受け取ろう</h3><p class="howto-lead">セクション03の設計メモを、手元に置きます。</p>
+<section id="section-6" class="lesson-section lesson--read">
+<header class="section-heading"><span class="section-number">06</span><div><p class="eyebrow">TRY · アセット2</p><h2>お客様の動線を考えて、リンクを足す</h2></div></header>
+<p><strong>サイトリンク</strong>は、広告の下に出る、ホームページの各ページへのリンクです。お客様が知りたいページに、すぐ案内できます。</p>
+<div class="ad-figure"><small>イメージ図（実際の検索結果ではありません）</small><strong>肩こりの整体なら、ひだまり｜平日は夜8時まで受付</strong><p>肩や首のつらさをご相談ください。予約制の個室で、落ち着いて受けられます。</p><p class="callouts">予約制・個室あり ・ 駐車場あり ・ 平日は夜8時まで</p><div><span>初めての方へ</span><span>料金</span><span>院内のようす</span><span>予約する</span></div></div>
+<aside class="note"><strong>💡 現場のワンポイント：誘導したいページに、リンクを張る</strong><p>お客様がどの順番でページを見て、問い合わせや予約に進むのかを考えます。自分たちが見てほしいページを選んで、サイトリンクに設定します。</p></aside>
+<div class="table-scroll"><table class="data-table"><thead><tr><th>お客様の気持ち</th><th>案内するページ</th><th>リンクの文字</th></tr></thead><tbody><tr><td>自分に合うか知りたい</td><td>はじめての方のページ</td><td>初めての方へ</td></tr><tr><td>いくらかかる？</td><td>料金のページ</td><td>料金</td></tr><tr><td>どんなところ？</td><td>院内やスタッフの紹介</td><td>院内のようす</td></tr><tr><td>申し込みたい</td><td>予約・問い合わせのページ</td><td>予約する</td></tr></tbody></table></div>
+<article class="howto-card"><span class="eyebrow">TRY · 手順</span><h3>サイトリンクを4つ作ろう</h3><p class="howto-lead">慣れたら、6つ以上に増やします。</p>
 <ol class="steps">
-<li><span>01</span><div>Google広告の「目標」から「概要」を開き、「＋ コンバージョン アクションを作成」を選ぶ</div></li>
-<li><span>02</span><div>ウェブサイトのコンバージョンを選び、ドメイン（example.comのような部分）を入れて「スキャン」する</div></li>
-<li><span>03</span><div>数える行動に合う種類（購入、問い合わせなど）を選ぶ</div></li>
-<li><span>04</span><div>「コードを使用して手動」で作り、名前、メイン／サブ、数え方を設計メモに合わせる</div></li>
-<li><span>05</span><div>作ったアクションの「タグの設定」で「Google タグ マネージャーを使用する」を開く</div></li>
-<li><span>06</span><div><strong>コンバージョンID</strong>と<strong>コンバージョン ラベル</strong>を、メモに控える</div></li>
+<li><span>01</span><div>左のメニューの「キャンペーン」の中の「アセット」を開く（「広告とアセット」の中にある場合もあります）</div></li>
+<li><span>02</span><div>「＋」のボタンを押し、「サイトリンク」を選ぶ</div></li>
+<li><span>03</span><div>追加先で、作ったキャンペーンを選ぶ</div></li>
+<li><span>04</span><div>リンクの文字（全角12文字まで）、説明文、ページのURLを入れる</div></li>
+<li><span>05</span><div>4つとも<strong>別のページ</strong>になっているか確かめて、「保存」を押す</div></li>
 </ol>
 </article>
-<div class="capture-pending"><span class="eyebrow">IMAGE · 画像を入れる場所</span><p>コンバージョンIDとコンバージョン ラベルが表示されている画面。2つの場所に番号を付け、番号そのものは隠す</p><small>assets/d07-03_s05_id_label.png</small></div>
-<div class="table-scroll"><table class="data-table"><thead><tr><th>番号</th><th>何を表す？</th></tr></thead><tbody><tr><td>コンバージョンID</td><td>どのGoogle広告アカウントか（アカウントごとに1つ）</td></tr><tr><td>コンバージョン ラベル</td><td>どの行動か（行動ごとに1つ）</td></tr></tbody></table></div>
-
+<div class="capture-pending"><span class="eyebrow">IMAGE · 画像を入れる場所</span><p>アセットの画面で「＋」を押し、サイトリンクを選んで入力する画面</p><small>assets/d07-03_s06_sitelink.png</small></div>
+<h3 class="subheading">短い特徴も足す</h3>
+<div class="table-scroll"><table class="data-table"><thead><tr><th>種類</th><th>どんなもの？</th><th>例</th></tr></thead><tbody><tr><td>コールアウト</td><td>短い特徴。全角12文字まで</td><td>予約制・個室あり、駐車場あり</td></tr><tr><td>構造化スニペット</td><td>決まった見出しの種類に合わせて、内容を3つ以上並べる</td><td>サービス カタログ：肩こり整体、腰の整体、姿勢の相談</td></tr><tr><td>電話番号</td><td>広告から電話をかけられるようにする</td><td>お店の電話番号</td></tr></tbody></table></div>
+<aside class="note ok-note"><strong>✅ 迷ったら、これでOK</strong><ul><li>サイトリンク：「初めての方へ」「料金」「紹介」「問い合わせ」の4つ</li><li>コールアウト：事実だけを、短く4つ</li><li>構造化スニペット：「サービス カタログ」を選び、サービス名を4つ</li></ul></aside>
+<details><summary>補足：ホームページにページが少ない<span aria-hidden="true">＋</span></summary><div class="detail-body"><p>トップページしかない場合は、無理にサイトリンクを作りません。先にコールアウトと構造化スニペットを足し、「料金」や「よくある質問」のページを増やすことを考えます。</p></div></details>
 </section>
-<section id="section-6" class="lesson-section lesson--reference">
-<header class="section-heading"><span class="section-number">06</span><div><p class="eyebrow">TRY · タグを作ろう</p><h2>タグとトリガーを作る</h2></div></header>
-<p>タグマネージャーに戻り、2つのタグを作ります。大事なのは、<strong>動かす場所（トリガー）の違い</strong>です。</p>
-<div class="table-scroll"><table class="data-table"><thead><tr><th>作るタグ</th><th>トリガー</th><th>役割</th></tr></thead><tbody><tr><td>1. Googleタグ</td><td>すべてのページ</td><td>広告をクリックして来たことを覚えておく</td></tr><tr><td>2. コンバージョンのタグ</td><td><strong>サンクスページだけ</strong></td><td>問い合わせを1件と数える</td></tr></tbody></table></div>
-<article class="howto-card"><span class="eyebrow">TRY · 手順</span><h3>1. Googleタグを作ろう</h3><p class="howto-lead">すでにホームページやタグマネージャーに入っている場合は、重ねて作りません。</p>
+<section id="section-7" class="lesson-section lesson--start">
+<header class="section-heading"><span class="section-number">07</span><div><p class="eyebrow">TRY · アセット3</p><h2>画像と動画の素材を用意する</h2></div></header>
+<p>写真や動画があると、文章だけでは伝わらないお店の雰囲気や商品のようすが伝わります。</p>
+<aside class="note"><strong>💡 現場のワンポイント：素材がなければ、必ず用意する</strong><p>「画像がないから、文章だけでいい」とせず、素材を用意しましょう。画像は、広告の内容に関係のあるものを選びます。</p></aside>
+<div class="table-scroll"><table class="data-table"><thead><tr><th>用意するもの</th><th>大きさ</th><th>どんな写真・動画？</th></tr></thead><tbody><tr><td>正方形の画像</td><td>1200×1200</td><td>商品、サービスのようす、お店の中など</td></tr><tr><td>横長の画像</td><td>1200×628</td><td>同じ内容を、横長で撮ったもの</td></tr><tr><td>ロゴ（正方形）</td><td>1200×1200</td><td>会社やお店のマーク</td></tr><tr><td>動画（P-MAXなどで使う）</td><td>横・縦・正方形、10秒以上</td><td>お店の紹介、商品の使い方など</td></tr></tbody></table></div>
+<aside class="note ok-note"><strong>✅ 迷ったら、これでOK</strong><p><strong>広告に関係のある写真を4枚以上</strong>、正方形と横長の両方で用意します。スマートフォンの写真でも始められます。明るい場所で、見せたいものを真ん中に置いて撮りましょう。</p></aside>
+<aside class="note"><strong>⚠️ 注意：検索キャンペーンで使えない画像</strong><ul><li>あとから文字やロゴを重ねた画像</li><li>何枚かを1枚につなげた画像</li><li>ぼやけている画像、何が写っているか分からない画像</li></ul><p>人が写る写真は、本人の許可をもらいます。ネットで見つけた画像を、勝手に使ってはいけません。</p></aside>
+<h3 class="subheading">新しいアカウントでは、画像をまだ入れられないことがあります</h3>
+<p>検索キャンペーンの画像やロゴには、Googleが決めた条件があります。</p>
+<div class="table-scroll"><table class="data-table"><thead><tr><th>アセット</th><th>主な条件</th></tr></thead><tbody><tr><td>画像（検索）</td><td>アカウントの開設から60日以上たっている、過去30日間に検索広告の費用が出ている、など</td></tr><tr><td>会社名とロゴ（検索）</td><td>過去28日間に検索広告の費用が出ている、広告主の確認が終わっている、など</td></tr></tbody></table></div>
+<p>条件を満たすまで、画像を入れる項目が出てこないことがあります。<strong>故障ではありません。</strong>先に素材だけ用意しておき、入れられるようになったら追加しましょう。P-MAXなどは、作るときに画像を入れます。</p>
+<div class="capture-pending"><span class="eyebrow">IMAGE · 画像を入れる場所</span><p>アセットの画面で「画像」を選び、写真を入れる画面（条件を満たしたアカウント）</p><small>assets/d07-03_s07_image.png</small></div>
+</section>
+<section id="section-8" class="lesson-section lesson--read">
+<header class="section-heading"><span class="section-number">08</span><div><p class="eyebrow">CHECK · 確かめよう</p><h2>充実度を確かめて、次へ進む</h2></div></header>
+<p>足し終えたら、画面で確かめます。</p>
+<article class="howto-card"><span class="eyebrow">TRY · 手順</span><h3>3つを確かめよう</h3><p class="howto-lead">広告は、まだ出しません。</p>
 <ol class="steps">
-<li><span>01</span><div>「タグ」から「新規」を選び、「タグの設定」で「Google タグ」を選ぶ</div></li>
-<li><span>02</span><div>Google広告で確かめたタグIDを入れる</div></li>
-<li><span>03</span><div>トリガーで「初期化 - すべてのページ」（Initialization - All Pages）を選び、保存する</div></li>
+<li><span>01</span><div>広告の一覧で「広告アセットの充実度」を見る。「高い」以上なら十分。列がないときは「表示項目」から足す</div></li>
+<li><span>02</span><div>プレビューで、変な組み合わせがないかを見る</div></li>
+<li><span>03</span><div>キャンペーンの「ステータス」が「一時停止」のままかを見る</div></li>
 </ol>
 </article>
-<article class="howto-card"><span class="eyebrow">TRY · 手順</span><h3>2. コンバージョンのタグを作ろう</h3><p class="howto-lead">先にテスト送信をして、サンクスページのURLを確かめておきます。</p>
-<ol class="steps">
-<li><span>01</span><div>「タグ」から「新規」を選び、「Google 広告」の「Google 広告コンバージョン トラッキング」を選ぶ</div></li>
-<li><span>02</span><div>控えておいたコンバージョンIDと、コンバージョン ラベルを入れる</div></li>
-<li><span>03</span><div>トリガーを新しく作り、種類は「ページビュー」を選ぶ</div></li>
-<li><span>04</span><div>すべてではなく<strong>「一部」のページビュー</strong>を選び、「Page URL」「含む」「/thanks/」のように、サンクスページだけに合う条件を入れる</div></li>
-<li><span>05</span><div>「問い合わせ_サンクスページ」のように、分かる名前を付けて保存する</div></li>
-</ol>
-</article>
-<div class="capture-pending"><span class="eyebrow">IMAGE · 画像を入れる場所</span><p>ページビュー トリガーの設定画面。「一部」を選ぶ場所と、サンクスページのURLの条件を入れる場所に番号を付ける</p><small>assets/d07-03_s06_trigger.png</small></div>
-<aside class="note"><strong>💡 現場のワンポイント：ページを見ただけで、1件にしていませんか？</strong><p>サンクスページで数える設定ならよいのですが、ただのページビューで数えてしまっている方がいます。コンバージョンのタグに「すべてのページ」のトリガーを付けると、ページが見られるたびに1件になってしまいます。</p></aside>
-<details><summary>補足：コンバージョン リンカーは必要？<span aria-hidden="true">＋</span></summary><div class="detail-body"><p>広告のクリックの情報を覚えておくためのタグです。上の手順のように、すべてのページでGoogleタグを動かしている場合は、別に作る必要はありません。</p></div></details>
-<details><summary>補足：サンクスページがない場合<span aria-hidden="true">＋</span></summary><div class="detail-body"><p>送信してもURLが変わらないフォームでは、この方法は使えません。送信ボタンのクリックやフォームの送信を条件にする方法がありますが、入力の間違いで送れなかったときも数えてしまうことがあります。サンクスページを作れないか、先に制作会社に相談するのがおすすめです。</p></div></details>
-<details><summary>補足：注文の金額も数えたい<span aria-hidden="true">＋</span></summary><div class="detail-body"><p>注文ごとに違う金額を送るには、ホームページ側の設定も必要です。また、注文番号（トランザクションID）を一緒に送ると、同じ注文を重ねて数えるのを防げます。難しい場合は、制作会社かMOREに相談してください。</p></div></details>
-
+<div class="capture-pending"><span class="eyebrow">IMAGE · 画像を入れる場所</span><p>広告の一覧で「広告アセットの充実度」の列を表示した画面</p><small>assets/d07-03_s08_strength.png</small></div>
+<div class="check-list"><label><input type="checkbox" class="goal-check"><span>見出しを10個、説明文を4個入れた</span></label><label><input type="checkbox" class="goal-check"><span>候補の文章が、事実と合っていることを確かめた</span></label><label><input type="checkbox" class="goal-check"><span>サイトリンクを4つ、別々のページで作った</span></label><label><input type="checkbox" class="goal-check"><span>コールアウトを4つ入れた</span></label><label><input type="checkbox" class="goal-check"><span>画像の素材を、正方形と横長で用意した</span></label></div>
+<aside class="note"><strong>💡 ワンポイント：「高い」にならなくても、進んで大丈夫</strong><p>事実でない文章で数を増やすより、正しい文章だけにするほうが大切です。広告を出し始めてからも、足したり直したりできます。</p></aside>
+<details><summary>補足：審査は、いつ始まる？<span aria-hidden="true">＋</span></summary><div class="detail-body"><p>広告の審査は、広告を作ったり直したりすると自動で始まります。一時停止にしていても行われます。</p><p>ただし、サイトリンクなどのアセットは、キャンペーンが一時停止の間は審査が進まないことがあります。広告を出し始めたあとに、審査の結果をもう一度確かめます。くわしくは、D07-05で学びます。</p></div></details>
+<details><summary>補足：最適化スコアを見てもいい？<span aria-hidden="true">＋</span></summary><div class="detail-body"><p>見て大丈夫です。左のメニューの「最適化案」で確かめます。一時停止の間は、点数や提案が出ないことがあります。出ていても、「すべて適用」は押さず、内容を読むだけにしておきましょう。</p></div></details>
 </section>
-<div class="chapter-marker"><span>03 / CHECK</span><p>確かめて、公開する。</p><small>プレビュー・公開・見直し</small></div>
-<section id="section-7" class="lesson-section lesson--read">
-<header class="section-heading"><span class="section-number">07</span><div><p class="eyebrow">TRY · 動くか確かめよう</p><h2>プレビューで、発火を確かめる</h2></div></header>
-<p><strong>プレビュー</strong>は、公開する前に、自分の画面だけで動きを試せる機能です。ホームページを見ている、ほかの人には影響しません。</p>
-<article class="howto-card"><span class="eyebrow">TRY · 手順</span><h3>テスト送信をしてみよう</h3><p class="howto-lead">テストの問い合わせだと分かるように、社内に伝えてから行います。</p>
-<ol class="steps">
-<li><span>01</span><div>タグマネージャーの右上の「プレビュー」を選ぶ（Tag Assistantが開く）</div></li>
-<li><span>02</span><div>ホームページのトップページのURLを入れて「接続」する</div></li>
-<li><span>03</span><div>開いたホームページの、いくつかのページを見る</div></li>
-<li><span>04</span><div>コンバージョンのタグが、<strong>まだ動いていない</strong>ことを確かめる</div></li>
-<li><span>05</span><div>フォームからテスト送信をして、サンクスページを表示する</div></li>
-<li><span>06</span><div>コンバージョンのタグが、<strong>1回だけ動いた</strong>ことを確かめる</div></li>
-</ol>
-</article>
-<div class="capture-pending"><span class="eyebrow">IMAGE · 画像を入れる場所</span><p>プレビュー中のTag Assistantの画面。サンクスページで、コンバージョンのタグが動いたことを示す場所に番号を付ける</p><small>assets/d07-03_s07_preview.png</small></div>
-<div class="table-scroll"><table class="data-table"><thead><tr><th>結果</th><th>考えられる理由</th><th>直すところ</th></tr></thead><tbody><tr><td>ほかのページでも動いた</td><td>トリガーが「すべてのページ」になっている</td><td>サンクスページだけの条件にする</td></tr><tr><td>サンクスページで動かない</td><td>URLの条件が合っていない</td><td>実際のURLを見て、条件を直す</td></tr><tr><td>2回動いた</td><td>同じタグが二重に入っている</td><td>片方を外す</td></tr><tr><td>接続できない</td><td>コンテナが、そのページに設置されていない</td><td>セクション04の設置を見直す</td></tr></tbody></table></div>
-
-</section>
-<section id="section-8" class="lesson-section lesson--start">
-<header class="section-heading"><span class="section-number">08</span><div><p class="eyebrow">TRY · 公開しよう</p><h2>忘れずに「公開」する</h2></div></header>
-<p>プレビューで動いても、まだ終わりではありません。タグマネージャーの変更は、<strong>「公開」するまで本番のホームページに反映されません</strong>。</p>
-<article class="howto-card"><span class="eyebrow">TRY · 手順</span><h3>公開して、確かめよう</h3><p class="howto-lead">プレビューで正しく動いたことを確かめてから行います。</p>
-<ol class="steps">
-<li><span>01</span><div>タグマネージャーの右上の「公開」を選ぶ（「送信」と表示される場合もある）</div></li>
-<li><span>02</span><div>変更した内容を見直す</div></li>
-<li><span>03</span><div>「問い合わせの計測を追加」のように、バージョン名を付ける</div></li>
-<li><span>04</span><div>「公開」を選ぶ</div></li>
-<li><span>05</span><div>「バージョン」の画面で、公開した日時を確かめる</div></li>
-<li><span>06</span><div>Google広告の「目標」の「概要」で、ステータスを確かめる</div></li>
-</ol>
-</article>
-<div class="capture-pending"><span class="eyebrow">IMAGE · 画像を入れる場所</span><p>タグマネージャーの公開画面。「公開」ボタンと、バージョン名を入れる場所に番号を付ける</p><small>assets/d07-03_s08_publish.png</small></div>
-<aside class="note"><strong>💡 現場のワンポイント：公開を忘れて、発火していないことが多い</strong><p>設定は正しくできているのに、公開を忘れているために、トリガーが発火していない例がよくあります。タグやトリガーを直したときも、そのたびに公開が必要です。</p></aside>
-<div class="table-scroll"><table class="data-table"><thead><tr><th>Google広告のステータス</th><th>意味</th><th>すること</th></tr></thead><tbody><tr><td>未確認</td><td>タグからの知らせが、まだ届いていない</td><td>設定した直後なら、少し待つ。24時間たっても変わらなければ、「トラブルシューティング」から確かめる</td></tr><tr><td>タグが無効</td><td>タグの動きを確認できなくなっている</td><td>タグが外れていないか、公開されているかを確かめる</td></tr><tr><td>最近のコンバージョンはありません</td><td>ここ1〜2週間ほど、広告からのコンバージョンがない</td><td>広告を出す前なら、まだ気にしなくてよい</td></tr></tbody></table></div>
-<aside class="note"><strong>⚠️ 注意：広告を通らないテストは、件数に出ないことがあります</strong><p>コンバージョンは、広告をクリックした人の行動を数えるものです。公開前の確認は、件数ではなく、プレビューでの動きとステータスで行います。</p></aside>
-
-</section>
-<section id="section-9" class="lesson-section lesson--read">
-<header class="section-heading"><span class="section-number">09</span><div><p class="eyebrow">CHECK · 見直そう</p><h2>設定の見直しチェック</h2></div></header>
-<p>広告を出す前に、上から順に確かめます。1つでも「いいえ」があれば、広告を出すのは待ちましょう。</p>
-<div class="check-list"><label><input type="checkbox" class="goal-check"><span>何をコンバージョンにするか、言葉で説明できる</span></label><label><input type="checkbox" class="goal-check"><span>コンバージョンのタグが、サンクスページだけで動く</span></label><label><input type="checkbox" class="goal-check"><span>同じタグが、二重に入っていない</span></label><label><input type="checkbox" class="goal-check"><span>問い合わせは「初回のみ」、販売は「全件」になっている</span></label><label><input type="checkbox" class="goal-check"><span>目標そのものだけを、メインにしている</span></label><label><input type="checkbox" class="goal-check"><span>プレビューで、1回だけ動くことを確かめた</span></label><label><input type="checkbox" class="goal-check"><span>タグマネージャーで「公開」した</span></label></div>
-<aside class="note"><strong>💡 現場のワンポイント：難しいところは、MOREに相談できます</strong><p>設定は、基本的にお客様ご自身で進めます。難しい部分は、MOREの支援プランでお手伝いします。</p></aside>
-<p>準備ができたら、D07-02で一時停止にしたキャンペーンに戻り、コンバージョン目標が正しく選ばれているかを確かめてから、再開します。</p>
-
-</section>
-<div class="chapter-marker"><span>04 / PRACTICE</span><p>自分の力で、見つける。</p><small>AI活用・自主実習・確認テスト</small></div>
-<section id="section-10" class="lesson-section lesson--reference">
-<header class="section-heading"><span class="section-number">10</span><div><p class="eyebrow">TRY · AIを活用しよう</p><h2>AIに設定の手順書を作ってもらう</h2></div></header>
-<p>【　】の中を自社の内容に置き換えて、AIに貼り付けます。</p>
+<div class="chapter-marker"><span>03 / PRACTICE</span><p>自社の材料を、そろえる。</p><small>AI活用・自主実習・確認テスト</small></div>
+<section id="section-9" class="lesson-section lesson--reference">
+<header class="section-heading"><span class="section-number">09</span><div><p class="eyebrow">TRY · AIを活用しよう</p><h2>足りないアセットを、AIと考える</h2></div></header>
+<p>画面の候補だけでは足りないときは、AIに下書きを頼めます。【　】の中を自社の内容に置き換えて、AIに貼り付けます。</p>
 <pre class="prompt-box" id="prompt">あなたは中小企業のWeb広告の相談役です。
-Googleタグマネージャーで、Google広告のコンバージョン計測を設定します。
-次の情報をもとに、設計と手順の案を作ってください。
+Google広告の「検索」キャンペーンに入れるアセットの下書きを作ってください。
 
 【商品・サービス】
-【広告の目標（何を・いつまでに・いくつ）】
-【数えたい行動（注文、問い合わせ、予約など）】
-【サンクスページのURLの形】例：/thanks/
-【ホームページを編集できる人】
+【お客様の地域】
+【特徴（事実だけ）】
+【営業時間・予約の方法】
+【ホームページにあるページの名前】
+【お客様にしてほしい行動】
 
 出力してほしいもの：
-1. 数える行動の一覧表（行動／メインかサブか／全件か初回のみか／いつ数えるか）
-2. 作るタグとトリガーの一覧（名前の案と条件）
-3. プレビューで確かめることのチェックリスト
-4. ホームページの制作会社に送る依頼文の下書き
-5. 足りない情報があれば、先に質問する
-画面のボタン名や仕様は変わるので、断定せず「公式ヘルプで確認」と書いてください。</pre>
+1. 広告見出しを15個（全角15文字以内。意味が重ならないようにする。文字数も書く）
+2. 説明文を4個（全角45文字以内。文字数も書く）
+3. サイトリンクを4〜6個（リンクの文字は全角12文字以内。案内するページと、お客様の気持ちも書く）
+4. コールアウトを6個（全角12文字以内）
+5. 撮っておくとよい写真を6枚（何を、どこで、どんな向きで撮るか）
+6. 書いていない特徴は作らず、足りない情報を質問する
+「No.1」「必ず」など、証明できない言葉は使わないでください。</pre>
 <button type="button" class="primary-button" id="copy">指示文をコピー</button>
-<aside class="note"><strong>⚠️ 注意：入力しない情報</strong><p>パスワード、アカウント番号、お客様の名前や連絡先は入力しないでください。AIの答えは、必ず公式ヘルプと自社の画面で確かめます。</p></aside>
-
+<aside class="note"><strong>⚠️ 注意：文字数と事実は、自分で確かめる</strong><p>AIは文字数を数え間違えることや、ないサービスを書くことがあります。パスワードや、お客様の名前や連絡先は入力しないでください。</p></aside>
 </section>
-<section id="section-11" class="lesson-section lesson--practice">
-<header class="section-heading"><span class="section-number">11</span><div><p class="eyebrow">TRY · 自分の力で実習</p><h2>設定メモの間違いを見つけよう</h2></div></header>
-<div class="assignment"><span class="eyebrow">YOUR CHECK</span><h3>整体院「ひだまり」の計測を直す。</h3><p>架空の整体院です。広告の目標は「月6人の新しい予約」です。広告を出す前に、設定メモを見直しています。</p>
-<div class="table-scroll"><table class="data-table"><thead><tr><th>項目</th><th>設定メモ</th></tr></thead><tbody><tr><td>数えたい行動</td><td>予約の完了（サンクスページは /reserve/thanks/）</td></tr><tr><td>コンバージョンのタグのトリガー</td><td>すべてのページ</td></tr><tr><td>数え方</td><td>全件（新しいお客様の人数を知りたい）</td></tr><tr><td>メインにしたもの</td><td>予約の完了、料金ページの閲覧</td></tr><tr><td>プレビュー</td><td>トップページだけ見て終わった</td></tr><tr><td>タグマネージャーの表示</td><td>「ワークスペースの変更：3」と出ている</td></tr></tbody></table></div>
-<p>数えたい行動の「予約の完了」は、正しく決められています。残りの5つを直しましょう。</p><h4>正しい設定を選ぼう</h4><div class="drill">
-<div class="drill-item" data-answer="2" data-why="「すべてのページ」だと、見られるたびに1件になります。サンクスページだけで動かします。"><div id="d1"><b>1. コンバージョンのタグのトリガーは？</b><small>ヒント：予約が終わった人だけが見るページ</small></div><div class="drill-options" role="radiogroup" aria-labelledby="d1"><label><input type="radio" name="d1" value="1"><span>すべてのページ</span></label><label><input type="radio" name="d1" value="2"><span>Page URL が /reserve/thanks/ を含むページだけ</span></label><label><input type="radio" name="d1" value="3"><span>入力フォームのページだけ</span></label></div><p class="answer" aria-live="polite"></p></div>
-<div class="drill-item" data-answer="1" data-why="同じ人の2回目の予約を数えないように、「初回のみ」にします。"><div id="d2"><b>2. 数え方は？</b><small>ヒント：知りたいのは、新しいお客様の「人数」</small></div><div class="drill-options" role="radiogroup" aria-labelledby="d2"><label><input type="radio" name="d2" value="1"><span>初回のみ</span></label><label><input type="radio" name="d2" value="2"><span>全件</span></label></div><p class="answer" aria-live="polite"></p></div>
-<div class="drill-item" data-answer="1" data-why="料金ページを見ただけでは、予約ではありません。メインは予約の完了だけにします。"><div id="d3"><b>3. メインにするものは？</b><small>ヒント：広告の目標そのものだけ</small></div><div class="drill-options" role="radiogroup" aria-labelledby="d3"><label><input type="radio" name="d3" value="1"><span>予約の完了だけ</span></label><label><input type="radio" name="d3" value="2"><span>料金ページの閲覧だけ</span></label><label><input type="radio" name="d3" value="3"><span>予約の完了と、料金ページの閲覧</span></label></div><p class="answer" aria-live="polite"></p></div>
-<div class="drill-item" data-answer="3" data-why="実際にテスト予約をして、サンクスページで1回だけ動くことを確かめます。"><div id="d4"><b>4. プレビューでは、何を確かめる？</b><small>ヒント：トップページを見るだけでは足りない</small></div><div class="drill-options" role="radiogroup" aria-labelledby="d4"><label><input type="radio" name="d4" value="1"><span>トップページが表示されること</span></label><label><input type="radio" name="d4" value="2"><span>タグがすべてのページで動くこと</span></label><label><input type="radio" name="d4" value="3"><span>テスト予約をして、タグが1回だけ動くこと</span></label></div><p class="answer" aria-live="polite"></p></div>
-<div class="drill-item" data-answer="2" data-why="まだ反映していない変更が3つあるという意味です。公開すると、本番に反映されます。"><div id="d5"><b>5. 「ワークスペースの変更：3」と出ています。何が足りない？</b><small>ヒント：本番に反映するための、最後の操作</small></div><div class="drill-options" role="radiogroup" aria-labelledby="d5"><label><input type="radio" name="d5" value="1"><span>タグをもう1つ作る</span></label><label><input type="radio" name="d5" value="2"><span>公開する</span></label><label><input type="radio" name="d5" value="3"><span>ホームページを作り直す</span></label></div><p class="answer" aria-live="polite"></p></div>
-<div class="drill-item" data-answer="1" data-why="試してから公開し、最後にGoogle広告でステータスを確かめます。"><div id="d6"><b>6. 設定を直したあとの、正しい順番は？</b><small>ヒント：本番に反映する前に、まず試す</small></div><div class="drill-options" role="radiogroup" aria-labelledby="d6"><label><input type="radio" name="d6" value="1"><span>プレビューで試す → 公開する → ステータスを確かめる</span></label><label><input type="radio" name="d6" value="2"><span>公開する → プレビューで試す → 広告を出す</span></label><label><input type="radio" name="d6" value="3"><span>広告を出す → 公開する → プレビューで試す</span></label></div><p class="answer" aria-live="polite"></p></div>
+<section id="section-10" class="lesson-section lesson--practice">
+<header class="section-heading"><span class="section-number">10</span><div><p class="eyebrow">TRY · 自分の力で実習</p><h2>整体院「ひだまり」のアセットを選ぼう</h2></div></header>
+<div class="assignment"><span class="eyebrow">STEP BY STEP</span><h3>足すものを、1つずつ選ぼう。</h3><p>架空の整体院です。検索キャンペーンを仮で作り、一時停止にしています。</p>
+<div class="table-scroll"><table class="data-table"><thead><tr><th>項目</th><th>内容</th></tr></thead><tbody><tr><td>お店</td><td>肩こりの相談が多い整体院。予約制で、個室と駐車場がある</td></tr><tr><td>受付</td><td>平日は夜8時まで</td></tr><tr><td>ホームページ</td><td>初めての方へ、料金、院内のようす、予約の4ページ</td></tr><tr><td>アカウント</td><td>開設して1週間。写真はまだない</td></tr></tbody></table></div>
+<h4>順番に答えよう</h4><div class="drill">
+<div class="drill-item" data-answer="2" data-why="一時停止の間は、最適化スコアが出ないことがあります。今は充実度を見ます。"><div id="d1"><b>1. キャンペーンは一時停止のまま。今、目安にするのは？</b><small>ヒント：セクション02の表の、いちばん下の行</small></div><div class="drill-options" role="radiogroup" aria-labelledby="d1"><label><input type="radio" name="d1" value="1"><span>最適化スコア85%</span></label><label><input type="radio" name="d1" value="2"><span>広告アセットの充実度</span></label></div><p class="answer" aria-live="polite"></p></div>
+<div class="drill-item" data-answer="2" data-why="受付時間という、新しい内容が入ります。ほかの2つは、今ある見出しとほぼ同じです。"><div id="d2"><b>2. 見出し「肩こりの整体なら、ひだまり」がある。次に足すなら？</b><small>ヒント：違う内容を足す</small></div><div class="drill-options" role="radiogroup" aria-labelledby="d2"><label><input type="radio" name="d2" value="1"><span>肩こりの整体は、ひだまり</span></label><label><input type="radio" name="d2" value="2"><span>平日は夜8時まで受付</span></label><label><input type="radio" name="d2" value="3"><span>肩こり整体のひだまり</span></label></div><p class="answer" aria-live="polite"></p></div>
+<div class="drill-item" data-answer="2" data-why="根拠を示せない言葉は使いません。候補でも、事実かどうかを確かめます。"><div id="d3"><b>3. 候補に「地域で一番の整体院」と出た。どうする？</b><small>ヒント：証明できる？</small></div><div class="drill-options" role="radiogroup" aria-labelledby="d3"><label><input type="radio" name="d3" value="1"><span>候補なので、そのまま使う</span></label><label><input type="radio" name="d3" value="2"><span>使わない</span></label></div><p class="answer" aria-live="polite"></p></div>
+<div class="drill-item" data-answer="2" data-why="リンクの文字と、開くページの内容を合わせます。"><div id="d4"><b>4. サイトリンク「料金」で開くページは？</b><small>ヒント：お客様が知りたいこと</small></div><div class="drill-options" role="radiogroup" aria-labelledby="d4"><label><input type="radio" name="d4" value="1"><span>トップページ</span></label><label><input type="radio" name="d4" value="2"><span>料金のページ</span></label><label><input type="radio" name="d4" value="3"><span>予約が終わったあとのページ</span></label></div><p class="answer" aria-live="polite"></p></div>
+<div class="drill-item" data-answer="1" data-why="8文字で、事実だけです。2は12文字を超え、3は約束できない内容です。"><div id="d5"><b>5. コールアウトに使えるのは？</b><small>ヒント：全角12文字まで。事実だけ</small></div><div class="drill-options" role="radiogroup" aria-labelledby="d5"><label><input type="radio" name="d5" value="1"><span>予約制・個室あり</span></label><label><input type="radio" name="d5" value="2"><span>初めての方でも落ち着いて受けられる個室です</span></label><label><input type="radio" name="d5" value="3"><span>必ず楽になる整体</span></label></div><p class="answer" aria-live="polite"></p></div>
+<div class="drill-item" data-answer="2" data-why="文字を重ねた画像や、つなげた画像は使えません。"><div id="d6"><b>6. 検索キャンペーンの画像に使えるのは？</b><small>ヒント：あとから何かを重ねていない？</small></div><div class="drill-options" role="radiogroup" aria-labelledby="d6"><label><input type="radio" name="d6" value="1"><span>「初回半額」の文字を重ねた写真</span></label><label><input type="radio" name="d6" value="2"><span>施術室の写真</span></label><label><input type="radio" name="d6" value="3"><span>3枚の写真をつなげた画像</span></label></div><p class="answer" aria-live="polite"></p></div>
+<div class="drill-item" data-answer="2" data-why="条件を満たすまで出てこないことがあります。先に素材を用意しておきます。"><div id="d7"><b>7. 開設して1週間。画像を入れる項目が出てこない。どうする？</b><small>ヒント：開設から60日以上、などの条件がある</small></div><div class="drill-options" role="radiogroup" aria-labelledby="d7"><label><input type="radio" name="d7" value="1"><span>故障なので、アカウントを作り直す</span></label><label><input type="radio" name="d7" value="2"><span>素材を用意して、条件を満たすまで待つ</span></label></div><p class="answer" aria-live="polite"></p></div>
+<div class="drill-item" data-answer="3" data-why="素材がなければ用意します。人の写真や画像を、勝手に使ってはいけません。"><div id="d8"><b>8. 写真が1枚もない。どうする？</b><small>ヒント：文章だけで終わりにしない</small></div><div class="drill-options" role="radiogroup" aria-labelledby="d8"><label><input type="radio" name="d8" value="1"><span>文章だけにして、写真は用意しない</span></label><label><input type="radio" name="d8" value="2"><span>ネットで見つけた写真を使う</span></label><label><input type="radio" name="d8" value="3"><span>お店の写真を撮って用意する</span></label></div><p class="answer" aria-live="polite"></p></div>
 <button type="button" class="primary-button drill-check">答え合わせ</button><p class="drill-score" aria-live="polite"></p>
 </div></div>
-<details><summary>模範解答を見る<span aria-hidden="true">＋</span></summary><div class="detail-body"><p>1. Page URL が /reserve/thanks/ を含むページだけ<br>2. 初回のみ<br>3. 予約の完了だけ<br>4. テスト予約をして、タグが1回だけ動くこと<br>5. 公開する<br>6. プレビューで試す → 公開する → ステータスを確かめる</p><p>テスト予約は、確認が終わったら取り消します。</p></div></details>
+<details><summary>模範解答を見る<span aria-hidden="true">＋</span></summary><div class="detail-body"><p>1. 広告アセットの充実度（一時停止の間は、最適化スコアが出ないことがあります。今は充実度を見ます。）<br>2. 平日は夜8時まで受付（受付時間という、新しい内容が入ります。ほかの2つは、今ある見出しとほぼ同じです。）<br>3. 使わない（根拠を示せない言葉は使いません。候補でも、事実かどうかを確かめます。）<br>4. 料金のページ（リンクの文字と、開くページの内容を合わせます。）<br>5. 予約制・個室あり（8文字で、事実だけです。2は12文字を超え、3は約束できない内容です。）<br>6. 施術室の写真（文字を重ねた画像や、つなげた画像は使えません。）<br>7. 素材を用意して、条件を満たすまで待つ（条件を満たすまで出てこないことがあります。先に素材を用意しておきます。）<br>8. お店の写真を撮って用意する（素材がなければ用意します。人の写真や画像を、勝手に使ってはいけません。）</p></div></details>
 </section>
-<section id="section-12" class="lesson-section lesson--read">
-<header class="section-heading"><span class="section-number">12</span><div><p class="eyebrow">CHECK · 確認テスト</p><h2>5問で確かめよう</h2></div></header>
+<section id="section-11" class="lesson-section lesson--read">
+<header class="section-heading"><span class="section-number">11</span><div><p class="eyebrow">CHECK · 確認テスト</p><h2>5問で確かめよう</h2></div></header>
 <form class="quiz" id="quiz">
-<fieldset data-answer="1" data-why="注文、問い合わせ、予約などの大切な行動のことです。"><legend>Q1. コンバージョンの説明として、正しいのは？</legend><label><input type="radio" name="q1" value="0"> <span>広告が表示された回数</span></label><label><input type="radio" name="q1" value="1"> <span>お店にとって大切な行動をしてもらうこと</span></label><label><input type="radio" name="q1" value="2"> <span>ホームページのページ数</span></label></fieldset><fieldset data-answer="2" data-why="送信が終わった人だけが見る、サンクスページで動かします。"><legend>Q2. 問い合わせを数えるタグは、どのページで動かす？</legend><label><input type="radio" name="q2" value="0"> <span>すべてのページ</span></label><label><input type="radio" name="q2" value="1"> <span>入力フォームのページ</span></label><label><input type="radio" name="q2" value="2"> <span>サンクスページだけ</span></label></fieldset><fieldset data-answer="0" data-why="トリガーは、タグを動かす条件です。"><legend>Q3. トリガーの役割は？</legend><label><input type="radio" name="q3" value="0"> <span>タグをいつ動かすかを決める</span></label><label><input type="radio" name="q3" value="1"> <span>広告の予算を決める</span></label><label><input type="radio" name="q3" value="2"> <span>ホームページのデザインを変える</span></label></fieldset><fieldset data-answer="1" data-why="公開するまで、本番のホームページには反映されません。"><legend>Q4. プレビューでは正しく動いたのに、本番では数えられません。まず確かめるのは？</legend><label><input type="radio" name="q4" value="0"> <span>広告の文章</span></label><label><input type="radio" name="q4" value="1"> <span>タグマネージャーで公開したか</span></label><label><input type="radio" name="q4" value="2"> <span>1日の予算</span></label></fieldset><fieldset data-answer="0" data-why="同じ人が何回送っても、見込みのお客様は1人なので「初回のみ」が向いています。"><legend>Q5. 問い合わせの数え方として、向いているのは？</legend><label><input type="radio" name="q5" value="0"> <span>初回のみ</span></label><label><input type="radio" name="q5" value="1"> <span>全件</span></label><label><input type="radio" name="q5" value="2"> <span>数えない</span></label></fieldset>
+<fieldset data-answer="0" data-why="見出し、説明文、画像、リンクなどの材料のことです。"><legend>Q1. アセットとは？</legend><label><input type="radio" name="q1" value="0"> <span>広告を組み立てる材料</span></label><label><input type="radio" name="q1" value="1"> <span>広告の1日の予算</span></label><label><input type="radio" name="q1" value="2"> <span>広告を出す地域</span></label></fieldset>
+<fieldset data-answer="1" data-why="0〜100%で出ます。1つの広告の材料を見るのは「広告アセットの充実度」です。"><legend>Q2. 最適化スコアは、何を見る目安？</legend><label><input type="radio" name="q2" value="0"> <span>1つの広告の、見出しの数だけ</span></label><label><input type="radio" name="q2" value="1"> <span>アカウントやキャンペーンの設定に、改善できるところがあるか</span></label><label><input type="radio" name="q2" value="2"> <span>ホームページを見た人の数</span></label></fieldset>
+<fieldset data-answer="2" data-why="候補は便利ですが、自動で作られるので、確かめてから使います。"><legend>Q3. 画面に出た見出しの候補は、どう使う？</legend><label><input type="radio" name="q3" value="0"> <span>すべてそのまま入れる</span></label><label><input type="radio" name="q3" value="1"> <span>使わない</span></label><label><input type="radio" name="q3" value="2"> <span>事実と合っているか確かめて、組み合わせる</span></label></fieldset>
+<fieldset data-answer="0" data-why="知りたいことに合わせて、別々のページへ案内します。"><legend>Q4. サイトリンクのページは、どう選ぶ？</legend><label><input type="radio" name="q4" value="0"> <span>お客様の動線を考えて、見てほしいページ</span></label><label><input type="radio" name="q4" value="1"> <span>すべてトップページ</span></label><label><input type="radio" name="q4" value="2"> <span>いちばん新しく作ったページ</span></label></fieldset>
+<fieldset data-answer="1" data-why="計測の設定が終わってから、広告を出し始めます。"><legend>Q5. アセットを入れ終わった。次にすることは？</legend><label><input type="radio" name="q5" value="0"> <span>すぐに広告を出す</span></label><label><input type="radio" name="q5" value="1"> <span>一時停止のまま、計測の設定へ進む</span></label><label><input type="radio" name="q5" value="2"> <span>キャンペーンを削除する</span></label></fieldset>
 <button type="submit" class="primary-button">答え合わせ</button><p id="score" aria-live="polite"></p>
 </form>
 <h3 class="subheading">今日の要点</h3>
-<ul><li>コンバージョンは、注文や問い合わせなどの大切な行動</li><li>タグは「知らせる」、トリガーは「いつ動かすか」</li><li>問い合わせは、サンクスページだけで数える</li><li>プレビューで、1回だけ動くことを確かめる</li><li>「公開」するまで、本番には反映されない</li></ul>
+<ul><li>アセットは広告の材料。違う内容を増やすほど、組み合わせが広がる</li><li>今の目安は「広告アセットの充実度」。最適化スコアは、広告を出し始めてから85%以上を目指す</li><li>候補の文章は、事実かどうかを確かめてから使う</li><li>サイトリンクは、お客様の動線を考えて選ぶ</li><li>画像や動画の素材がなければ、必ず用意する</li></ul>
 </section>
 <div class="completion-area">
 <section class="review" id="review">
@@ -249,19 +225,19 @@ Googleタグマネージャーで、Google広告のコンバージョン計測�
 <h2>今日のチェック</h2>
 <p>できたことにチェックを入れましょう。まだできない項目は、もう一度教材で確認できます。</p>
 <div class="check-progress"><strong id="check-count" aria-live="polite">0 / 5 達成</strong><span>一つずつ、できることを増やそう。</span></div>
-<div class="check-list"><label><input type="checkbox" class="completion-check"><span>自社のコンバージョンを決められた</span></label><label><input type="checkbox" class="completion-check"><span>メインとサブの違いを説明できる</span></label><label><input type="checkbox" class="completion-check"><span>サンクスページだけで動かす理由が分かった</span></label><label><input type="checkbox" class="completion-check"><span>プレビューで確かめることが分かった</span></label><label><input type="checkbox" class="completion-check"><span>公開を忘れるとどうなるか説明できる</span></label></div>
+<div class="check-list"><label><input type="checkbox" class="completion-check"><span>見出しと説明文を、違う内容で増やせた</span></label><label><input type="checkbox" class="completion-check"><span>候補の文章が、事実と合っていることを確かめた</span></label><label><input type="checkbox" class="completion-check"><span>見てほしいページへのサイトリンクを作れた</span></label><label><input type="checkbox" class="completion-check"><span>画像の素材を用意した、または撮る予定を決めた</span></label><label><input type="checkbox" class="completion-check"><span>キャンペーンが、一時停止のままになっている</span></label></div>
 <p id="completion-message" role="status"></p>
 </section>
 </div>
-<footer class="lesson-footer"><button type="button" class="previous unavailable" data-lesson="D07-02 最初の広告設定のやり方">← 前のレッスン</button><button type="button" class="primary-button unavailable" data-lesson="D07-04 キャンペーン種別の選び方">D07-04 <span>キャンペーン種別の選び方 →</span></button></footer>
-<div class="page-footer"><span>Google広告×AI 講座</span><p>D07-03 コンバージョン計測の設定（v2・たたき台）<br>本教材はGoogle公式の教材ではありません。会社名と数値は、すべて学習用の架空のものです。<br>参考：<a href="https://support.google.com/google-ads/answer/16560108?hl=ja">ウェブ コンバージョンの設定</a> ／ <a href="https://support.google.com/tagmanager/answer/6105160?hl=ja">コンバージョンのタグ（GTM）</a> ／ <a href="https://support.google.com/tagmanager/answer/14847097?hl=ja">GTMの設置</a> ／ <a href="https://support.google.com/tagmanager/answer/15756616?hl=ja">GTMでのGoogleタグ</a> ／ <a href="https://support.google.com/tagmanager/answer/7679319?hl=ja">ページビュー トリガー</a> ／ <a href="https://support.google.com/tagmanager/answer/7549390?hl=ja">コンバージョン リンカー</a> ／ <a href="https://support.google.com/tagmanager/answer/6107056?hl=ja">プレビュー</a> ／ <a href="https://support.google.com/tagmanager/answer/6107163?hl=ja">公開とバージョン</a> ／ <a href="https://support.google.com/google-ads/answer/3438531?hl=ja">カウント方法</a> ／ <a href="https://support.google.com/google-ads/answer/11461796?hl=ja">メインとサブ</a> ／ <a href="https://support.google.com/google-ads/answer/10029065?hl=ja">未確認のステータス</a></p><a href="#top">ページ上部へ ↑</a></div>
+<footer class="lesson-footer"><button type="button" class="previous unavailable" data-lesson="D07-02 最初の広告設定のやり方">← 前のレッスン</button><button type="button" class="primary-button unavailable" data-lesson="D07-04 コンバージョン計測の設定">D07-04 <span>コンバージョン計測の設定 →</span></button></footer>
+<div class="page-footer"><span>Google広告×AI 講座</span><p>D07-03 アセットの充実（v1・たたき台）<br>本教材はGoogle公式の教材ではありません。会社名と数値は、すべて学習用の架空のものです。<br>参考：<a href="https://support.google.com/google-ads/answer/9921843?hl=ja">広告アセットの充実度</a> ／ <a href="https://support.google.com/google-ads/answer/9061546?hl=ja">最適化スコア</a> ／ <a href="https://support.google.com/google-ads/answer/7013593?hl=ja">最適化案が消える理由</a> ／ <a href="https://support.google.com/google-ads/answer/7507884?hl=ja">アセット</a> ／ <a href="https://support.google.com/google-ads/answer/2375416?hl=ja">サイトリンク</a> ／ <a href="https://support.google.com/google-ads/answer/6079510?hl=ja">コールアウト</a> ／ <a href="https://support.google.com/google-ads/answer/6280012?hl=ja">構造化スニペット</a> ／ <a href="https://support.google.com/google-ads/answer/9566341?hl=ja">検索の画像アセット</a> ／ <a href="https://support.google.com/google-ads/answer/12497613?hl=ja">会社名とロゴ</a> ／ <a href="https://support.google.com/google-ads/answer/17091269?hl=ja">P-MAXの仕様</a> ／ <a href="https://support.google.com/google-ads/answer/17091672?hl=ja">デマンド ジェネレーションの仕様</a> ／ <a href="https://support.google.com/google-ads/answer/1722129?hl=ja">広告のステータスと審査</a></p><a href="#top">ページ上部へ ↑</a></div>
 </div>
 </main>
 <button type="button" class="help-fab" id="help-fab" aria-haspopup="dialog" aria-controls="help-dialog"><span aria-hidden="true">?</span>困ったとき</button>
 <dialog id="help-dialog" class="help-dialog" aria-labelledby="help-dialog-title">
 <div class="help-dialog-heading"><h2 id="help-dialog-title">困ったときは</h2><button type="button" class="screen-close help-dialog-close">閉じる ×</button></div>
 <p>つまずいたら、まずはこちらを確認しましょう。閉じると、読んでいた場所に戻ります。</p>
-<div class="help-dialog-body"><details><summary>タグが発火しない<span aria-hidden="true">＋</span></summary><div class="detail-body"><p>まず、タグマネージャーで公開したかを確かめます。次に、サンクスページの実際のURLと、トリガーの条件が合っているかを見ます。</p></div></details><details><summary>件数が実際より多い<span aria-hidden="true">＋</span></summary><div class="detail-body"><p>コンバージョンのタグが「すべてのページ」で動いていないか、同じタグが二重に入っていないか、数え方が「全件」になっていないかを確かめます。</p></div></details><details><summary>サンクスページのURLが分からない<span aria-hidden="true">＋</span></summary><div class="detail-body"><p>自分でテスト送信をして、「ありがとうございました」と出たときの、アドレス欄のURLを見ます。</p></div></details><details><summary>送信してもURLが変わらない<span aria-hidden="true">＋</span></summary><div class="detail-body"><p>サンクスページを作れないか、ホームページの制作会社に相談します。セクション06の補足も確認してください。</p></div></details><details><summary>ステータスが「未確認」のまま<span aria-hidden="true">＋</span></summary><div class="detail-body"><p>設定した直後なら、少し待ちます。24時間たっても変わらなければ、公開の状態、IDとラベル、トリガーの条件を見直します。</p></div></details><details><summary>間違えて公開してしまった<span aria-hidden="true">＋</span></summary><div class="detail-body"><p>タグマネージャーの「バージョン」の画面から、前のバージョンを公開し直せます。</p></div></details><details><summary>指示文をコピーできない<span aria-hidden="true">＋</span></summary><div class="detail-body"><p>黒い枠の中の文章を選択して、Ctrl + C（Macは ⌘ + C）でコピーします。</p></div></details></div>
+<div class="help-dialog-body"><details><summary>画像を入れる項目が見つからない<span aria-hidden="true">＋</span></summary><div class="detail-body"><p>検索キャンペーンの画像には、開設から60日以上などの条件があります。素材を用意して、あとで追加します。セクション07で確認します。</p></div></details><details><summary>最適化スコアが出てこない<span aria-hidden="true">＋</span></summary><div class="detail-body"><p>有効なキャンペーンが対象なので、一時停止の間は出ないことがあります。今は「広告アセットの充実度」を見ます。</p></div></details><details><summary>充実度が上がらない<span aria-hidden="true">＋</span></summary><div class="detail-body"><p>似た見出しが並んでいないか、キーワードが入っているか、「固定」を使っていないかを確かめます。</p></div></details><details><summary>サイトリンクが広告に出ない<span aria-hidden="true">＋</span></summary><div class="detail-body"><p>アセットは、いつも全部が出るわけではありません。サイトリンクは2つ以上必要です。</p></div></details><details><summary>教材と画面が違う<span aria-hidden="true">＋</span></summary><div class="detail-body"><p>Google広告の画面は、よく変わります。項目の名前を手がかりに、同じ意味のものを探します。</p></div></details><details><summary>指示文をコピーできない<span aria-hidden="true">＋</span></summary><div class="detail-body"><p>文章を指やマウスで選択し、コピーします。</p></div></details></div>
 </dialog>
 <dialog id="lesson-dialog" aria-labelledby="dialog-title"><button type="button" class="dialog-close" aria-label="閉じる">×</button><span class="eyebrow">COMING NEXT</span><h2 id="dialog-title">次のレッスン</h2><p>こちらのレッスンは、それぞれの教材を開いてください。</p><button type="button" class="primary-button dialog-dismiss">D07-03に戻る</button></dialog>
 </body>
