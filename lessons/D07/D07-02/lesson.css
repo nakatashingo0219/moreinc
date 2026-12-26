@@ -42,7 +42,6 @@
 .drill-item{margin:12px 0;padding:16px 20px;background:#fff;border:1px solid var(--border);border-radius:5px}
 .drill-item b{display:block;color:var(--navy)}
 .drill-item small{display:block;margin:2px 0 8px;font-size:13px;color:var(--muted)}
-.drill-item input[type=text]{width:100%;max-width:420px;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--border-strong);border-radius:4px;background:#fff;color:#102f46}
 .drill-item .answer{margin:8px 0 0;font-size:13px;font-weight:600}
 .drill-item .ok{color:#067647}
 .drill-item .ng{color:#b42318}

@@ -33,17 +33,16 @@ $('copy')?.addEventListener('click', async event => {
   }
 });
 
-// 練習問題の答え合わせ。全角の数字やカンマ、「円」などが付いていても読めるようにする
+// 練習問題（選択式）の答え合わせ
 document.querySelectorAll('.drill').forEach(drill => {
   drill.querySelector('.drill-check').addEventListener('click', () => {
     const items = [...drill.querySelectorAll('.drill-item')];
     let n = 0;
     items.forEach(item => {
-      const field = item.querySelector('input[type=text], input:checked'), p = item.querySelector('.answer');
-      const value = (field?.value ?? '').normalize('NFKC').replace(/[^0-9.]/g, '');
-      const ok = value !== '' && Number(value) === Number(item.dataset.answer);
+      const picked = item.querySelector('input:checked'), p = item.querySelector('.answer');
+      const ok = picked?.value === item.dataset.answer;
       p.className = 'answer ' + (ok ? 'ok' : 'ng');
-      p.textContent = value === '' ? '未回答です。' : ok ? '正解。' + item.dataset.why : 'もう一度。ヒントを見て、考え直してみましょう。';
+      p.textContent = !picked ? '未回答です。' : ok ? '正解。' + item.dataset.why : 'もう一度。ヒントを見て、考え直してみましょう。';
       if (ok) n++;
     });
     drill.querySelector('.drill-score').textContent = `${items.length}問中 ${n}問正解`;
