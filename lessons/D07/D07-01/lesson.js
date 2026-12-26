@@ -43,3 +43,13 @@ $('quiz').addEventListener('submit', event => {
   });
   $('score').textContent = `${all.length}問中 ${n}問正解`;
 });
+
+// assets に画像を置くと、「画像を入れる場所」の枠が画像に置き換わる
+document.querySelectorAll('.capture-pending').forEach(box => {
+  const small = box.querySelector('small');
+  const img = new Image();
+  img.alt = box.querySelector('p').textContent;
+  img.style.cssText = 'max-width:100%;height:auto';
+  img.onload = () => box.replaceWith(img);
+  img.src = small.dataset.src || small.textContent;
+});

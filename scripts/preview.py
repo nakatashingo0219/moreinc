@@ -1,5 +1,5 @@
 """各レッスンを1ファイルにまとめ、タブで切り替える確認用ページを作る。使い方: python3 scripts/preview.py 出力先フォルダ"""
-import pathlib, sys, re
+import base64, pathlib, sys, re
 out = pathlib.Path(sys.argv[1]); out.mkdir(parents=True, exist_ok=True)
 tabs = []
 for d in sorted(pathlib.Path('lessons').glob('*/*/')):
@@ -8,6 +8,9 @@ for d in sorted(pathlib.Path('lessons').glob('*/*/')):
     s = (d / 'index.html').read_text()
     for f in ('style.css', 'lesson.css'):
         s = s.replace(f'<link rel="stylesheet" href="{f}?v=1">', '<style>\n' + (d / f).read_text() + '\n</style>')
+    for img in (d / 'assets').glob('*.png'):
+        uri = 'data:image/png;base64,' + base64.b64encode(img.read_bytes()).decode()
+        s = s.replace(f'<small>assets/{img.name}</small>', f'<small data-src="{uri}">assets/{img.name}</small>')
     js = ''
     for f in ('script.js', 'lesson.js'):
         s = s.replace(f'<script src="{f}?v=1" defer></script>\n', '')
