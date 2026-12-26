@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Google広告を出す前に、目的と予算を数字で決める方法を学ぶ教材。">
+<title>D07-01 目的設定と予算の決め方 | Google広告×AI 進め方編</title>
+<meta name="claude:search" content="Google広告の目的設定と予算の決め方を学ぶHTMLレッスン。手順カード、ワンポイント、ROIの試算フォーム、実践課題、確認テストがある。">
+<link rel="stylesheet" href="style.css?v=1">
+<link rel="stylesheet" href="lesson.css?v=1">
+<script src="script.js?v=1" defer></script>
+<script src="lesson.js?v=1" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">本文へスキップ</a>
+<div class="mobile-header"><span>Google広告×AI 講座</span><button id="menu-toggle" aria-expanded="false" aria-controls="sidebar" type="button">メニュー ☰</button></div>
+<aside class="sidebar" id="sidebar">
+<a href="#top" class="brand">Google広告×AI<br>講座<small>eラーニング</small></a>
+<nav aria-label="講座ナビゲーション">
+<a href="#top" class="home-link">⌂ <span>ホーム</span></a>
+<div class="course-title"><strong>進め方編（D07）</strong></div>
+<button type="button" class="day-link unavailable" data-lesson="D07-00 そもそもGoogle広告とは"><span>D07-00</span>そもそもGoogle広告とは</button>
+<a class="day-link active" href="#top" aria-current="page"><span>D07-01</span>目的設定と予算の決め方</a>
+<button type="button" class="day-link unavailable" data-lesson="D07-02 アカウント開設と計測設定"><span>D07-02</span>アカウント開設と計測設定</button>
+<button type="button" class="day-link unavailable" data-lesson="D07-03 キャンペーン種別の選び方"><span>D07-03</span>キャンペーン種別の選び方</button>
+<button type="button" class="day-link unavailable" data-lesson="D07-04 キーワード・広告文の作り方"><span>D07-04</span>キーワード・広告文の作り方</button>
+<button type="button" class="day-link unavailable" data-lesson="D07-05 審査と配信開始"><span>D07-05</span>審査と配信開始</button>
+<div class="locked"><span aria-hidden="true">▣</span> D08 <small>運用編 · 準備中</small></div>
+</nav>
+<div class="sidebar-bottom"><span class="eyebrow">YOUR PROGRESS</span><div class="progress-label"><span>達成チェック</span><strong id="side-count">0 / 5</strong></div><progress id="side-progress" max="5" value="0" aria-label="達成チェック"></progress><a href="#review">今日のチェックへ <span>↗</span></a></div>
+</aside>
+<main id="main">
+<div class="content" id="top">
+<div class="opening">
+<nav class="breadcrumb" aria-label="パンくず"><a href="#top">ホーム</a><span>›</span><strong>D07-01</strong></nav>
+<header class="hero">
+<div>
+<div class="lesson-tag"><strong>D07 <b>01</b></strong><span>Google広告×AI 進め方編</span></div>
+<h1>目的設定と<br>予算の決め方<span class="title-period">.</span></h1>
+<p>広告の管理画面を開く前に、「何のために出すのか」と「いくらまでなら出せるのか」を数字で決めましょう。</p>
+<div class="meta"><span>◷ 約10〜15分</span><span>初心者向け</span><span>実習あり</span></div>
+<a href="#section-1" class="primary-button">学習をはじめる <span>↓</span></a>
+</div>
+<figure class="hero-image"><div class="capture-pending"><span class="eyebrow">IMAGE · 画像を入れる場所</span><p>完成見本：目的・粗利・ROI・予算を1枚にまとめた「広告の計画メモ」</p><small>assets/d07-01_goal_plan.png</small></div><figcaption>TODAY’S CREATION <span>広告の計画メモ</span></figcaption></figure>
+</header>
+<div class="pace-note"><span aria-hidden="true">ⓘ</span><p>手順を読んだら、そのつど自社の数字をメモしながら、自分のペースで進めてください。</p></div>
+<aside class="note"><strong>💡 Google広告が初めての方へ</strong><p>「クリック単価」などの言葉や料金の仕組みは、先にD07-00「そもそもGoogle広告とは」で確認してください。</p></aside>
+<aside class="note env-note"><strong>画面や仕様について</strong><p>Google広告は、画面や仕様がよく変わります。教材の内容は2026年12月26日に公式ヘルプで確認しました。違いがあるときは、最新の公式ヘルプを確認してください。</p></aside>
+<section class="goals" aria-labelledby="goals-title">
+<div><span class="eyebrow">TODAY’S GOAL</span><h2 id="goals-title">今日のゴール</h2><p>学習の終わりに、<br>できるようになること。</p></div>
+<div class="check-list"><label><input type="checkbox" class="goal-check"><span>自社の現状の数字を整理できる</span></label><label><input type="checkbox" class="goal-check"><span>広告の目的を「何を・いつまでに・いくつ」で言える</span></label><label><input type="checkbox" class="goal-check"><span>粗利を使ってROIを計算できる</span></label><label><input type="checkbox" class="goal-check"><span>予算を決め、出すかどうかを判断できる</span></label></div>
+</section>
+<details class="lesson-map"><summary>今日の学習の流れ <span class="map-summary">9ステップ ＋</span></summary><div class="detail-body"><ol><li><a href="#section-1">広告の前に決めること</a></li><li><a href="#section-2">今の数字を書き出す</a></li><li><a href="#section-3">目的を数字にする</a></li><li><a href="#section-4">利益とROI</a></li><li><a href="#section-5">一緒に実習</a></li><li><a href="#section-6">予算と判断</a></li><li><a href="#section-7">AIを活用する</a></li><li><a href="#section-8">自主実習</a></li><li><a href="#section-9">確認テスト</a></li></ol></div></details>
+</div>
+<div class="chapter-marker"><span>01 / DISCOVER</span><p>広告を出す前に、数字を見る。</p><small>知る・書き出す</small></div>
+<section id="section-1" class="lesson-section lesson--read">
+<header class="section-heading"><span class="section-number">01</span><div><p class="eyebrow">READ · まず知ろう</p><h2>広告の前に、決めること</h2></div></header>
+<p>Google広告は、管理画面を開けばすぐに出せます。でも、先に決めておきたいことが2つあります。<strong>「何のために出すのか（目的）」</strong>と<strong>「いくらまでなら出せるのか（予算）」</strong>です。</p>
+<div class="flow"><span>現状を把握する</span><b aria-hidden="true">→</b><span>目的を決める</span><b aria-hidden="true">→</b><span>利益とROIを試算する</span><b aria-hidden="true">→</b><span>予算を決める</span></div><aside class="note"><strong>💡 現場のワンポイント：つまずきやすいのは「目的の前」</strong><p>初めて広告を出すときは、売上目標や今の数字を把握できていないことがよくあります。現状が分からないと、予算も決められません。</p></aside><details><summary>詳しく見る：ROI（アールオーアイ）とは？<span aria-hidden="true">＋</span></summary><div class="detail-body"><p>投資回収率のことです。使った広告費に対して、どれだけ利益が戻ったかを％で表します。くわしい計算は、セクション04で行います。</p></div></details>
+</section>
+<section id="section-2" class="lesson-section lesson--prepare">
+<header class="section-heading"><span class="section-number">02</span><div><p class="eyebrow">READ &amp; TRY · 現状を知ろう</p><h2>今の数字を書き出そう</h2></div></header>
+<p>まず、次の5つの数字を書き出します。</p>
+<div class="table-scroll"><table class="data-table"><thead><tr><th>調べる数字</th><th>意味</th></tr></thead><tbody><tr><td>月の売上・件数</td><td>今の実力。目標との差を知る出発点</td></tr><tr><td>客単価（1回の購入・契約の金額）</td><td>売上の中身を知る</td></tr><tr><td>粗利（あらり・1件あたり）</td><td>客単価から、原価・送料・手数料などを引いた残り</td></tr><tr><td>成約率</td><td>問い合わせのうち、契約になる割合（通販で直接買われるなら不要）</td></tr><tr><td>今の集客経路</td><td>紹介・SNS・検索・チラシなど、どこから何件来ているか</td></tr></tbody></table></div><article class="howto-card"><span class="eyebrow">TRY · 手順</span><h3>自社の数字を書き出そう</h3><p class="howto-lead">紙でもメモアプリでも大丈夫です。</p>
+<ol class="steps">
+<li><span>01</span><div>直近3か月の売上と件数を確認し、1か月の平均を出す</div></li>
+<li><span>02</span><div>「売上 ÷ 件数」で客単価を出す</div></li>
+<li><span>03</span><div>客単価から原価・送料・手数料を引き、1件あたりの粗利を出す</div></li>
+<li><span>04</span><div>お客様が何を見て来たかを書き出す</div></li>
+</ol>
+</article><aside class="note"><strong>💡 ワンポイント：正確な数字がなくても始められます</strong><p>分からない数字は「概算」と書いておき、分かった時点で直します。空欄のまま進めないことが大切です。</p></aside>
+</section>
+<div class="chapter-marker"><span>02 / PLAN</span><p>目的と利益を、数字にする。</p><small>目的・利益・ROI</small></div>
+<section id="section-3" class="lesson-section lesson--reference">
+<header class="section-heading"><span class="section-number">03</span><div><p class="eyebrow">READ &amp; TRY · 目的を決めよう</p><h2>目的を数字の目標にする</h2></div></header>
+<p>「認知を広げたい」「売上を上げたい」だけでは、結果を判断できません。<strong>何を・いつまでに・いくつ</strong>の形にします。</p>
+<div class="table-scroll"><table class="data-table"><thead><tr><th>Google広告の目標</th><th>向いている場面</th><th>数字の目標の例</th></tr></thead><tbody><tr><td>販売促進</td><td>通販や予約で、直接売りたい</td><td>3か月後までに、月10件の注文</td></tr><tr><td>見込み顧客の獲得</td><td>問い合わせや登録を増やしたい</td><td>3か月後までに、月8件の問い合わせ</td></tr><tr><td>ウェブサイトのトラフィック</td><td>まずサイトを見てもらいたい</td><td>1か月後までに、月300回の訪問</td></tr></tbody></table></div><aside class="note"><strong>💡 ワンポイント：目標は1つに絞る</strong><p>最初の広告では、目標を1つにすると、結果の良し悪しを判断しやすくなります。</p></aside><details><summary>補足：注文や問い合わせは、どうやって数える？<span aria-hidden="true">＋</span></summary><div class="detail-body"><p>「コンバージョン計測」（広告を見た人が、注文や問い合わせをしたかを数える仕組み）の設定が必要です。D07-02で学びます。目標の種類は、キャンペーンの種類によって選べるものが変わります（D07-03）。</p></div></details>
+</section>
+<section id="section-4" class="lesson-section lesson--read">
+<header class="section-heading"><span class="section-number">04</span><div><p class="eyebrow">READ · 利益を考えよう</p><h2>利益とROIを理解する</h2></div></header>
+<p class="formula">ROI（％）＝（広告から得た粗利 − 広告費）÷ 広告費 × 100</p>
+<p>ROIが0％なら、広告費をちょうど回収した状態です。<strong>売上ではなく粗利</strong>で計算します。</p>
+<p>期待値（これくらいになりそう、という見込み）は、次の順に計算します。</p>
+<ol class="steps">
+<li><span>01</span><div>クリック数 ＝ 広告費 ÷ クリック単価（広告が1回クリックされるときの費用）</div></li>
+<li><span>02</span><div>注文数 ＝ クリック数 × 購入率（問い合わせ型は、さらに × 成約率）</div></li>
+<li><span>03</span><div>粗利 ＝ 注文数 × 1件あたりの粗利</div></li>
+</ol><aside class="note"><strong>💡 現場のワンポイント：一番大事なのはROI</strong><p>少額で始める場合こそ、先に商品の利益を把握します。そのうえで、少額の中でどう販売して利益を出すかを試算し、期待値を出してから予算を決めます。</p></aside><aside class="note"><strong>⚠️ 注意：始める前の数字は「仮」です</strong><p>クリック単価は、Google広告の「キーワード プランナー」（キーワードの費用や検索の見込みを調べる道具）の予測が参考になります。利用には、アカウントと支払い情報の設定が必要です。予測は見積もりで、成果を保証するものではありません。</p></aside>
+<div class="capture-pending"><span class="eyebrow">IMAGE · 画像を入れる場所</span><p>キーワード プランナーの予測画面。クリック数と平均クリック単価の場所に番号を付ける</p><small>assets/d07-01_s04_keyword_planner.png</small></div>
+</section>
+<div class="chapter-marker"><span>03 / TRY</span><p>数字を入れて、判断する。</p><small>一緒に実習・予算・AI活用</small></div>
+<section id="section-5" class="lesson-section lesson--workshop">
+<header class="section-heading"><span class="section-number">05</span><div><p class="eyebrow">READ &amp; TRY · 一緒に実習</p><h2>「こむぎ工房」で試算しよう</h2></div></header>
+<p>架空の焼き菓子通販「こむぎ工房」で考えます。客単価4,000円、原価・送料などが1,600円、<strong>粗利は2,400円</strong>。広告費は月30,000円です。</p>
+<div class="table-scroll"><table class="data-table"><thead><tr><th>見込み</th><th>クリック単価</th><th>購入率</th><th>注文数</th><th>粗利</th><th>ROI</th></tr></thead><tbody><tr><td>低め</td><td>80円</td><td>1%</td><td>約3.8件</td><td>9,000円</td><td>−70%</td></tr><tr><td>標準</td><td>60円</td><td>2%</td><td>10件</td><td>24,000円</td><td>−20%</td></tr><tr><td>高め</td><td>50円</td><td>3%</td><td>18件</td><td>43,200円</td><td>＋44%</td></tr></tbody></table></div><p>標準の見込みでは<strong>赤字</strong>です。そこで、詰め合わせ（客単価6,000円・粗利3,600円）にします。購入率が同じ2%なら、粗利は36,000円で、ROIは<strong>＋20%</strong>になります。</p>
+<article class="howto-card"><span class="eyebrow">TRY · 手順</span><h3>下の欄で、自分でも確かめよう</h3><p class="howto-lead">数字を変えると、結果がすぐに変わります。</p>
+<ol class="steps">
+<li><span>01</span><div>そのままの数字（標準の見込み）で、ROIが−20%になることを確かめる</div></li>
+<li><span>02</span><div>「1件あたりの粗利」を3600に変え、ROIが＋20%になることを確かめる</div></li>
+<li><span>03</span><div>自社の数字に置き換えて、低め・標準・高めの3通りを試す</div></li>
+</ol>
+</article><div class="calc"><div><label for="budget">月の広告費（円）</label><input id="budget" type="number" min="0" value="30000"></div><div><label for="profit">1件あたりの粗利（円）</label><input id="profit" type="number" min="0" value="2400"></div><div><label for="cpc">クリック単価（円）</label><input id="cpc" type="number" min="1" value="60"></div><div><label for="cvr">購入率・問い合わせ率（%）</label><input id="cvr" type="number" min="0" step="0.1" value="2"></div><div><label for="close">成約率（%）直接販売は100</label><input id="close" type="number" min="0" max="100" value="100"></div></div>
+<div class="calc-result" id="result" aria-live="polite"></div>
+<aside class="note"><strong>💡 ワンポイント：赤字なら「売り方」を見直す</strong><p>予算を増やす前に、客単価（セット販売など）や、申し込みページの分かりやすさを見直します。</p></aside>
+</section>
+<section id="section-6" class="lesson-section lesson--start">
+<header class="section-heading"><span class="section-number">06</span><div><p class="eyebrow">READ &amp; TRY · 予算を決めよう</p><h2>予算を決めて、出すかを判断する</h2></div></header>
+<p>Google広告では「1日の平均予算」を設定します。月の予算を30.4で割ると目安になります。</p>
+<p class="formula">月30,000円 ÷ 30.4 ＝ 1日あたり約987円</p>
+<aside class="note"><strong>⚠️ 注意：費用は日によって変わります</strong><p>ほとんどのキャンペーンでは、1日の費用は平均予算の最大2倍まで、1か月の費用は平均予算の30.4倍までです。</p></aside>
+<aside class="note"><strong>💡 現場のワンポイント：決まっていないなら、まだ出さない</strong><p>現状の把握と、利益・ROIの試算ができていない状態では、広告は出さないほうがよいと考えます。</p></aside><h3 class="subheading">出す前の5つのチェック</h3>
+<div class="check-list"><label><input type="checkbox" class="goal-check"><span>現状の売上・件数・客単価・粗利を書き出した</span></label><label><input type="checkbox" class="goal-check"><span>目的を「何を・いつまでに・いくつ」で言える</span></label><label><input type="checkbox" class="goal-check"><span>低め・標準・高めのROIを試算した</span></label><label><input type="checkbox" class="goal-check"><span>低めの結果でも、失って困らない金額にしている</span></label><label><input type="checkbox" class="goal-check"><span>見直す日（例：2週間後）を決めた</span></label></div>
+</section>
+<section id="section-7" class="lesson-section lesson--reference">
+<header class="section-heading"><span class="section-number">07</span><div><p class="eyebrow">TRY · AIを活用しよう</p><h2>AIに予算案を手伝ってもらう</h2></div></header>
+<p>【　】の中を自社の数字に置き換えて、AIに貼り付けます。</p>
+<pre class="prompt-box" id="prompt">あなたは中小企業のWeb広告の相談役です。
+次の情報をもとに、Google広告の目的と予算の案を作ってください。
+
+【商品・サービス】
+【客単価】　　　円
+【1件あたりの粗利】　　　円
+【現状の月の件数・売上】
+【目標（何を・いつまでに・いくつ）】
+【想定する月の広告費の上限】　　　円
+
+出力してほしいもの：
+1. 現状と目標の差
+2. 低め・標準・高めの3通りの期待値（クリック単価と購入率は仮定と明記し、計算式も示す）
+3. ROI＝（粗利−広告費）÷広告費 の表
+4. 今は出さないほうがよい理由があれば、その内容
+5. 足りない情報があれば、先に質問する</pre>
+<button type="button" class="primary-button" id="copy">指示文をコピー</button>
+<aside class="note"><strong>⚠️ 注意：入力しない情報</strong><p>お客様の名前や連絡先などの個人情報、社外秘の情報は入力しないでください。AIの計算と仮定は、必ず自分で確かめます。</p></aside>
+</section>
+<section id="section-8" class="lesson-section lesson--practice">
+<header class="section-heading"><span class="section-number">08</span><div><p class="eyebrow">TRY · 自分の力で実習</p><h2>自分でやってみよう</h2></div></header>
+<div class="assignment"><span class="eyebrow">YOUR FIRST PLAN</span><h3>整体院「ひだまり」の予算を考える。</h3><p>架空の整体院です。数字を読んで、出すかどうかを判断しましょう。</p>
+<div class="table-scroll"><table class="data-table"><thead><tr><th>項目</th><th>数字</th></tr></thead><tbody><tr><td>初回の粗利</td><td>5,000円</td></tr><tr><td>問い合わせた人が来院する割合</td><td>50%</td></tr><tr><td>問い合わせ率（仮定）</td><td>3%</td></tr><tr><td>クリック単価（仮定）</td><td>100円</td></tr><tr><td>月の広告費の候補</td><td>30,000円</td></tr><tr><td>今の新規</td><td>月10人</td></tr></tbody></table></div><h4>やること</h4><div class="check-list"><label><input type="checkbox" class="practice-check"><span>目的を「何を・いつまでに・いくつ」で書く</span></label><label><input type="checkbox" class="practice-check"><span>クリック数と問い合わせ数を計算する</span></label><label><input type="checkbox" class="practice-check"><span>成約率を掛けて、来院数と粗利を計算する</span></label><label><input type="checkbox" class="practice-check"><span>初回の粗利でのROIを計算する</span></label><label><input type="checkbox" class="practice-check"><span>出すかどうかを、理由とともに判断する</span></label></div></div>
+<details><summary>模範解答を見る<span aria-hidden="true">＋</span></summary><div class="detail-body"><p><strong>目的の例：</strong>3か月後までに、広告経由の新規来院を月5人にする。</p><p><strong>計算：</strong>30,000円÷100円＝300クリック。300×3%＝問い合わせ9件。9×50%＝来院4.5人。粗利22,500円。ROIは（22,500−30,000）÷30,000＝<strong>−25%</strong>。</p><p><strong>判断の例：</strong>初回だけでは赤字で、月5人にも届きません。2回目以降の来院でどれだけ回収できるかを確認します。分からなければ、失ってもよい金額で期間を決めて試すか、先に問い合わせ率の改善を行います。</p></div></details><details><summary>評価の基準<span aria-hidden="true">＋</span></summary><div class="detail-body"><p>目的に対象・期限・数がそろっているか／売上ではなく粗利で計算しているか／成約率を掛けているか／判断に理由と次の行動があるか。</p></div></details>
+</section>
+<section id="section-9" class="lesson-section lesson--read">
+<header class="section-heading"><span class="section-number">09</span><div><p class="eyebrow">CHECK · 確認テスト</p><h2>4問で確かめよう</h2></div></header>
+<form class="quiz" id="quiz">
+<fieldset data-answer="1" data-why="現状の数字がないと、目標も予算も決められません。"><legend>Q1. 最初にすることは？</legend><label><input type="radio" name="q1" value="0"> <span>広告文を作る</span></label><label><input type="radio" name="q1" value="1"> <span>自社の現状の数字を把握する</span></label><label><input type="radio" name="q1" value="2"> <span>予算を競合に合わせる</span></label></fieldset><fieldset data-answer="2" data-why="（36,000−30,000）÷30,000＝20%です。"><legend>Q2. 広告費30,000円で粗利36,000円。ROIは？</legend><label><input type="radio" name="q2" value="0"> <span>120%</span></label><label><input type="radio" name="q2" value="1"> <span>6%</span></label><label><input type="radio" name="q2" value="2"> <span>20%</span></label></fieldset><fieldset data-answer="0" data-why="ほとんどのキャンペーンでは、平均日予算の30.4倍が上限です。"><legend>Q3. 1日の平均予算が1,000円のとき、1か月の費用の上限は（ほとんどのキャンペーンで）？</legend><label><input type="radio" name="q3" value="0"> <span>30,400円</span></label><label><input type="radio" name="q3" value="1"> <span>60,800円</span></label><label><input type="radio" name="q3" value="2"> <span>上限はない</span></label></fieldset><fieldset data-answer="1" data-why="現状把握と試算ができるまでは、出稿を待ちます。"><legend>Q4. 粗利が分からず、目的も決まっていません。どうする？</legend><label><input type="radio" name="q4" value="0"> <span>少額ならすぐ出す</span></label><label><input type="radio" name="q4" value="1"> <span>まだ出さず、数字を整理する</span></label><label><input type="radio" name="q4" value="2"> <span>AIに任せて出す</span></label></fieldset>
+<button type="submit" class="primary-button">答え合わせ</button><p id="score" aria-live="polite"></p>
+</form>
+</section>
+<div class="completion-area">
+<section class="review" id="review">
+<div class="section-label">CHECK</div>
+<h2>今日のチェック</h2>
+<p>できたことにチェックを入れましょう。まだできない項目は、もう一度教材で確認できます。</p>
+<div class="check-progress"><strong id="check-count" aria-live="polite">0 / 5 達成</strong><span>一つずつ、できることを増やそう。</span></div>
+<div class="check-list"><label><input type="checkbox" class="completion-check"><span>自社の5つの数字を書き出せた</span></label><label><input type="checkbox" class="completion-check"><span>目的を数字の目標にできた</span></label><label><input type="checkbox" class="completion-check"><span>ROIを自分で計算できた</span></label><label><input type="checkbox" class="completion-check"><span>1日の平均予算の目安を出せた</span></label><label><input type="checkbox" class="completion-check"><span>出すか、まだ出さないかを理由とともに決められた</span></label></div>
+<p id="completion-message" role="status"></p>
+</section>
+</div>
+<footer class="lesson-footer"><button type="button" class="previous unavailable" data-lesson="D07-00 そもそもGoogle広告とは">← 前のレッスン</button><button type="button" class="primary-button unavailable" data-lesson="D07-02 アカウント開設と計測設定">D07-02 <span>アカウント開設と計測設定 →</span></button></footer>
+<div class="page-footer"><span>Google広告×AI 講座</span><p>D07-01 目的設定と予算の決め方（v3）<br>本教材はGoogle公式の教材ではありません。会社名と数値は、すべて学習用の架空のものです。<br>参考：<a href="https://support.google.com/google-ads/answer/6385083?hl=ja">1日の平均予算</a> ／ <a href="https://support.google.com/google-ads/answer/7450050?hl=ja">キャンペーン目標</a> ／ <a href="https://support.google.com/google-ads/answer/7337243?hl=ja">キーワード プランナー</a></p><a href="#top">ページ上部へ ↑</a></div>
+</div>
+</main>
+<button type="button" class="help-fab" id="help-fab" aria-haspopup="dialog" aria-controls="help-dialog"><span aria-hidden="true">?</span>困ったとき</button>
+<dialog id="help-dialog" class="help-dialog" aria-labelledby="help-dialog-title">
+<div class="help-dialog-heading"><h2 id="help-dialog-title">困ったときは</h2><button type="button" class="screen-close help-dialog-close">閉じる ×</button></div>
+<p>つまずいたら、まずはこちらを確認しましょう。閉じると、読んでいた場所に戻ります。</p>
+<div class="help-dialog-body"><details><summary>ROIの計算が合わない<span aria-hidden="true">＋</span></summary><div class="detail-body"><p>売上ではなく粗利を使っているか確認します。「（粗利 − 広告費）÷ 広告費 × 100」の順に計算します。</p></div></details><details><summary>粗利が分からない<span aria-hidden="true">＋</span></summary><div class="detail-body"><p>客単価から、原価・送料・手数料を引きます。おおよその数字で始め、後で直します。</p></div></details><details><summary>クリック単価や購入率の見当がつかない<span aria-hidden="true">＋</span></summary><div class="detail-body"><p>低め・標準・高めの3通りで試算します。クリック単価はキーワード プランナーの予測も参考にできます。</p></div></details><details><summary>試算すると赤字になる<span aria-hidden="true">＋</span></summary><div class="detail-body"><p>客単価の見直し（セット販売など）や、申し込みページの改善を先に考えます。出さない判断も正解です。</p></div></details><details><summary>指示文をコピーできない<span aria-hidden="true">＋</span></summary><div class="detail-body"><p>黒い枠の中の文章を選択して、Ctrl + C（Macは ⌘ + C）でコピーします。</p></div></details></div>
+</dialog>
+<dialog id="lesson-dialog" aria-labelledby="dialog-title"><button type="button" class="dialog-close" aria-label="閉じる">×</button><span class="eyebrow">COMING NEXT</span><h2 id="dialog-title">次のレッスン</h2><p>こちらのレッスンは、それぞれの教材を開いてください。</p><button type="button" class="primary-button dialog-dismiss">D07-01に戻る</button></dialog>
+</body>
+</html>
