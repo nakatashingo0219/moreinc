@@ -13,10 +13,12 @@ function calc() {
   $('result').innerHTML = `注文数 約<strong>${orders.toFixed(1)}件</strong>　粗利 <strong>${yen(gross)}</strong>　ROI <strong style="color:${roi < 0 ? '#b42318' : '#067647'}">${roi}%</strong><br>` +
     `1日の平均予算の目安：${yen(b / 30.4)}` + (need === null ? '' : `<br>赤字にならないために必要な購入率・問い合わせ率：${need.toFixed(1)}%以上`);
 }
-['budget', 'profit', 'cpc', 'cvr', 'close'].forEach(i => $(i).addEventListener('input', calc));
-calc();
+if ($('budget')) {
+  ['budget', 'profit', 'cpc', 'cvr', 'close'].forEach(i => $(i).addEventListener('input', calc));
+  calc();
+}
 
-$('copy').addEventListener('click', async event => {
+$('copy')?.addEventListener('click', async event => {
   try {
     await navigator.clipboard.writeText($('prompt').textContent);
     event.target.textContent = 'コピーしました';

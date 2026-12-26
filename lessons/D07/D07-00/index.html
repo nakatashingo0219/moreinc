@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Google広告を使ったことがない人向けに、仕組みと料金を学ぶ教材。">
+<title>D07-00 そもそもGoogle広告とは | Google広告×AI 進め方編</title>
+<meta name="claude:search" content="はじめての人向けに、Google広告の仕組み、クリック課金、用語を学ぶHTMLレッスン。検索結果の見本と確認テストがある。">
+<link rel="stylesheet" href="style.css?v=1">
+<link rel="stylesheet" href="lesson.css?v=1">
+<script src="script.js?v=1" defer></script>
+<script src="lesson.js?v=1" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">本文へスキップ</a>
+<div class="mobile-header"><span>Google広告×AI 講座</span><button id="menu-toggle" aria-expanded="false" aria-controls="sidebar" type="button">メニュー ☰</button></div>
+<aside class="sidebar" id="sidebar">
+<a href="#top" class="brand">Google広告×AI<br>講座<small>eラーニング</small></a>
+<nav aria-label="講座ナビゲーション">
+<a href="#top" class="home-link">⌂ <span>ホーム</span></a>
+<div class="course-title"><strong>進め方編（D07）</strong></div>
+<a class="day-link active" href="#top" aria-current="page"><span>D07-00</span>そもそもGoogle広告とは</a>
+<button type="button" class="day-link unavailable" data-lesson="D07-01 目的設定と予算の決め方"><span>D07-01</span>目的設定と予算の決め方</button>
+<button type="button" class="day-link unavailable" data-lesson="D07-02 アカウント開設と計測設定"><span>D07-02</span>アカウント開設と計測設定</button>
+<button type="button" class="day-link unavailable" data-lesson="D07-03 キャンペーン種別の選び方"><span>D07-03</span>キャンペーン種別の選び方</button>
+<button type="button" class="day-link unavailable" data-lesson="D07-04 キーワード・広告文の作り方"><span>D07-04</span>キーワード・広告文の作り方</button>
+<button type="button" class="day-link unavailable" data-lesson="D07-05 審査と配信開始"><span>D07-05</span>審査と配信開始</button>
+<div class="locked"><span aria-hidden="true">▣</span> D08 <small>運用編 · 準備中</small></div>
+</nav>
+<div class="sidebar-bottom"><span class="eyebrow">YOUR PROGRESS</span><div class="progress-label"><span>達成チェック</span><strong id="side-count">0 / 5</strong></div><progress id="side-progress" max="5" value="0" aria-label="達成チェック"></progress><a href="#review">今日のチェックへ <span>↗</span></a></div>
+</aside>
+<main id="main">
+<div class="content" id="top">
+<div class="opening">
+<nav class="breadcrumb" aria-label="パンくず"><a href="#top">ホーム</a><span>›</span><strong>D07-00</strong></nav>
+<header class="hero">
+<div>
+<div class="lesson-tag"><strong>D07 <b>00</b></strong><span>Google広告×AI 入門</span></div>
+<h1>そもそも<br>Google広告とは<span class="title-period">?</span></h1>
+<p>広告を使ったことがない方へ。どこに出るのか、いつ料金がかかるのかを、やさしく確認します。</p>
+<div class="meta"><span>◷ 約8分</span><span>はじめての人向け</span><span>操作なし</span></div>
+<a href="#section-1" class="primary-button">学習をはじめる <span>↓</span></a>
+</div>
+<figure class="hero-image"><div class="capture-pending"><span class="eyebrow">IMAGE · 画像を入れる場所</span><p>検索した人 → 広告 → ホームページ → 注文、の流れを描いた図</p><small>assets/d07-00_goal_flow.png</small></div><figcaption>TODAY’S GOAL <span>広告の仕組み</span></figcaption></figure>
+</header>
+<div class="pace-note"><span aria-hidden="true">ⓘ</span><p>パソコンの操作はありません。読むだけで大丈夫です。</p></div>
+<aside class="note env-note"><strong>画面や仕様について</strong><p>Google広告は、画面や仕様がよく変わります。教材の内容は2026年12月26日に公式ヘルプで確認しました。違いがあるときは、最新の公式ヘルプを確認してください。</p></aside>
+<section class="goals" aria-labelledby="goals-title">
+<div><span class="eyebrow">TODAY’S GOAL</span><h2 id="goals-title">今日のゴール</h2><p>学習の終わりに、<br>できるようになること。</p></div>
+<div class="check-list"><label><input type="checkbox" class="goal-check"><span>Google広告がどんなサービスかを説明できる</span></label><label><input type="checkbox" class="goal-check"><span>いつ料金がかかるかを説明できる</span></label><label><input type="checkbox" class="goal-check"><span>クリック単価とコンバージョンの意味が分かる</span></label><label><input type="checkbox" class="goal-check"><span>出したあとに「運用」が必要だと分かる</span></label></div>
+</section>
+<details class="lesson-map"><summary>今日の学習の流れ <span class="map-summary">7ステップ ＋</span></summary><div class="detail-body"><ol><li><a href="#section-1">検索した人に出せる広告</a></li><li><a href="#section-2">料金の仕組み</a></li><li><a href="#section-3">よく出る言葉</a></li><li><a href="#section-4">順位の決まり方</a></li><li><a href="#section-5">広告の種類</a></li><li><a href="#section-6">運用とは</a></li><li><a href="#section-7">確認テスト</a></li></ol></div></details>
+</div>
+<div class="chapter-marker"><span>01 / DISCOVER</span><p>Google広告って、なに？</p><small>知る</small></div>
+<section id="section-1" class="lesson-section lesson--read">
+<header class="section-heading"><span class="section-number">01</span><div><p class="eyebrow">READ · まず知ろう</p><h2>検索した人に出せる広告</h2></div></header>
+<p>Google広告は、Googleの検索結果やYouTubeなどに、自社の広告を出せるサービスです。いちばん分かりやすいのは、検索したときに<strong>「スポンサー」</strong>と表示される広告です。</p>
+<div class="serp" role="img" aria-label="検索結果の見本。上に「スポンサー」と表示された広告があり、その下に広告ではない通常の検索結果がある">
+<div class="serp-bar">焼き菓子 ギフト 通販</div>
+<div class="serp-item ad"><span class="serp-tag">スポンサー</span><b>こむぎ工房｜手作り焼き菓子の詰め合わせ</b><small>贈り物に。全国へお届けします。← これが広告</small></div>
+<div class="serp-item"><b>焼き菓子ギフトの選び方</b><small>広告ではない、通常の検索結果</small></div>
+</div><aside class="note"><strong>💡 ワンポイント：「探している人」に届けられる</strong><p>チラシは地域の人に広く配ります。検索の広告は、いまその言葉で探している人に出せます。</p></aside>
+</section>
+<section id="section-2" class="lesson-section lesson--prepare">
+<header class="section-heading"><span class="section-number">02</span><div><p class="eyebrow">READ · お金の仕組み</p><h2>料金は、クリックされたときにかかる</h2></div></header>
+<p>検索の広告は、基本的に<strong>クリック課金</strong>です。画面に表示されただけでは料金はかからず、<strong>クリックされたときに</strong>料金がかかります。</p>
+<div class="flow"><span>広告が表示される（無料）</span><b aria-hidden="true">→</b><span>クリックされる（料金が発生）</span><b aria-hidden="true">→</b><span>ホームページを見る</span><b aria-hidden="true">→</b><span>注文・問い合わせ</span></div><p>たとえば、1回のクリックが60円の場合は、次のようになります（数字は架空です）。</p>
+<div class="table-scroll"><table class="data-table"><thead><tr><th>起きたこと</th><th>回数</th><th>かかる料金</th></tr></thead><tbody><tr><td>広告が表示された</td><td>100回</td><td>0円</td></tr><tr><td>クリックされた</td><td>3回</td><td>60円 × 3回 ＝ 180円</td></tr><tr><td>そのうち注文された</td><td>1件</td><td>追加の料金はなし</td></tr></tbody></table></div><aside class="note"><strong>⚠️ 注意：「売れた分だけ払う」仕組みではありません</strong><p>注文や問い合わせがなくても、クリックされれば料金がかかります。「成果が出たときだけ払う成果報酬型」とは違います。</p></aside><aside class="note"><strong>💡 ワンポイント：使いすぎない仕組みがある</strong><p>「1日の平均予算」を自分で決められます。広告は、いつでも止められます。</p></aside>
+</section>
+<section id="section-3" class="lesson-section lesson--reference">
+<header class="section-heading"><span class="section-number">03</span><div><p class="eyebrow">READ · 言葉を知ろう</p><h2>よく出る5つの言葉</h2></div></header>
+<dl class="definition-grid"><div><dt>表示回数</dt><dd>広告が画面に出た回数。</dd></div><div><dt>クリック</dt><dd>広告が押されて、ホームページなどに移ること。</dd></div><div><dt>クリック単価（CPC）</dt><dd>1回のクリックにかかる料金。</dd></div><div><dt>クリック率（CTR）</dt><dd>表示のうち、クリックされた割合。100回表示で3回なら3%。</dd></div><div><dt>コンバージョン</dt><dd>注文や問い合わせなど、広告の目的になる行動。</dd></div></dl>
+<aside class="note"><strong>💡 ワンポイント：全部を覚えなくて大丈夫</strong><p>まずは「クリックされると料金がかかる」と「目的の行動をコンバージョンと呼ぶ」の2つを押さえます。</p></aside>
+</section>
+<div class="chapter-marker"><span>02 / STRUCTURE</span><p>どうやって、表示されるのか。</p><small>仕組みと種類</small></div>
+<section id="section-4" class="lesson-section lesson--read">
+<header class="section-heading"><span class="section-number">04</span><div><p class="eyebrow">READ · 仕組み</p><h2>お金を多く出せば、1番になる？</h2></div></header>
+<p>広告は、誰かが検索するたびに、<strong>オークション</strong>（どの広告をどの順番で出すかを決める仕組み）で選ばれます。順位は、金額だけでは決まりません。</p>
+<div class="table-scroll"><table class="data-table"><thead><tr><th>順位に関わる主なもの</th><th>かみくだくと</th></tr></thead><tbody><tr><td>入札単価</td><td>1回のクリックに、最大いくら払うか</td></tr><tr><td>広告とホームページの品質</td><td>検索した人の役に立つ内容か</td></tr><tr><td>検索の状況</td><td>検索の言葉、場所、端末、時間など</td></tr><tr><td>競合の状況</td><td>同じ言葉に広告を出す会社がどれだけいるか</td></tr></tbody></table></div><aside class="note"><strong>💡 ワンポイント：分かりやすいホームページも大事</strong><p>広告だけを整えても、移った先のページが分かりにくいと、注文や問い合わせにつながりにくくなります。</p></aside>
+</section>
+<section id="section-5" class="lesson-section lesson--reference">
+<header class="section-heading"><span class="section-number">05</span><div><p class="eyebrow">READ · 種類</p><h2>広告には、いくつかの種類がある</h2></div></header>
+<div class="table-scroll"><table class="data-table"><thead><tr><th>種類</th><th>主に出る場所</th><th>形</th></tr></thead><tbody><tr><td>検索</td><td>Googleの検索結果</td><td>文章の広告</td></tr><tr><td>ディスプレイ</td><td>いろいろなWebサイトなど</td><td>画像の広告</td></tr><tr><td>動画</td><td>YouTube</td><td>動画の広告</td></tr><tr><td>ショッピング</td><td>検索結果の商品一覧など</td><td>商品の写真と価格</td></tr><tr><td>P-MAX（ピーマックス）</td><td>Googleの複数の場所にまとめて</td><td>文章・画像・動画を組み合わせる</td></tr></tbody></table></div><p>この講座では、どれを選ぶかをD07-03で学びます。名前を覚えるだけで大丈夫です。</p>
+</section>
+<div class="chapter-marker"><span>03 / USE</span><p>出して終わり、ではありません。</p><small>運用</small></div>
+<section id="section-6" class="lesson-section lesson--start">
+<header class="section-heading"><span class="section-number">06</span><div><p class="eyebrow">READ · 運用</p><h2>数字を見て、直し続ける</h2></div></header>
+<p>Google広告は、出したあとに数字を確認して直していきます。これを<strong>運用</strong>と呼びます。</p>
+<div class="flow"><span>広告を出す</span><b aria-hidden="true">→</b><span>数字を見る</span><b aria-hidden="true">→</b><span>直す</span><b aria-hidden="true">→</b><span>もう一度見る</span></div><details><summary>例：どんなところを直す？<span aria-hidden="true">＋</span></summary><div class="detail-body"><p>クリックされないなら広告の文章、クリックはされるのに注文がないならホームページの内容、関係のない言葉で表示されているなら検索語句の設定を見直します。くわしくは運用編（D08）で学びます。</p></div></details><aside class="note"><strong>⚠️ 注意：出せば必ず売れるわけではありません</strong><p>商品の利益、予算、ホームページの内容によっては、赤字になることもあります。次のレッスンD07-01で、出す前の判断を学びます。</p></aside>
+</section>
+<section id="section-7" class="lesson-section lesson--read">
+<header class="section-heading"><span class="section-number">07</span><div><p class="eyebrow">CHECK · 確認テスト</p><h2>4問で確かめよう</h2></div></header>
+<form class="quiz" id="quiz"><fieldset data-answer="1" data-why="基本はクリック課金で、表示だけではかかりません。"><legend>Q1. 検索の広告で、基本的に料金がかかるのはいつ？</legend><label><input type="radio" name="q1" value="0"> <span>表示されたとき</span></label><label><input type="radio" name="q1" value="1"> <span>クリックされたとき</span></label><label><input type="radio" name="q1" value="2"> <span>注文されたとき</span></label></fieldset><fieldset data-answer="0" data-why="成果報酬型ではないため、クリックの料金はかかります。"><legend>Q2. クリックされたが、注文はなかった。料金は？</legend><label><input type="radio" name="q2" value="0"> <span>かかる</span></label><label><input type="radio" name="q2" value="1"> <span>かからない</span></label><label><input type="radio" name="q2" value="2"> <span>半額になる</span></label></fieldset><fieldset data-answer="1" data-why="50円×10回＝500円です。"><legend>Q3. 1回50円で10回クリックされた。料金は？</legend><label><input type="radio" name="q3" value="0"> <span>50円</span></label><label><input type="radio" name="q3" value="1"> <span>500円</span></label><label><input type="radio" name="q3" value="2"> <span>5,000円</span></label></fieldset><fieldset data-answer="2" data-why="入札単価だけでなく、品質や検索の状況なども関わります。"><legend>Q4. 広告の順位はどう決まる？</legend><label><input type="radio" name="q4" value="0"> <span>金額の高い順だけ</span></label><label><input type="radio" name="q4" value="1"> <span>申し込んだ順</span></label><label><input type="radio" name="q4" value="2"> <span>金額に加え、広告の品質なども見て決まる</span></label></fieldset><button type="submit" class="primary-button">答え合わせ</button><p id="score" aria-live="polite"></p></form>
+</section>
+<div class="completion-area">
+<section class="review" id="review">
+<div class="section-label">CHECK</div>
+<h2>今日のチェック</h2>
+<p>できたことにチェックを入れましょう。まだできない項目は、もう一度教材で確認できます。</p>
+<div class="check-progress"><strong id="check-count" aria-live="polite">0 / 5 達成</strong><span>一つずつ、できることを増やそう。</span></div>
+<div class="check-list"><label><input type="checkbox" class="completion-check"><span>スポンサー表示の広告を見分けられる</span></label><label><input type="checkbox" class="completion-check"><span>クリックされたときに料金がかかると説明できる</span></label><label><input type="checkbox" class="completion-check"><span>成果報酬型ではないと分かった</span></label><label><input type="checkbox" class="completion-check"><span>クリック単価とコンバージョンを言える</span></label><label><input type="checkbox" class="completion-check"><span>出して終わりではないと分かった</span></label></div>
+<p id="completion-message" role="status"></p>
+</section>
+</div>
+<footer class="lesson-footer"><button disabled type="button" class="previous">← 前のレッスン</button><button type="button" class="primary-button unavailable" data-lesson="D07-01 目的設定と予算の決め方">D07-01 <span>目的設定と予算の決め方 →</span></button></footer>
+<div class="page-footer"><span>Google広告×AI 講座</span><p>D07-00 そもそもGoogle広告とは（v1）<br>本教材はGoogle公式の教材ではありません。会社名と数値は、すべて学習用の架空のものです。<br>参考：<a href="https://support.google.com/google-ads/answer/2464960?hl=ja">クリック単価制</a> ／ <a href="https://support.google.com/google-ads/answer/1722122?hl=ja">広告ランク</a></p><a href="#top">ページ上部へ ↑</a></div>
+</div>
+</main>
+<button type="button" class="help-fab" id="help-fab" aria-haspopup="dialog" aria-controls="help-dialog"><span aria-hidden="true">?</span>困ったとき</button>
+<dialog id="help-dialog" class="help-dialog" aria-labelledby="help-dialog-title">
+<div class="help-dialog-heading"><h2 id="help-dialog-title">困ったときは</h2><button type="button" class="screen-close help-dialog-close">閉じる ×</button></div>
+<p>つまずいたら、まずはこちらを確認しましょう。閉じると、読んでいた場所に戻ります。</p>
+<div class="help-dialog-body"><details><summary>クリック課金と成果報酬型の違いが分からない<span aria-hidden="true">＋</span></summary><div class="detail-body"><p>クリック課金は、クリックされた時点で料金がかかります。注文がなくても同じです。</p></div></details><details><summary>言葉が難しい<span aria-hidden="true">＋</span></summary><div class="detail-body"><p>セクション03の5つの言葉に戻って確認します。</p></div></details><details><summary>自分の会社に向いているか分からない<span aria-hidden="true">＋</span></summary><div class="detail-body"><p>次のレッスンD07-01で、利益と予算を数字にして判断します。</p></div></details></div>
+</dialog>
+<dialog id="lesson-dialog" aria-labelledby="dialog-title"><button type="button" class="dialog-close" aria-label="閉じる">×</button><span class="eyebrow">COMING NEXT</span><h2 id="dialog-title">次のレッスン</h2><p>こちらのレッスンは、それぞれの教材を開いてください。</p><button type="button" class="primary-button dialog-dismiss">D07-00に戻る</button></dialog>
+</body>
+</html>
