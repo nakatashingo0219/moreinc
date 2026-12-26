@@ -50,3 +50,17 @@
 .drill-options label{display:flex;gap:10px;align-items:baseline;padding:7px 0;cursor:pointer}
 .assignment:has(.drill){display:block}
 .lesson-section p+.subheading{margin-top:36px}
+/* 迷ったときの答えと、流れの図 */
+.ok-note{border-left-color:#067647;background:#eefaf4;color:#102f46}
+.ok-note strong{color:#067647}
+.ok-note ul{margin:8px 0;padding-left:1.4em}
+.flow4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:22px 0}
+.flow3{grid-template-columns:repeat(3,1fr);margin:10px 0 0}
+.flow4>div{padding:16px;border:1px solid var(--primary);border-radius:8px;background:#fff;color:var(--navy);font-weight:600}
+.flow4 b{display:block;color:var(--primary-dark)}
+.flow4 small{display:block;font-weight:400;color:var(--muted)}
+.status-figure{margin:24px 0}
+.status-figure figcaption{font-size:13px;color:var(--muted)}
+@media(max-width:600px){.flow4{grid-template-columns:1fr}}
+.data-table th:first-child,.data-table .nowrap{white-space:nowrap}
+.ok-note+.table-scroll td:first-child{white-space:nowrap}
