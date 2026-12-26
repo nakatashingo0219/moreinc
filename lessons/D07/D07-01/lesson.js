@@ -3,20 +3,25 @@ const $ = id => document.getElementById(id);
 const yen = n => Math.round(n).toLocaleString('ja-JP') + '円';
 
 function calc() {
-  const [b, p, c, v, s] = ['budget', 'profit', 'cpc', 'cvr', 'close'].map(i => parseFloat($(i).value));
+  const inquiry = $('mode').value === 'inquiry';
+  $('close-box').hidden = !inquiry;
+  $('cvr-label').textContent = inquiry ? '問い合わせ率（%）クリックした人のうち、問い合わせる人' : '購入率（%）クリックした人のうち、買う人';
+  const [b, p, c, v] = ['budget', 'profit', 'cpc', 'cvr'].map(i => parseFloat($(i).value));
+  const s = inquiry ? parseFloat($('close').value) : 100;
   if (![b, p, c, v, s].every(Number.isFinite) || b <= 0 || c <= 0 || p < 0 || v < 0 || s < 0) {
     $('result').textContent = 'すべての欄に数字を入れてください（広告費とクリック単価は1以上）。';
     return;
   }
-  const orders = b / c * v / 100 * s / 100, gross = orders * p, roi = Math.round((gross - b) / b * 100);
+  const clicks = b / c, leads = clicks * v / 100, orders = leads * s / 100;
+  const gross = orders * p, roi = Math.round((gross - b) / b * 100);
   const need = p > 0 && s > 0 ? c / (p * s / 100) * 100 : null;
-  $('result').innerHTML = `注文数 約<strong>${orders.toFixed(1)}件</strong>　粗利 <strong>${yen(gross)}</strong>　ROI <strong style="color:${roi < 0 ? '#b42318' : '#067647'}">${roi}%</strong><br>` +
-    `1日の平均予算の目安：${yen(b / 30.4)}` + (need === null ? '' : `<br>赤字にならないために必要な購入率・問い合わせ率：${need.toFixed(1)}%以上`);
+  const path = `クリック 約${Math.round(clicks).toLocaleString('ja-JP')}回 → ` +
+    (inquiry ? `問い合わせ 約${leads.toFixed(1)}件 → 契約 約<strong>${orders.toFixed(1)}件</strong>` : `注文 約<strong>${orders.toFixed(1)}件</strong>`);
+  $('result').innerHTML = `${path}<br>粗利 <strong>${yen(gross)}</strong>　ROI <strong style="color:${roi < 0 ? '#b42318' : '#067647'}">${roi}%</strong><br>` +
+    `1日の平均予算の目安：${yen(b / 30.4)}` + (need === null ? '' : `<br>赤字にならないために必要な${inquiry ? '問い合わせ率' : '購入率'}：${need.toFixed(1)}%以上`);
 }
-if ($('budget')) {
-  ['budget', 'profit', 'cpc', 'cvr', 'close'].forEach(i => $(i).addEventListener('input', calc));
-  calc();
-}
+['mode', 'budget', 'profit', 'cpc', 'cvr', 'close'].forEach(i => $(i).addEventListener('input', calc));
+calc();
 
 $('copy')?.addEventListener('click', async event => {
   try {
@@ -26,6 +31,23 @@ $('copy')?.addEventListener('click', async event => {
     getSelection().selectAllChildren($('prompt'));
     event.target.textContent = '選択しました。コピーしてください';
   }
+});
+
+// 練習問題の答え合わせ。全角の数字やカンマ、「円」などが付いていても読めるようにする
+document.querySelectorAll('.drill').forEach(drill => {
+  drill.querySelector('.drill-check').addEventListener('click', () => {
+    const items = [...drill.querySelectorAll('.drill-item')];
+    let n = 0;
+    items.forEach(item => {
+      const field = item.querySelector('input[type=text], input:checked'), p = item.querySelector('.answer');
+      const value = (field?.value ?? '').normalize('NFKC').replace(/[^0-9.]/g, '');
+      const ok = value !== '' && Number(value) === Number(item.dataset.answer);
+      p.className = 'answer ' + (ok ? 'ok' : 'ng');
+      p.textContent = value === '' ? '未回答です。' : ok ? '正解。' + item.dataset.why : 'もう一度。ヒントを見て、考え直してみましょう。';
+      if (ok) n++;
+    });
+    drill.querySelector('.drill-score').textContent = `${items.length}問中 ${n}問正解`;
+  });
 });
 
 $('quiz').addEventListener('submit', event => {

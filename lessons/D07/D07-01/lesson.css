@@ -16,3 +16,23 @@
 .calc-result{color:#102f46}
 .lesson--workshop .calc label{color:#d7ebf3}
 @media(max-width:600px){.lesson--workshop .data-table{min-width:520px}}
+/* 1問ずつ答えが決まる練習問題 */
+.drill{margin:18px 0}
+.drill-item{margin:12px 0;padding:16px 20px;background:#fff;border:1px solid var(--border);border-radius:5px}
+.drill-item b{display:block;color:var(--navy)}
+.drill-item small{display:block;margin:2px 0 8px;font-size:13px;color:var(--muted)}
+.drill-item input[type=text]{width:100%;max-width:420px;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--border-strong);border-radius:4px;background:#fff;color:#102f46}
+.drill-item .answer{margin:8px 0 0;font-size:13px;font-weight:600}
+.drill-item .ok{color:#067647}
+.drill-item .ng{color:#b42318}
+.drill-score{margin-top:10px;font-weight:700}
+/* 売り方ごとの道のりの図と、試算の売り方の選択 */
+.funnel h4{margin:18px 0 6px}
+.funnel .flow strong{display:block;font-size:18px}
+.funnel .flow em{font-style:normal;font-size:12px;font-weight:700;color:var(--primary-dark)}
+.calc .wide{grid-column:1/-1}
+.calc [hidden]{display:none}
+.calc select{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--border-strong);border-radius:4px;background:#fff;color:#102f46}
+.drill-options label{display:flex;gap:10px;align-items:baseline;padding:7px 0;cursor:pointer}
+.assignment:has(.drill){display:block}
+.lesson-section p+.subheading{margin-top:36px}
