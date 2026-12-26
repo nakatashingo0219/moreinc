@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="コンバージョンの意味と、Googleタグマネージャーを使ったGoogle広告のコンバージョン計測の設定を学ぶ教材。">
+<title>D07-03 コンバージョン計測の設定 | Google広告×AI 進め方編</title>
+<meta name="claude:search" content="コンバージョンとは何か、Googleタグマネージャーのタグ・トリガー・プレビュー・公開、サンクスページでの計測を学ぶHTMLレッスン。">
+<link rel="stylesheet" href="style.css?v=1">
+<link rel="stylesheet" href="lesson.css?v=1">
+<script src="script.js?v=1" defer></script>
+<script src="lesson.js?v=1" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">本文へスキップ</a>
+<div class="mobile-header"><span>Google広告×AI 講座</span><button id="menu-toggle" aria-expanded="false" aria-controls="sidebar" type="button">メニュー ☰</button></div>
+<aside class="sidebar" id="sidebar">
+<a href="#top" class="brand">Google広告×AI<br>講座<small>eラーニング</small></a>
+<nav aria-label="講座ナビゲーション">
+<a href="#top" class="home-link">⌂ <span>ホーム</span></a>
+<div class="course-title"><strong>進め方編（D07）</strong></div>
+<button type="button" class="day-link unavailable" data-lesson="D07-00 そもそもGoogle広告とは"><span>D07-00</span>そもそもGoogle広告とは</button>
+<button type="button" class="day-link unavailable" data-lesson="D07-01 目的設定と予算の決め方"><span>D07-01</span>目的設定と予算の決め方</button>
+<button type="button" class="day-link unavailable" data-lesson="D07-02 ログインと最初のキャンペーン"><span>D07-02</span>ログインと最初のキャンペーン</button>
+<a class="day-link active" href="#top" aria-current="page"><span>D07-03</span>コンバージョン計測の設定</a>
+<button type="button" class="day-link unavailable" data-lesson="D07-04 キャンペーン種別の選び方"><span>D07-04</span>キャンペーン種別の選び方</button>
+<button type="button" class="day-link unavailable" data-lesson="D07-05 キーワード・広告文の作り方"><span>D07-05</span>キーワード・広告文の作り方</button>
+<button type="button" class="day-link unavailable" data-lesson="D07-06 審査と配信開始"><span>D07-06</span>審査と配信開始</button>
+<div class="locked"><span aria-hidden="true">▣</span> D08 <small>運用編 · 準備中</small></div>
+</nav>
+<div class="sidebar-bottom"><span class="eyebrow">YOUR PROGRESS</span><div class="progress-label"><span>達成チェック</span><strong id="side-count">0 / 5</strong></div><progress id="side-progress" max="5" value="0" aria-label="達成チェック"></progress><a href="#review">今日のチェックへ <span>↗</span></a></div>
+</aside>
+<main id="main">
+<div class="content" id="top">
+<div class="opening">
+<nav class="breadcrumb" aria-label="パンくず"><a href="#top">ホーム</a><span>›</span><strong>D07-03</strong></nav>
+<header class="hero">
+<div>
+<div class="lesson-tag"><strong>D07 <b>03</b></strong><span>Google広告×AI 進め方編</span></div>
+<h1>コンバージョン計測の<br>設定<span class="title-period">.</span></h1>
+<p>「問い合わせが何件あったか」を、正しく数えられるようにしましょう。Googleタグマネージャーを使って、意味から順番に進めます。</p>
+<div class="meta"><span>◷ 約30分</span><span>初心者向け</span><span>実習あり</span></div>
+<a href="#section-1" class="primary-button">学習をはじめる <span>↓</span></a>
+</div>
+<figure class="hero-image"><div class="capture-pending"><span class="eyebrow">IMAGE · 画像を入れる場所</span><p>完成見本：広告のクリックからサンクスページで1件と数えるまでの「計測の流れ図」</p><small>assets/d07-03_goal_measure.png</small></div><figcaption>TODAY’S CREATION <span>計測の設計メモ</span></figcaption></figure>
+</header>
+<div class="pace-note"><span aria-hidden="true">ⓘ</span><p>約30分は、読む時間と実習の目安です。実際の管理画面での設定は、別に時間をとって進めてください。</p></div>
+<aside class="note"><strong>💡 先に、D07-02を終えておきましょう</strong><p>Google広告のアカウントと、下書きのキャンペーンがある状態から始めます。タグの設置には、ホームページを編集できる人の協力が必要な場合があります。</p></aside>
+<aside class="note env-note"><strong>画面や仕様について</strong><p>Google広告は、画面や仕様がよく変わります。教材の内容は2026年12月26日に公式ヘルプで確認しました。違いがあるときは、最新の公式ヘルプを確認してください。</p></aside>
+<section class="goals" aria-labelledby="goals-title">
+<div><span class="eyebrow">TODAY’S GOAL</span><h2 id="goals-title">今日のゴール</h2><p>学習の終わりに、<br>できるようになること。</p></div>
+<div class="check-list"><label><input type="checkbox" class="goal-check"><span>コンバージョンの意味を説明できる</span></label><label><input type="checkbox" class="goal-check"><span>タグとトリガーの役割が分かる</span></label><label><input type="checkbox" class="goal-check"><span>サンクスページで数える設定の手順が分かる</span></label><label><input type="checkbox" class="goal-check"><span>プレビューで確かめ、公開までできる</span></label></div>
+</section>
+<details class="lesson-map"><summary>今日の学習の流れ <span class="map-summary">12ステップ ＋</span></summary><div class="detail-body"><ol><li><a href="#section-1">コンバージョンって、何？</a></li><li><a href="#section-2">どうやって数えるの？</a></li><li><a href="#section-3">何を、どう数えるかを決めよう</a></li><li><a href="#section-4">タグマネージャーをホームページに入れる</a></li><li><a href="#section-5">Google広告で「数えるもの」を登録する</a></li><li><a href="#section-6">タグとトリガーを作る</a></li><li><a href="#section-7">プレビューで、発火を確かめる</a></li><li><a href="#section-8">忘れずに「公開」する</a></li><li><a href="#section-9">設定の見直しチェック</a></li><li><a href="#section-10">AIに設定の手順書を作ってもらう</a></li><li><a href="#section-11">設定メモの間違いを見つけよう</a></li><li><a href="#section-12">5問で確かめよう</a></li></ol></div></details>
+</div>
+<div class="chapter-marker"><span>01 / KNOW</span><p>何のために数えるのかを、知る。</p><small>コンバージョン・仕組み・設計</small></div>
+<section id="section-1" class="lesson-section lesson--read">
+<header class="section-heading"><span class="section-number">01</span><div><p class="eyebrow">READ · まず知ろう</p><h2>コンバージョンって、何？</h2></div></header>
+<p><strong>コンバージョン</strong>とは、広告を見た人がとってくれた、お店にとって大切な行動のことです。通販なら「注文」、サービス業なら「問い合わせ」や「予約」がこれにあたります。</p>
+<p>この数を自動で数える設定が、<strong>コンバージョン計測</strong>です。設定しないと、Google広告の画面で分かるのは、おもに「何回見られたか」「何回クリックされたか」までです。</p>
+<div class="table-scroll"><table class="data-table"><thead><tr><th></th><th>計測なし</th><th>計測あり</th></tr></thead><tbody><tr><td>分かること</td><td>300回クリックされた</td><td>300回クリックされ、6件の問い合わせがあった</td></tr><tr><td>広告費30,000円の見方</td><td>高いのか安いのか、判断できない</td><td>問い合わせ1件あたり5,000円だと分かる</td></tr><tr><td>次にすること</td><td>勘で決める</td><td>問い合わせにつながった広告に、予算を寄せる</td></tr></tbody></table></div>
+<aside class="note"><strong>💡 現場のワンポイント：「何のことか分からない」まま進めない</strong><p>コンバージョンの意味や、どう設置するのかが分からず、設定がきちんとできていない方がたくさんいます。このレッスンでは、意味から順番に進めます。</p></aside>
+
+</section>
+<section id="section-2" class="lesson-section lesson--reference">
+<header class="section-heading"><span class="section-number">02</span><div><p class="eyebrow">READ · 仕組みを知ろう</p><h2>どうやって数えるの？</h2></div></header>
+<p>問い合わせを送ると「お問い合わせありがとうございました」と表示されるページがあります。これが<strong>サンクスページ（完了ページ）</strong>です。送信が終わった人だけが見るので、「このページが表示されたら1件」と数えます。</p>
+<div class="flow"><span>広告をクリック</span><b aria-hidden="true">→</b><span>ホームページを見る</span><b aria-hidden="true">→</b><span>問い合わせを送る</span><b aria-hidden="true">→</b><span>サンクスページが表示される</span><b aria-hidden="true">→</b><span>1件と数える</span></div>
+<p>「表示されたら知らせる」仕事をするのが<strong>タグ</strong>です。タグをまとめて管理する無料の道具が、<strong>Googleタグマネージャー（GTM）</strong>です。</p>
+<div class="table-scroll"><table class="data-table"><thead><tr><th>言葉</th><th>意味</th><th>防犯ベルにたとえると</th></tr></thead><tbody><tr><td>タグ</td><td>数えた結果を、Google広告へ知らせる短いコード</td><td>ベル本体</td></tr><tr><td>トリガー</td><td>タグを、いつ動かすかの条件</td><td>「このドアが開いたら鳴らす」という決まり</td></tr><tr><td>発火（はっか）</td><td>条件に合って、タグが動くこと</td><td>ベルが鳴ること</td></tr><tr><td>コンテナ</td><td>ホームページ1つ分のタグとトリガーを入れる箱</td><td>建物1つ分の防犯セット</td></tr><tr><td>公開</td><td>作った設定を、本番のホームページに反映すること</td><td>ベルの電源を入れること</td></tr></tbody></table></div>
+<details><summary>補足：タグマネージャーを使うと、何がよいの？<span aria-hidden="true">＋</span></summary><div class="detail-body"><p>最初にホームページへ1回設置すれば、そのあとのタグの追加や変更は、タグマネージャーの画面で行えます。ホームページのコードを、毎回書き換えずに済みます。</p></div></details>
+<details><summary>補足：Cookie（クッキー）とプライバシー<span aria-hidden="true">＋</span></summary><div class="detail-body"><p>計測では、Cookie（ホームページを見た人のブラウザに保存される小さな情報）を使います。どんな情報を集めるのかを、プライバシーポリシーなどで分かりやすく伝えます。必要な対応に迷うときは、専門家に確認してください。Cookieが使えないなどの理由で、実際の件数と完全には一致しないことがあります。</p></div></details>
+
+</section>
+<section id="section-3" class="lesson-section lesson--workshop">
+<header class="section-heading"><span class="section-number">03</span><div><p class="eyebrow">READ &amp; TRY · 一緒に実習</p><h2>何を、どう数えるかを決めよう</h2></div></header>
+<p>設定の前に、3つのことを決めます。</p>
+<div class="table-scroll"><table class="data-table"><thead><tr><th>決めること</th><th>選び方</th></tr></thead><tbody><tr><td>メインか、サブか</td><td><strong>メイン</strong>＝広告の目標そのもの。「コンバージョン」の列に入り、入札（クリックにかける金額）の自動調整にも使われる。<strong>サブ</strong>＝参考として見るだけ</td></tr><tr><td>全件か、初回のみか</td><td><strong>全件</strong>＝1人が2回買えば2件。販売向き。<strong>初回のみ</strong>＝同じ人が何回送っても1件。問い合わせ向き</td></tr><tr><td>いつ数えるか</td><td>サンクスページの表示、またはボタンのクリック</td></tr></tbody></table></div>
+<p>架空の焼き菓子通販「こむぎ工房」の目標は「月10件の注文」です。注文を<strong>メイン・全件</strong>、問い合わせを<strong>サブ・初回のみ</strong>にします。</p>
+<article class="howto-card"><span class="eyebrow">TRY · 手順</span><h3>下の欄で、自分でも設計しよう</h3><p class="howto-lead">選ぶと、設計メモの案が表示されます。</p>
+<ol class="steps">
+<li><span>01</span><div>「注文・購入」のまま、「メイン・全件」になることを確かめる</div></li>
+<li><span>02</span><div>「お問い合わせ・資料請求」に変え、「初回のみ」に変わることを確かめる</div></li>
+<li><span>03</span><div>自社で数えたい行動を選び、結果をメモする</div></li>
+</ol>
+</article>
+<div class="calc"><div><label for="action">数えたい行動</label><select id="action"><option value="buy">注文・購入</option><option value="form">お問い合わせ・資料請求</option><option value="reserve">予約</option><option value="tel">電話番号のタップ</option><option value="view">料金ページなどを見た</option></select></div><div><label for="goal">それは、今回の広告の目標そのもの？</label><select id="goal"><option value="yes">はい</option><option value="no">いいえ（参考に見たい）</option></select></div><div><label for="thanks">終わったあとに、サンクスページが出る？</label><select id="thanks"><option value="yes">はい</option><option value="no">いいえ・分からない</option></select></div></div>
+<div class="calc-result" id="design" aria-live="polite"></div>
+</section>
+<div class="chapter-marker"><span>02 / SET UP</span><p>順番どおりに、設定する。</p><small>設置・広告側・タグとトリガー</small></div>
+<section id="section-4" class="lesson-section lesson--start">
+<header class="section-heading"><span class="section-number">04</span><div><p class="eyebrow">TRY · 設置しよう</p><h2>タグマネージャーをホームページに入れる</h2></div></header>
+<p>まず、タグマネージャーの箱（コンテナ）を作り、ホームページとつなぎます。この作業は、最初の1回だけです。</p>
+<article class="howto-card"><span class="eyebrow">TRY · 手順</span><h3>コンテナを作って、設置しよう</h3><p class="howto-lead">ホームページを編集できる人と一緒に進めると、安心です。</p>
+<ol class="steps">
+<li><span>01</span><div>タグマネージャー（tagmanager.google.com）に、仕事用のGoogleアカウントでログインする</div></li>
+<li><span>02</span><div>アカウント（会社名）とコンテナ（ホームページの名前）を作り、使う場所は「ウェブ」を選ぶ</div></li>
+<li><span>03</span><div>「GTM-」で始まるコンテナIDを選び、設置の案内を開く</div></li>
+<li><span>04</span><div>WordPressやWixなどを使っている場合は、「プラットフォームを選択」から案内に沿って設置する</div></li>
+<li><span>05</span><div>それ以外の場合は、表示されたコードを、すべてのページの&lt;head&gt;のなるべく上に貼る</div></li>
+<li><span>06</span><div>ホームページのURLを入れて「テスト」し、設置できたことを確かめる</div></li>
+</ol>
+</article>
+<div class="capture-pending"><span class="eyebrow">IMAGE · 画像を入れる場所</span><p>タグマネージャーの設置の案内画面。コンテナIDと「テスト」の場所に番号を付ける</p><small>assets/d07-03_s04_install.png</small></div>
+<aside class="note"><strong>⚠️ 注意：先に、今入っているタグを確かめる</strong><p>制作会社やプラグインが、すでにタグを入れていることがあります。同じタグを二重に入れると、1件の問い合わせが2件と数えられることがあります。</p></aside>
+
+</section>
+<section id="section-5" class="lesson-section lesson--read">
+<header class="section-heading"><span class="section-number">05</span><div><p class="eyebrow">TRY · 広告側の準備</p><h2>Google広告で「数えるもの」を登録する</h2></div></header>
+<p>次に、Google広告の画面で<strong>コンバージョン アクション（数える行動1つ分の設定）</strong>を作り、タグに入れる番号をもらいます。</p>
+<article class="howto-card"><span class="eyebrow">TRY · 手順</span><h3>IDとラベルを受け取ろう</h3><p class="howto-lead">セクション03の設計メモを、手元に置きます。</p>
+<ol class="steps">
+<li><span>01</span><div>Google広告の「目標」から「概要」を開き、「＋ コンバージョン アクションを作成」を選ぶ</div></li>
+<li><span>02</span><div>ウェブサイトのコンバージョンを選び、ドメイン（example.comのような部分）を入れて「スキャン」する</div></li>
+<li><span>03</span><div>数える行動に合う種類（購入、問い合わせなど）を選ぶ</div></li>
+<li><span>04</span><div>「コードを使用して手動」で作り、名前、メイン／サブ、数え方を設計メモに合わせる</div></li>
+<li><span>05</span><div>作ったアクションの「タグの設定」で「Google タグ マネージャーを使用する」を開く</div></li>
+<li><span>06</span><div><strong>コンバージョンID</strong>と<strong>コンバージョン ラベル</strong>を、メモに控える</div></li>
+</ol>
+</article>
+<div class="capture-pending"><span class="eyebrow">IMAGE · 画像を入れる場所</span><p>コンバージョンIDとコンバージョン ラベルが表示されている画面。2つの場所に番号を付け、番号そのものは隠す</p><small>assets/d07-03_s05_id_label.png</small></div>
+<div class="table-scroll"><table class="data-table"><thead><tr><th>番号</th><th>何を表す？</th></tr></thead><tbody><tr><td>コンバージョンID</td><td>どのGoogle広告アカウントか（アカウントごとに1つ）</td></tr><tr><td>コンバージョン ラベル</td><td>どの行動か（行動ごとに1つ）</td></tr></tbody></table></div>
+
+</section>
+<section id="section-6" class="lesson-section lesson--reference">
+<header class="section-heading"><span class="section-number">06</span><div><p class="eyebrow">TRY · タグを作ろう</p><h2>タグとトリガーを作る</h2></div></header>
+<p>タグマネージャーに戻り、2つのタグを作ります。大事なのは、<strong>動かす場所（トリガー）の違い</strong>です。</p>
+<div class="table-scroll"><table class="data-table"><thead><tr><th>作るタグ</th><th>トリガー</th><th>役割</th></tr></thead><tbody><tr><td>1. Googleタグ</td><td>すべてのページ</td><td>広告をクリックして来たことを覚えておく</td></tr><tr><td>2. コンバージョンのタグ</td><td><strong>サンクスページだけ</strong></td><td>問い合わせを1件と数える</td></tr></tbody></table></div>
+<article class="howto-card"><span class="eyebrow">TRY · 手順</span><h3>1. Googleタグを作ろう</h3><p class="howto-lead">すでにホームページやタグマネージャーに入っている場合は、重ねて作りません。</p>
+<ol class="steps">
+<li><span>01</span><div>「タグ」から「新規」を選び、「タグの設定」で「Google タグ」を選ぶ</div></li>
+<li><span>02</span><div>Google広告で確かめたタグIDを入れる</div></li>
+<li><span>03</span><div>トリガーで「初期化 - すべてのページ」（Initialization - All Pages）を選び、保存する</div></li>
+</ol>
+</article>
+<article class="howto-card"><span class="eyebrow">TRY · 手順</span><h3>2. コンバージョンのタグを作ろう</h3><p class="howto-lead">先にテスト送信をして、サンクスページのURLを確かめておきます。</p>
+<ol class="steps">
+<li><span>01</span><div>「タグ」から「新規」を選び、「Google 広告」の「Google 広告コンバージョン トラッキング」を選ぶ</div></li>
+<li><span>02</span><div>控えておいたコンバージョンIDと、コンバージョン ラベルを入れる</div></li>
+<li><span>03</span><div>トリガーを新しく作り、種類は「ページビュー」を選ぶ</div></li>
+<li><span>04</span><div>すべてではなく<strong>「一部」のページビュー</strong>を選び、「Page URL」「含む」「/thanks/」のように、サンクスページだけに合う条件を入れる</div></li>
+<li><span>05</span><div>「問い合わせ_サンクスページ」のように、分かる名前を付けて保存する</div></li>
+</ol>
+</article>
+<div class="capture-pending"><span class="eyebrow">IMAGE · 画像を入れる場所</span><p>ページビュー トリガーの設定画面。「一部」を選ぶ場所と、サンクスページのURLの条件を入れる場所に番号を付ける</p><small>assets/d07-03_s06_trigger.png</small></div>
+<aside class="note"><strong>💡 現場のワンポイント：ページを見ただけで、1件にしていませんか？</strong><p>サンクスページで数える設定ならよいのですが、ただのページビューで数えてしまっている方がいます。コンバージョンのタグに「すべてのページ」のトリガーを付けると、ページが見られるたびに1件になってしまいます。</p></aside>
+<details><summary>補足：コンバージョン リンカーは必要？<span aria-hidden="true">＋</span></summary><div class="detail-body"><p>広告のクリックの情報を覚えておくためのタグです。上の手順のように、すべてのページでGoogleタグを動かしている場合は、別に作る必要はありません。</p></div></details>
+<details><summary>補足：サンクスページがない場合<span aria-hidden="true">＋</span></summary><div class="detail-body"><p>送信してもURLが変わらないフォームでは、この方法は使えません。送信ボタンのクリックやフォームの送信を条件にする方法がありますが、入力の間違いで送れなかったときも数えてしまうことがあります。サンクスページを作れないか、先に制作会社に相談するのがおすすめです。</p></div></details>
+<details><summary>補足：注文の金額も数えたい<span aria-hidden="true">＋</span></summary><div class="detail-body"><p>注文ごとに違う金額を送るには、ホームページ側の設定も必要です。また、注文番号（トランザクションID）を一緒に送ると、同じ注文を重ねて数えるのを防げます。難しい場合は、制作会社かMOREに相談してください。</p></div></details>
+
+</section>
+<div class="chapter-marker"><span>03 / CHECK</span><p>確かめて、公開する。</p><small>プレビュー・公開・見直し</small></div>
+<section id="section-7" class="lesson-section lesson--read">
+<header class="section-heading"><span class="section-number">07</span><div><p class="eyebrow">TRY · 動くか確かめよう</p><h2>プレビューで、発火を確かめる</h2></div></header>
+<p><strong>プレビュー</strong>は、公開する前に、自分の画面だけで動きを試せる機能です。ホームページを見ている、ほかの人には影響しません。</p>
+<article class="howto-card"><span class="eyebrow">TRY · 手順</span><h3>テスト送信をしてみよう</h3><p class="howto-lead">テストの問い合わせだと分かるように、社内に伝えてから行います。</p>
+<ol class="steps">
+<li><span>01</span><div>タグマネージャーの右上の「プレビュー」を選ぶ（Tag Assistantが開く）</div></li>
+<li><span>02</span><div>ホームページのトップページのURLを入れて「接続」する</div></li>
+<li><span>03</span><div>開いたホームページの、いくつかのページを見る</div></li>
+<li><span>04</span><div>コンバージョンのタグが、<strong>まだ動いていない</strong>ことを確かめる</div></li>
+<li><span>05</span><div>フォームからテスト送信をして、サンクスページを表示する</div></li>
+<li><span>06</span><div>コンバージョンのタグが、<strong>1回だけ動いた</strong>ことを確かめる</div></li>
+</ol>
+</article>
+<div class="capture-pending"><span class="eyebrow">IMAGE · 画像を入れる場所</span><p>プレビュー中のTag Assistantの画面。サンクスページで、コンバージョンのタグが動いたことを示す場所に番号を付ける</p><small>assets/d07-03_s07_preview.png</small></div>
+<div class="table-scroll"><table class="data-table"><thead><tr><th>結果</th><th>考えられる理由</th><th>直すところ</th></tr></thead><tbody><tr><td>ほかのページでも動いた</td><td>トリガーが「すべてのページ」になっている</td><td>サンクスページだけの条件にする</td></tr><tr><td>サンクスページで動かない</td><td>URLの条件が合っていない</td><td>実際のURLを見て、条件を直す</td></tr><tr><td>2回動いた</td><td>同じタグが二重に入っている</td><td>片方を外す</td></tr><tr><td>接続できない</td><td>コンテナが、そのページに設置されていない</td><td>セクション04の設置を見直す</td></tr></tbody></table></div>
+
+</section>
+<section id="section-8" class="lesson-section lesson--start">
+<header class="section-heading"><span class="section-number">08</span><div><p class="eyebrow">TRY · 公開しよう</p><h2>忘れずに「公開」する</h2></div></header>
+<p>プレビューで動いても、まだ終わりではありません。タグマネージャーの変更は、<strong>「公開」するまで本番のホームページに反映されません</strong>。</p>
+<article class="howto-card"><span class="eyebrow">TRY · 手順</span><h3>公開して、確かめよう</h3><p class="howto-lead">プレビューで正しく動いたことを確かめてから行います。</p>
+<ol class="steps">
+<li><span>01</span><div>タグマネージャーの右上の「公開」を選ぶ（「送信」と表示される場合もある）</div></li>
+<li><span>02</span><div>変更した内容を見直す</div></li>
+<li><span>03</span><div>「問い合わせの計測を追加」のように、バージョン名を付ける</div></li>
+<li><span>04</span><div>「公開」を選ぶ</div></li>
+<li><span>05</span><div>「バージョン」の画面で、公開した日時を確かめる</div></li>
+<li><span>06</span><div>Google広告の「目標」の「概要」で、ステータスを確かめる</div></li>
+</ol>
+</article>
+<div class="capture-pending"><span class="eyebrow">IMAGE · 画像を入れる場所</span><p>タグマネージャーの公開画面。「公開」ボタンと、バージョン名を入れる場所に番号を付ける</p><small>assets/d07-03_s08_publish.png</small></div>
+<aside class="note"><strong>💡 現場のワンポイント：公開を忘れて、発火していないことが多い</strong><p>設定は正しくできているのに、公開を忘れているために、トリガーが発火していない例がよくあります。タグやトリガーを直したときも、そのたびに公開が必要です。</p></aside>
+<div class="table-scroll"><table class="data-table"><thead><tr><th>Google広告のステータス</th><th>意味</th><th>すること</th></tr></thead><tbody><tr><td>未確認</td><td>タグからの知らせが、まだ届いていない</td><td>設定した直後なら、少し待つ。24時間たっても変わらなければ、「トラブルシューティング」から確かめる</td></tr><tr><td>タグが無効</td><td>タグの動きを確認できなくなっている</td><td>タグが外れていないか、公開されているかを確かめる</td></tr><tr><td>最近のコンバージョンはありません</td><td>ここ1〜2週間ほど、広告からのコンバージョンがない</td><td>広告を出す前なら、まだ気にしなくてよい</td></tr></tbody></table></div>
+<aside class="note"><strong>⚠️ 注意：広告を通らないテストは、件数に出ないことがあります</strong><p>コンバージョンは、広告をクリックした人の行動を数えるものです。公開前の確認は、件数ではなく、プレビューでの動きとステータスで行います。</p></aside>
+
+</section>
+<section id="section-9" class="lesson-section lesson--read">
+<header class="section-heading"><span class="section-number">09</span><div><p class="eyebrow">CHECK · 見直そう</p><h2>設定の見直しチェック</h2></div></header>
+<p>広告を出す前に、上から順に確かめます。1つでも「いいえ」があれば、広告を出すのは待ちましょう。</p>
+<div class="check-list"><label><input type="checkbox" class="goal-check"><span>何をコンバージョンにするか、言葉で説明できる</span></label><label><input type="checkbox" class="goal-check"><span>コンバージョンのタグが、サンクスページだけで動く</span></label><label><input type="checkbox" class="goal-check"><span>同じタグが、二重に入っていない</span></label><label><input type="checkbox" class="goal-check"><span>問い合わせは「初回のみ」、販売は「全件」になっている</span></label><label><input type="checkbox" class="goal-check"><span>目標そのものだけを、メインにしている</span></label><label><input type="checkbox" class="goal-check"><span>プレビューで、1回だけ動くことを確かめた</span></label><label><input type="checkbox" class="goal-check"><span>タグマネージャーで「公開」した</span></label></div>
+<aside class="note"><strong>💡 現場のワンポイント：難しいところは、MOREに相談できます</strong><p>設定は、基本的にお客様ご自身で進めます。難しい部分は、MOREの支援プランでお手伝いします。</p></aside>
+<p>準備ができたら、D07-02で作った下書きのキャンペーンに戻り、コンバージョン目標が正しく選ばれているかを確かめます。</p>
+
+</section>
+<div class="chapter-marker"><span>04 / PRACTICE</span><p>自分の力で、見つける。</p><small>AI活用・自主実習・確認テスト</small></div>
+<section id="section-10" class="lesson-section lesson--reference">
+<header class="section-heading"><span class="section-number">10</span><div><p class="eyebrow">TRY · AIを活用しよう</p><h2>AIに設定の手順書を作ってもらう</h2></div></header>
+<p>【　】の中を自社の内容に置き換えて、AIに貼り付けます。</p>
+<pre class="prompt-box" id="prompt">あなたは中小企業のWeb広告の相談役です。
+Googleタグマネージャーで、Google広告のコンバージョン計測を設定します。
+次の情報をもとに、設計と手順の案を作ってください。
+
+【商品・サービス】
+【広告の目標（何を・いつまでに・いくつ）】
+【数えたい行動（注文、問い合わせ、予約など）】
+【サンクスページのURLの形】例：/thanks/
+【ホームページを編集できる人】
+
+出力してほしいもの：
+1. 数える行動の一覧表（行動／メインかサブか／全件か初回のみか／いつ数えるか）
+2. 作るタグとトリガーの一覧（名前の案と条件）
+3. プレビューで確かめることのチェックリスト
+4. ホームページの制作会社に送る依頼文の下書き
+5. 足りない情報があれば、先に質問する
+画面のボタン名や仕様は変わるので、断定せず「公式ヘルプで確認」と書いてください。</pre>
+<button type="button" class="primary-button" id="copy">指示文をコピー</button>
+<aside class="note"><strong>⚠️ 注意：入力しない情報</strong><p>パスワード、アカウント番号、お客様の名前や連絡先は入力しないでください。AIの答えは、必ず公式ヘルプと自社の画面で確かめます。</p></aside>
+
+</section>
+<section id="section-11" class="lesson-section lesson--practice">
+<header class="section-heading"><span class="section-number">11</span><div><p class="eyebrow">TRY · 自分の力で実習</p><h2>設定メモの間違いを見つけよう</h2></div></header>
+<div class="assignment"><span class="eyebrow">YOUR CHECK</span><h3>整体院「ひだまり」の計測を直す。</h3><p>架空の整体院です。広告の目標は「月5人の新規予約」です。広告を出す前に、設定メモを見直しています。</p>
+<div class="table-scroll"><table class="data-table"><thead><tr><th>項目</th><th>設定メモ</th></tr></thead><tbody><tr><td>数えたい行動</td><td>予約の完了（サンクスページは /reserve/thanks/）</td></tr><tr><td>コンバージョンのタグのトリガー</td><td>すべてのページ</td></tr><tr><td>数え方</td><td>全件（新しいお客様の人数を知りたい）</td></tr><tr><td>メインにしたもの</td><td>予約の完了、料金ページの閲覧</td></tr><tr><td>プレビュー</td><td>トップページだけ見て終わった</td></tr><tr><td>タグマネージャーの表示</td><td>「ワークスペースの変更：3」と出ている</td></tr></tbody></table></div>
+<h4>やること</h4><div class="check-list"><label><input type="checkbox" class="practice-check"><span>直したほうがよいところを5つ見つける</span></label><label><input type="checkbox" class="practice-check"><span>それぞれ、なぜ困るのかを書く</span></label><label><input type="checkbox" class="practice-check"><span>正しい設定に書き直す</span></label><label><input type="checkbox" class="practice-check"><span>直したあとにすることを、順番に書く</span></label></div>
+</div>
+<details><summary>ヒントを見る<span aria-hidden="true">＋</span></summary><div class="detail-body"><p>「動く場所」「数え方」「メイン」「試し方」「反映」の5つに注目します。最後の行は、まだ反映していない変更が3つあるという意味です。</p></div></details>
+<details><summary>模範解答を見る<span aria-hidden="true">＋</span></summary><div class="detail-body"><p><strong>1. トリガー：</strong>すべてのページだと、見られるたびに1件になります。「Page URL が /reserve/thanks/ を含む」に変えます。</p><p><strong>2. 数え方：</strong>人数を知りたいので「初回のみ」にします。</p><p><strong>3. メイン：</strong>料金ページの閲覧は、予約ではありません。サブに変えるか、外します。</p><p><strong>4. プレビュー：</strong>テスト予約をして、サンクスページで1回だけ動くことを確かめます。</p><p><strong>5. 公開：</strong>変更が残っているので、まだ公開されていません。公開します。</p><p><strong>順番の例：</strong>設定を直す → プレビューでテスト予約 → 公開 → Google広告のステータスを確かめる → テスト予約を取り消す。</p></div></details>
+<details><summary>評価の基準<span aria-hidden="true">＋</span></summary><div class="detail-body"><p>5つの間違いを見つけているか／理由を、広告の目標と結び付けて書いているか／プレビュー、公開、ステータスの確認の順になっているか。</p></div></details>
+
+</section>
+<section id="section-12" class="lesson-section lesson--read">
+<header class="section-heading"><span class="section-number">12</span><div><p class="eyebrow">CHECK · 確認テスト</p><h2>5問で確かめよう</h2></div></header>
+<form class="quiz" id="quiz">
+<fieldset data-answer="1" data-why="注文、問い合わせ、予約などの大切な行動のことです。"><legend>Q1. コンバージョンの説明として、正しいのは？</legend><label><input type="radio" name="q1" value="0"> <span>広告が表示された回数</span></label><label><input type="radio" name="q1" value="1"> <span>お店にとって大切な行動をしてもらうこと</span></label><label><input type="radio" name="q1" value="2"> <span>ホームページのページ数</span></label></fieldset><fieldset data-answer="2" data-why="送信が終わった人だけが見る、サンクスページで動かします。"><legend>Q2. 問い合わせを数えるタグは、どのページで動かす？</legend><label><input type="radio" name="q2" value="0"> <span>すべてのページ</span></label><label><input type="radio" name="q2" value="1"> <span>入力フォームのページ</span></label><label><input type="radio" name="q2" value="2"> <span>サンクスページだけ</span></label></fieldset><fieldset data-answer="0" data-why="トリガーは、タグを動かす条件です。"><legend>Q3. トリガーの役割は？</legend><label><input type="radio" name="q3" value="0"> <span>タグをいつ動かすかを決める</span></label><label><input type="radio" name="q3" value="1"> <span>広告の予算を決める</span></label><label><input type="radio" name="q3" value="2"> <span>ホームページのデザインを変える</span></label></fieldset><fieldset data-answer="1" data-why="公開するまで、本番のホームページには反映されません。"><legend>Q4. プレビューでは正しく動いたのに、本番では数えられません。まず確かめるのは？</legend><label><input type="radio" name="q4" value="0"> <span>広告の文章</span></label><label><input type="radio" name="q4" value="1"> <span>タグマネージャーで公開したか</span></label><label><input type="radio" name="q4" value="2"> <span>1日の予算</span></label></fieldset><fieldset data-answer="0" data-why="同じ人が何回送っても、見込みのお客様は1人なので「初回のみ」が向いています。"><legend>Q5. 問い合わせの数え方として、向いているのは？</legend><label><input type="radio" name="q5" value="0"> <span>初回のみ</span></label><label><input type="radio" name="q5" value="1"> <span>全件</span></label><label><input type="radio" name="q5" value="2"> <span>数えない</span></label></fieldset>
+<button type="submit" class="primary-button">答え合わせ</button><p id="score" aria-live="polite"></p>
+</form>
+<h3 class="subheading">今日の要点</h3>
+<ul><li>コンバージョンは、注文や問い合わせなどの大切な行動</li><li>タグは「知らせる」、トリガーは「いつ動かすか」</li><li>問い合わせは、サンクスページだけで数える</li><li>プレビューで、1回だけ動くことを確かめる</li><li>「公開」するまで、本番には反映されない</li></ul>
+</section>
+<div class="completion-area">
+<section class="review" id="review">
+<div class="section-label">CHECK</div>
+<h2>今日のチェック</h2>
+<p>できたことにチェックを入れましょう。まだできない項目は、もう一度教材で確認できます。</p>
+<div class="check-progress"><strong id="check-count" aria-live="polite">0 / 5 達成</strong><span>一つずつ、できることを増やそう。</span></div>
+<div class="check-list"><label><input type="checkbox" class="completion-check"><span>自社のコンバージョンを決められた</span></label><label><input type="checkbox" class="completion-check"><span>メインとサブの違いを説明できる</span></label><label><input type="checkbox" class="completion-check"><span>サンクスページだけで動かす理由が分かった</span></label><label><input type="checkbox" class="completion-check"><span>プレビューで確かめることが分かった</span></label><label><input type="checkbox" class="completion-check"><span>公開を忘れるとどうなるか説明できる</span></label></div>
+<p id="completion-message" role="status"></p>
+</section>
+</div>
+<footer class="lesson-footer"><button type="button" class="previous unavailable" data-lesson="D07-02 ログインと最初のキャンペーン">← 前のレッスン</button><button type="button" class="primary-button unavailable" data-lesson="D07-04 キャンペーン種別の選び方">D07-04 <span>キャンペーン種別の選び方 →</span></button></footer>
+<div class="page-footer"><span>Google広告×AI 講座</span><p>D07-03 コンバージョン計測の設定（v1・たたき台）<br>本教材はGoogle公式の教材ではありません。会社名と数値は、すべて学習用の架空のものです。<br>参考：<a href="https://support.google.com/google-ads/answer/16560108?hl=ja">ウェブ コンバージョンの設定</a> ／ <a href="https://support.google.com/tagmanager/answer/6105160?hl=ja">コンバージョンのタグ（GTM）</a> ／ <a href="https://support.google.com/tagmanager/answer/14847097?hl=ja">GTMの設置</a> ／ <a href="https://support.google.com/tagmanager/answer/15756616?hl=ja">GTMでのGoogleタグ</a> ／ <a href="https://support.google.com/tagmanager/answer/7679319?hl=ja">ページビュー トリガー</a> ／ <a href="https://support.google.com/tagmanager/answer/7549390?hl=ja">コンバージョン リンカー</a> ／ <a href="https://support.google.com/tagmanager/answer/6107056?hl=ja">プレビュー</a> ／ <a href="https://support.google.com/tagmanager/answer/6107163?hl=ja">公開とバージョン</a> ／ <a href="https://support.google.com/google-ads/answer/3438531?hl=ja">カウント方法</a> ／ <a href="https://support.google.com/google-ads/answer/11461796?hl=ja">メインとサブ</a> ／ <a href="https://support.google.com/google-ads/answer/10029065?hl=ja">未確認のステータス</a></p><a href="#top">ページ上部へ ↑</a></div>
+</div>
+</main>
+<button type="button" class="help-fab" id="help-fab" aria-haspopup="dialog" aria-controls="help-dialog"><span aria-hidden="true">?</span>困ったとき</button>
+<dialog id="help-dialog" class="help-dialog" aria-labelledby="help-dialog-title">
+<div class="help-dialog-heading"><h2 id="help-dialog-title">困ったときは</h2><button type="button" class="screen-close help-dialog-close">閉じる ×</button></div>
+<p>つまずいたら、まずはこちらを確認しましょう。閉じると、読んでいた場所に戻ります。</p>
+<div class="help-dialog-body"><details><summary>タグが発火しない<span aria-hidden="true">＋</span></summary><div class="detail-body"><p>まず、タグマネージャーで公開したかを確かめます。次に、サンクスページの実際のURLと、トリガーの条件が合っているかを見ます。</p></div></details><details><summary>件数が実際より多い<span aria-hidden="true">＋</span></summary><div class="detail-body"><p>コンバージョンのタグが「すべてのページ」で動いていないか、同じタグが二重に入っていないか、数え方が「全件」になっていないかを確かめます。</p></div></details><details><summary>サンクスページのURLが分からない<span aria-hidden="true">＋</span></summary><div class="detail-body"><p>自分でテスト送信をして、「ありがとうございました」と出たときの、アドレス欄のURLを見ます。</p></div></details><details><summary>送信してもURLが変わらない<span aria-hidden="true">＋</span></summary><div class="detail-body"><p>サンクスページを作れないか、ホームページの制作会社に相談します。セクション06の補足も確認してください。</p></div></details><details><summary>ステータスが「未確認」のまま<span aria-hidden="true">＋</span></summary><div class="detail-body"><p>設定した直後なら、少し待ちます。24時間たっても変わらなければ、公開の状態、IDとラベル、トリガーの条件を見直します。</p></div></details><details><summary>間違えて公開してしまった<span aria-hidden="true">＋</span></summary><div class="detail-body"><p>タグマネージャーの「バージョン」の画面から、前のバージョンを公開し直せます。</p></div></details><details><summary>指示文をコピーできない<span aria-hidden="true">＋</span></summary><div class="detail-body"><p>黒い枠の中の文章を選択して、Ctrl + C（Macは ⌘ + C）でコピーします。</p></div></details></div>
+</dialog>
+<dialog id="lesson-dialog" aria-labelledby="dialog-title"><button type="button" class="dialog-close" aria-label="閉じる">×</button><span class="eyebrow">COMING NEXT</span><h2 id="dialog-title">次のレッスン</h2><p>こちらのレッスンは、それぞれの教材を開いてください。</p><button type="button" class="primary-button dialog-dismiss">D07-03に戻る</button></dialog>
+</body>
+</html>

@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Google広告にログインし、キャンペーンと広告グループの意味を理解して、最初のキャンペーンを下書きで作る方法を学ぶ教材。">
+<title>D07-02 ログインと最初のキャンペーン | Google広告×AI 進め方編</title>
+<meta name="claude:search" content="Google広告のログイン後の進め方、キャンペーンと広告グループの違い、最初の検索キャンペーンの下書き作成を学ぶHTMLレッスン。">
+<link rel="stylesheet" href="style.css?v=1">
+<link rel="stylesheet" href="lesson.css?v=1">
+<script src="script.js?v=1" defer></script>
+<script src="lesson.js?v=1" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">本文へスキップ</a>
+<div class="mobile-header"><span>Google広告×AI 講座</span><button id="menu-toggle" aria-expanded="false" aria-controls="sidebar" type="button">メニュー ☰</button></div>
+<aside class="sidebar" id="sidebar">
+<a href="#top" class="brand">Google広告×AI<br>講座<small>eラーニング</small></a>
+<nav aria-label="講座ナビゲーション">
+<a href="#top" class="home-link">⌂ <span>ホーム</span></a>
+<div class="course-title"><strong>進め方編（D07）</strong></div>
+<button type="button" class="day-link unavailable" data-lesson="D07-00 そもそもGoogle広告とは"><span>D07-00</span>そもそもGoogle広告とは</button>
+<button type="button" class="day-link unavailable" data-lesson="D07-01 目的設定と予算の決め方"><span>D07-01</span>目的設定と予算の決め方</button>
+<a class="day-link active" href="#top" aria-current="page"><span>D07-02</span>ログインと最初のキャンペーン</a>
+<button type="button" class="day-link unavailable" data-lesson="D07-03 コンバージョン計測の設定"><span>D07-03</span>コンバージョン計測の設定</button>
+<button type="button" class="day-link unavailable" data-lesson="D07-04 キャンペーン種別の選び方"><span>D07-04</span>キャンペーン種別の選び方</button>
+<button type="button" class="day-link unavailable" data-lesson="D07-05 キーワード・広告文の作り方"><span>D07-05</span>キーワード・広告文の作り方</button>
+<button type="button" class="day-link unavailable" data-lesson="D07-06 審査と配信開始"><span>D07-06</span>審査と配信開始</button>
+<div class="locked"><span aria-hidden="true">▣</span> D08 <small>運用編 · 準備中</small></div>
+</nav>
+<div class="sidebar-bottom"><span class="eyebrow">YOUR PROGRESS</span><div class="progress-label"><span>達成チェック</span><strong id="side-count">0 / 5</strong></div><progress id="side-progress" max="5" value="0" aria-label="達成チェック"></progress><a href="#review">今日のチェックへ <span>↗</span></a></div>
+</aside>
+<main id="main">
+<div class="content" id="top">
+<div class="opening">
+<nav class="breadcrumb" aria-label="パンくず"><a href="#top">ホーム</a><span>›</span><strong>D07-02</strong></nav>
+<header class="hero">
+<div>
+<div class="lesson-tag"><strong>D07 <b>02</b></strong><span>Google広告×AI 進め方編</span></div>
+<h1>ログインと<br>最初のキャンペーン<span class="title-period">.</span></h1>
+<p>「キャンペーンって何？」で止まらないように、言葉の意味を知ってから、最初のキャンペーンを下書きで作りましょう。</p>
+<div class="meta"><span>◷ 約30分</span><span>初心者向け</span><span>実習あり</span></div>
+<a href="#section-1" class="primary-button">学習をはじめる <span>↓</span></a>
+</div>
+<figure class="hero-image"><div class="capture-pending"><span class="eyebrow">IMAGE · 画像を入れる場所</span><p>完成見本：キャンペーン・広告グループ・キーワード・広告を、箱の中の箱で表した「広告の構成図」</p><small>assets/d07-02_goal_structure.png</small></div><figcaption>TODAY’S CREATION <span>広告の構成図</span></figcaption></figure>
+</header>
+<div class="pace-note"><span aria-hidden="true">ⓘ</span><p>約30分は、読む時間と実習の目安です。実際の管理画面での設定は、別に時間をとって進めてください。</p></div>
+<aside class="note"><strong>💡 先に、D07-01を終えておきましょう</strong><p>目的と1日の予算を、ここで使います。このレッスンは、Googleアカウントを持っている方が対象です。</p></aside>
+<aside class="note env-note"><strong>画面や仕様について</strong><p>Google広告は、画面や仕様がよく変わります。教材の内容は2026年12月26日に公式ヘルプで確認しました。違いがあるときは、最新の公式ヘルプを確認してください。</p></aside>
+<section class="goals" aria-labelledby="goals-title">
+<div><span class="eyebrow">TODAY’S GOAL</span><h2 id="goals-title">今日のゴール</h2><p>学習の終わりに、<br>できるようになること。</p></div>
+<div class="check-list"><label><input type="checkbox" class="goal-check"><span>キャンペーンと広告グループの違いを説明できる</span></label><label><input type="checkbox" class="goal-check"><span>ログインして、アカウントの設定を進められる</span></label><label><input type="checkbox" class="goal-check"><span>最初のキャンペーンを、下書きで作れる</span></label><label><input type="checkbox" class="goal-check"><span>公開の前に、確かめることが分かる</span></label></div>
+</section>
+<details class="lesson-map"><summary>今日の学習の流れ <span class="map-summary">10ステップ ＋</span></summary><div class="detail-body"><ol><li><a href="#section-1">ログインしたあと、何が起きる？</a></li><li><a href="#section-2">キャンペーンと広告グループの意味</a></li><li><a href="#section-3">「こむぎ工房」の設定を、階層に分けよう</a></li><li><a href="#section-4">ログインして、アカウントの設定をする</a></li><li><a href="#section-5">最初のキャンペーンを、下書きで作る</a></li><li><a href="#section-6">広告グループと広告を、仮で入れる</a></li><li><a href="#section-7">公開の前で、止める</a></li><li><a href="#section-8">AIに構成の案を作ってもらう</a></li><li><a href="#section-9">整体院「ひだまり」の構成を考えよう</a></li><li><a href="#section-10">5問で確かめよう</a></li></ol></div></details>
+</div>
+<div class="chapter-marker"><span>01 / KNOW</span><p>作る前に、言葉の意味を知る。</p><small>ログイン・3つの階層</small></div>
+<section id="section-1" class="lesson-section lesson--read">
+<header class="section-heading"><span class="section-number">01</span><div><p class="eyebrow">READ · まず知ろう</p><h2>ログインしたあと、何が起きる？</h2></div></header>
+<p>Google広告に初めてログインすると、会社の情報に続いて、<strong>キャンペーン（広告の設定のまとまり）</strong>の目標や予算を聞かれます。言葉の意味が分からないまま進めると、途中で手が止まってしまいます。</p>
+<p>そこで今回は、先に言葉の意味をつかみ、そのあとで最初のキャンペーンを<strong>下書き</strong>として作ります。</p>
+<div class="flow"><span>ログインする</span><b aria-hidden="true">→</b><span>3つの階層を知る</span><b aria-hidden="true">→</b><span>アカウントの設定をする</span><b aria-hidden="true">→</b><span>下書きを作る</span><b aria-hidden="true">→</b><span>公開の前で止める</span></div>
+<aside class="note"><strong>💡 現場のワンポイント：「これ、どうしたらいいですか？」が多い場所</strong><p>ログインして最初にキャンペーンを作るところで、キャンペーンや広告グループの意味が分からず、手が止まるお客様が多くいます。先にセクション02を読んでから、画面を開きましょう。</p></aside>
+<aside class="note"><strong>⚠️ 注意：このレッスンでは、まだ広告を公開しません</strong><p>注文や問い合わせを数える準備（D07-03）が終わってから公開します。</p></aside>
+
+</section>
+<section id="section-2" class="lesson-section lesson--reference">
+<header class="section-heading"><span class="section-number">02</span><div><p class="eyebrow">READ · 言葉を知ろう</p><h2>キャンペーンと広告グループの意味</h2></div></header>
+<p>Google広告は、大きな箱の中に小さな箱が入った形をしています。お店の売り場にたとえると、分かりやすくなります。</p>
+<div class="tree"><div><b>アカウント</b><small>お店全体。ログインと支払いの単位</small><div><b>キャンペーン</b><small>売り場。目的・予算・広告を出す場所や地域を決める</small><div><b>広告グループ</b><small>棚。同じテーマのキーワードと広告をまとめる</small><div><b>キーワード と 広告</b><small>商品札。どんな検索に、どんな文章を見せるか</small></div></div></div></div></div>
+<div class="table-scroll"><table class="data-table"><thead><tr><th>階層</th><th>決めること</th><th>こむぎ工房の例</th></tr></thead><tbody><tr><td>キャンペーン</td><td>目的、1日の予算、広告を出す場所・地域</td><td>焼き菓子の通販（1日987円・全国）</td></tr><tr><td>広告グループ</td><td>キーワードと広告をまとめるテーマ</td><td>「誕生日ギフト」「内祝い」</td></tr><tr><td>キーワード</td><td>どんな検索のときに広告を出したいか</td><td>「焼き菓子 誕生日 プレゼント」など</td></tr><tr><td>広告</td><td>検索結果に出す文章と、開くページ</td><td>誕生日向けの文章と、詰め合わせのページ</td></tr></tbody></table></div>
+<aside class="note"><strong>💡 ワンポイント：迷ったら「お金と場所」か「テーマ」か</strong><p>予算や地域に関することはキャンペーン、キーワードのテーマに関することは広告グループで決めます。</p></aside>
+<details><summary>詳しく見る：なぜ広告グループを分けるの？<span aria-hidden="true">＋</span></summary><div class="detail-body"><p>「誕生日ギフト」を探す人と「内祝い」を探す人では、見たい文章が違います。テーマごとに分けると、検索した言葉に合った広告を見せやすくなります。</p></div></details>
+
+</section>
+<section id="section-3" class="lesson-section lesson--workshop">
+<header class="section-heading"><span class="section-number">03</span><div><p class="eyebrow">READ &amp; TRY · 一緒に実習</p><h2>「こむぎ工房」の設定を、階層に分けよう</h2></div></header>
+<p>架空の焼き菓子通販「こむぎ工房」が決めたことを並べました。それぞれ、どの階層で決めることでしょうか。</p>
+<article class="howto-card"><span class="eyebrow">TRY · 手順</span><h3>下の欄で、階層を選ぼう</h3><p class="howto-lead">選ぶと、すぐに答えが出ます。</p>
+<ol class="steps">
+<li><span>01</span><div>6つの項目を、上から順に選ぶ</div></li>
+<li><span>02</span><div>違っていたら、セクション02の図を見直す</div></li>
+<li><span>03</span><div>6つとも「正解」になるまで選び直す</div></li>
+</ol>
+</article>
+<div class="calc sorter"><div><label for="s1">1日の予算を987円にする</label><select id="s1" data-answer="c"><option value="">選んでください</option><option value="c">キャンペーン</option><option value="g">広告グループ</option><option value="k">キーワード</option><option value="a">広告</option></select><p class="answer" aria-live="polite"></p></div><div><label for="s2">「内祝い」のテーマでまとめる</label><select id="s2" data-answer="g"><option value="">選んでください</option><option value="c">キャンペーン</option><option value="g">広告グループ</option><option value="k">キーワード</option><option value="a">広告</option></select><p class="answer" aria-live="polite"></p></div><div><label for="s3">「内祝い 焼き菓子」という検索に出したい</label><select id="s3" data-answer="k"><option value="">選んでください</option><option value="c">キャンペーン</option><option value="g">広告グループ</option><option value="k">キーワード</option><option value="a">広告</option></select><p class="answer" aria-live="polite"></p></div><div><label for="s4">広告を出す地域を全国にする</label><select id="s4" data-answer="c"><option value="">選んでください</option><option value="c">キャンペーン</option><option value="g">広告グループ</option><option value="k">キーワード</option><option value="a">広告</option></select><p class="answer" aria-live="polite"></p></div><div><label for="s5">「個包装で配りやすい」という文章を見せる</label><select id="s5" data-answer="a"><option value="">選んでください</option><option value="c">キャンペーン</option><option value="g">広告グループ</option><option value="k">キーワード</option><option value="a">広告</option></select><p class="answer" aria-live="polite"></p></div><div><label for="s6">クリックしたら詰め合わせのページを開く</label><select id="s6" data-answer="a"><option value="">選んでください</option><option value="c">キャンペーン</option><option value="g">広告グループ</option><option value="k">キーワード</option><option value="a">広告</option></select><p class="answer" aria-live="polite"></p></div></div>
+<div class="calc-result" id="sorted" aria-live="polite"></div>
+</section>
+<div class="chapter-marker"><span>02 / BUILD</span><p>下書きとして、作ってみる。</p><small>アカウント設定・キャンペーン・広告グループ</small></div>
+<section id="section-4" class="lesson-section lesson--start">
+<header class="section-heading"><span class="section-number">04</span><div><p class="eyebrow">TRY · ログインしよう</p><h2>ログインして、アカウントの設定をする</h2></div></header>
+<p>仕事用のGoogleアカウントでログインします。まだGoogle広告を使ったことがない場合は、次の順に進みます。画面の順番や言葉は、変わることがあります。</p>
+<article class="howto-card"><span class="eyebrow">TRY · 手順</span><h3>最初の登録を進めよう</h3><p class="howto-lead">会社名、ホームページのURL、お支払い方法を手元に用意します。</p>
+<ol class="steps">
+<li><span>01</span><div>Google広告のホームページから、仕事用のGoogleアカウントでログインする</div></li>
+<li><span>02</span><div>会社名（お店の名前）と、ホームページのURLを入力する</div></li>
+<li><span>03</span><div>ほかのアカウントとのリンクをすすめられたら、必要なものだけ選ぶ（あとからでもよい）</div></li>
+<li><span>04</span><div><strong>キャンペーンを作らずにアカウントを作成する</strong>選択肢があれば選ぶ（キャンペーンは、セクション05で落ち着いて作る）</div></li>
+<li><span>05</span><div>請求先の国、タイムゾーン、通貨を確かめる</div></li>
+<li><span>06</span><div>お支払い方法を入力し、内容を確かめてから送信する</div></li>
+</ol>
+</article>
+<div class="capture-pending"><span class="eyebrow">IMAGE · 画像を入れる場所</span><p>最初の登録の途中で、キャンペーンを作らずにアカウントを作成する選択肢が出ている画面。選ぶ場所に番号を付ける</p><small>assets/d07-02_s04_signup.png</small></div>
+<aside class="note"><strong>⚠️ 注意：タイムゾーンと通貨は、あとから変えられません</strong><p>日本のお店なら、日本時間（GMT+09:00）と日本円（JPY）になっているかを確かめます。間違えると、新しいアカウントを作り直すことになります。</p></aside>
+<div class="capture-pending"><span class="eyebrow">IMAGE · 画像を入れる場所</span><p>お支払い情報の入力画面。請求先の国、タイムゾーン、通貨の場所に番号を付ける</p><small>assets/d07-02_s04_billing.png</small></div>
+<details><summary>補足：少額の請求が表示された<span aria-hidden="true">＋</span></summary><div class="detail-body"><p>カードの確認のため、一時的な請求が表示される場合があります。通常は1週間以内に取り消されます。また、少額の前払いを求められる場合もあり、その分はあとの広告費に使われます。</p></div></details>
+<details><summary>補足：「広告主様の適格性確認」の案内が来た<span aria-hidden="true">＋</span></summary><div class="detail-body"><p>広告主がだれなのかを、Googleが確認する手続きです。必要な作業と期限は、通知やメールで案内されます。期限までに終わらないと、広告が出せなくなることがあるので、早めに対応します。</p></div></details>
+<details><summary>補足：ほかの人にも操作してもらいたい<span aria-hidden="true">＋</span></summary><div class="detail-body"><p>パスワードは共有せず、1人ずつ「アクセス権」を付けます。権限には、すべて操作できる「管理者」、広告を編集できる「標準」、見るだけの「読み取り専用」などがあります。</p></div></details>
+
+</section>
+<section id="section-5" class="lesson-section lesson--read">
+<header class="section-heading"><span class="section-number">05</span><div><p class="eyebrow">TRY · キャンペーンを作ろう</p><h2>最初のキャンペーンを、下書きで作る</h2></div></header>
+<p>最初は、検索した人に文章の広告を見せる<strong>「検索」キャンペーン</strong>で練習します。ほかの種類は、D07-04で学びます。</p>
+<article class="howto-card"><span class="eyebrow">TRY · 手順</span><h3>キャンペーンの設定を進めよう</h3><p class="howto-lead">D07-01で作った「広告の計画メモ」を見ながら進めます。</p>
+<ol class="steps">
+<li><span>01</span><div>「キャンペーン」メニューを開き、「＋」から「新しいキャンペーン」を選ぶ</div></li>
+<li><span>02</span><div>計画メモの目的に合う目標を選ぶ（例：注文を増やしたいなら「販売促進」）</div></li>
+<li><span>03</span><div>キャンペーンの種類で「検索」を選ぶ</div></li>
+<li><span>04</span><div>コンバージョン目標が表示されたら、内容だけ確かめて「続行」する（設定はD07-03で行う）</div></li>
+<li><span>05</span><div>あとで見て分かるキャンペーン名を付ける（例：検索_焼き菓子ギフト）</div></li>
+<li><span>06</span><div>地域と言語を選ぶ（地域の初期設定が広すぎないか確かめる）</div></li>
+<li><span>07</span><div>内容を確かめて「保存して次へ」を選ぶ</div></li>
+</ol>
+</article>
+<div class="capture-pending"><span class="eyebrow">IMAGE · 画像を入れる場所</span><p>新しいキャンペーンの作成画面。目標を選ぶ場所と、「検索」を選ぶ場所に番号を付ける</p><small>assets/d07-02_s05_campaign.png</small></div>
+<div class="table-scroll"><table class="data-table"><thead><tr><th>迷いやすい設定</th><th>意味</th><th>最初の考え方</th></tr></thead><tbody><tr><td>Google 検索パートナー</td><td>Google検索以外の、提携する検索サイトにも広告を出す</td><td>出す場所をGoogle検索にしぼりたいなら、オフにする</td></tr><tr><td>ディスプレイ ネットワーク</td><td>検索結果以外の、いろいろなサイトにも広告を出すことがある</td><td>検索した人だけに見せたいなら、オフにする</td></tr><tr><td>入札単価</td><td>何を増やすことを重視して、クリックにかける金額を調整するか</td><td>計測の準備ができるまでは仮で進め、公開する前に見直す</td></tr></tbody></table></div>
+<aside class="note"><strong>💡 ワンポイント：変更は、下書きとして自動で保存されます</strong><p>途中でやめても、キャンペーンのページから「再開」できます。分からない項目があったら、画面の名前をメモして、いったん止めても大丈夫です。</p></aside>
+
+</section>
+<section id="section-6" class="lesson-section lesson--reference">
+<header class="section-heading"><span class="section-number">06</span><div><p class="eyebrow">TRY · 広告グループを作ろう</p><h2>広告グループと広告を、仮で入れる</h2></div></header>
+<p>続けて、広告グループを1つだけ作ります。ここで入れるキーワードと広告は<strong>仮</strong>です。くわしい作り方は、D07-05で学びます。</p>
+<article class="howto-card"><span class="eyebrow">TRY · 手順</span><h3>広告グループを1つ作ろう</h3><p class="howto-lead">テーマは1つにしぼります。</p>
+<ol class="steps">
+<li><span>01</span><div>テーマが分かる広告グループ名を付ける（例：誕生日ギフト）</div></li>
+<li><span>02</span><div>そのテーマで検索されそうな言葉を、1行に1つずつ、3〜5個入れる</div></li>
+<li><span>03</span><div>広告をクリックしたときに開くページのURLを入れる</div></li>
+<li><span>04</span><div>見出しと説明文を、画面の案内に沿って仮で入れる</div></li>
+<li><span>05</span><div>1日の予算を入れる（計画メモの金額。例：987円）</div></li>
+</ol>
+</article>
+<div class="capture-pending"><span class="eyebrow">IMAGE · 画像を入れる場所</span><p>広告グループの設定画面。広告グループ名とキーワードを入れる場所に番号を付ける</p><small>assets/d07-02_s06_adgroup.png</small></div>
+<aside class="note"><strong>⚠️ 注意：1つの広告グループに、何でも入れない</strong><p>「誕生日」「内祝い」「お中元」を1つにまとめると、どの検索にも合わない文章になりやすくなります。まず1つのテーマで作り、必要になったら増やします。</p></aside>
+
+</section>
+<section id="section-7" class="lesson-section lesson--read">
+<header class="section-heading"><span class="section-number">07</span><div><p class="eyebrow">CHECK · 確かめよう</p><h2>公開の前で、止める</h2></div></header>
+<p>最後に、確認の画面が出ます。ここで<strong>「公開」は、まだ押しません</strong>。公開すると審査に進み、通ると広告が出て、料金がかかるようになります。</p>
+<div class="check-list"><label><input type="checkbox" class="goal-check"><span>アカウント：タイムゾーンが日本時間、通貨が日本円</span></label><label><input type="checkbox" class="goal-check"><span>キャンペーン：目標・地域・1日の予算が、計画メモと合っている</span></label><label><input type="checkbox" class="goal-check"><span>広告グループ：テーマが1つにしぼられている</span></label><label><input type="checkbox" class="goal-check"><span>広告：開くページのURLが正しい</span></label><label><input type="checkbox" class="goal-check"><span>「公開」を押さず、下書きに残っている</span></label></div>
+<div class="table-scroll"><table class="data-table"><thead><tr><th>状態</th><th>広告は出る？</th><th>どんなとき？</th></tr></thead><tbody><tr><td>下書き</td><td>出ない</td><td>まだ公開していない。続きから再開できる</td></tr><tr><td>有効</td><td>審査に通ると出る</td><td>公開したあと。クリックされると料金がかかる</td></tr><tr><td>一時停止</td><td>出ない</td><td>公開したあとに、いったん止めたいとき。あとで再開できる</td></tr></tbody></table></div>
+<aside class="note"><strong>💡 現場のワンポイント：難しいところは、MOREに相談できます</strong><p>設定は、基本的にお客様ご自身で進めます。難しい部分は、MOREの支援プランでお手伝いします。</p></aside>
+<details><summary>間違えて「公開」を押してしまった<span aria-hidden="true">＋</span></summary><div class="detail-body"><p>あわてずに、キャンペーンの一覧で状態を「一時停止」に変えます。止めている間は、広告は出ません。停止するまでにクリックされた分の料金は、かかる場合があります。</p></div></details>
+
+</section>
+<div class="chapter-marker"><span>03 / PRACTICE</span><p>自社の形を、考える。</p><small>AI活用・自主実習・確認テスト</small></div>
+<section id="section-8" class="lesson-section lesson--reference">
+<header class="section-heading"><span class="section-number">08</span><div><p class="eyebrow">TRY · AIを活用しよう</p><h2>AIに構成の案を作ってもらう</h2></div></header>
+<p>【　】の中を自社の内容に置き換えて、AIに貼り付けます。</p>
+<pre class="prompt-box" id="prompt">あなたは中小企業のWeb広告の相談役です。
+Google広告の「検索」キャンペーンを初めて作ります。
+次の情報をもとに、構成の案を作ってください。
+
+【商品・サービス】
+【広告の目的（何を・いつまでに・いくつ）】
+【1日の予算】　　　円
+【お客様の地域】
+【お客様が探しているときの状況や悩み】
+
+出力してほしいもの：
+1. キャンペーン名と、キャンペーンで決めること（目的・予算・地域）
+2. 広告グループの案を2つまで（テーマと、分ける理由）
+3. 広告グループごとのキーワードの案（5つずつ）
+4. 最初に作るなら、どちらの広告グループがよいかと、その理由
+5. 足りない情報があれば、先に質問する
+専門用語には、かっこ書きで短い説明を付けてください。</pre>
+<button type="button" class="primary-button" id="copy">指示文をコピー</button>
+<aside class="note"><strong>⚠️ 注意：入力しない情報</strong><p>パスワード、カード番号、お客様の名前や連絡先は入力しないでください。AIの案は、自社の商品や地域に合っているか、必ず自分で確かめます。</p></aside>
+
+</section>
+<section id="section-9" class="lesson-section lesson--practice">
+<header class="section-heading"><span class="section-number">09</span><div><p class="eyebrow">TRY · 自分の力で実習</p><h2>整体院「ひだまり」の構成を考えよう</h2></div></header>
+<div class="assignment"><span class="eyebrow">YOUR FIRST CAMPAIGN</span><h3>紙に、箱の中の箱を書いてみる。</h3><p>架空の整体院です。情報を読んで、キャンペーンと広告グループの形を考えましょう。</p>
+<div class="table-scroll"><table class="data-table"><thead><tr><th>項目</th><th>内容</th></tr></thead><tbody><tr><td>目的</td><td>3か月後までに、広告からの新規予約を月5人</td></tr><tr><td>月の広告費</td><td>30,000円</td></tr><tr><td>お客様の地域</td><td>お店から車で20分くらいまで</td></tr><tr><td>よくある相談</td><td>肩こり、腰痛</td></tr><tr><td>ホームページ</td><td>肩こりのページ、腰痛のページ、予約ページがある</td></tr></tbody></table></div>
+<h4>やること</h4><div class="check-list"><label><input type="checkbox" class="practice-check"><span>キャンペーン名、目的、1日の予算、地域を書く</span></label><label><input type="checkbox" class="practice-check"><span>広告グループを2つに分け、テーマを書く</span></label><label><input type="checkbox" class="practice-check"><span>広告グループごとに、キーワードを3つ書く</span></label><label><input type="checkbox" class="practice-check"><span>広告グループごとに、開くページを書く</span></label></div>
+</div>
+<details><summary>模範解答を見る<span aria-hidden="true">＋</span></summary><div class="detail-body"><p><strong>キャンペーン：</strong>「検索_新規予約」。目的は新規予約、1日の予算は30,000円÷30.4＝約987円。地域は、お店の周辺にしぼります。</p><p><strong>広告グループ1「肩こり」：</strong>「肩こり 整体」「肩こり 整体 近く」「肩こり マッサージ」など。肩こりのページを開きます。</p><p><strong>広告グループ2「腰痛」：</strong>「腰痛 整体」「腰痛 整体 近く」「腰 痛い 整体」など。腰痛のページを開きます。</p><p><strong>考え方：</strong>目的・予算・地域は同じなので、キャンペーンは1つで足ります。悩みと見せたいページが違うので、広告グループを分けます。</p></div></details>
+<details><summary>評価の基準<span aria-hidden="true">＋</span></summary><div class="detail-body"><p>予算と地域をキャンペーンで決めているか／広告グループをテーマで分けているか／キーワードと、開くページのテーマがそろっているか。</p></div></details>
+
+</section>
+<section id="section-10" class="lesson-section lesson--read">
+<header class="section-heading"><span class="section-number">10</span><div><p class="eyebrow">CHECK · 確認テスト</p><h2>5問で確かめよう</h2></div></header>
+<form class="quiz" id="quiz">
+<fieldset data-answer="1" data-why="予算、地域、広告を出す場所は、キャンペーンで決めます。"><legend>Q1. 1日の予算を決めるのは、どの階層？</legend><label><input type="radio" name="q1" value="0"> <span>広告グループ</span></label><label><input type="radio" name="q1" value="1"> <span>キャンペーン</span></label><label><input type="radio" name="q1" value="2"> <span>キーワード</span></label></fieldset><fieldset data-answer="0" data-why="広告グループは、テーマごとにまとめる箱です。"><legend>Q2. 広告グループの役割は？</legend><label><input type="radio" name="q2" value="0"> <span>同じテーマのキーワードと広告をまとめる</span></label><label><input type="radio" name="q2" value="1"> <span>支払い方法を決める</span></label><label><input type="radio" name="q2" value="2"> <span>ログインする人を決める</span></label></fieldset><fieldset data-answer="2" data-why="タイムゾーンと通貨は、開設したあとに変えられません。"><legend>Q3. 最初の登録で、あとから変えられないのは？</legend><label><input type="radio" name="q3" value="0"> <span>キャンペーン名</span></label><label><input type="radio" name="q3" value="1"> <span>広告の文章</span></label><label><input type="radio" name="q3" value="2"> <span>タイムゾーンと通貨</span></label></fieldset><fieldset data-answer="0" data-why="予算と地域が同じでテーマだけが違うので、広告グループで分けます。"><legend>Q4. 「肩こり」と「腰痛」で、見せたいページが違います。予算と地域は同じです。どう分ける？</legend><label><input type="radio" name="q4" value="0"> <span>広告グループを2つに分ける</span></label><label><input type="radio" name="q4" value="1"> <span>アカウントを2つ作る</span></label><label><input type="radio" name="q4" value="2"> <span>分けずに全部まとめる</span></label></fieldset><fieldset data-answer="1" data-why="注文や問い合わせを数える準備ができてから、公開します。"><legend>Q5. 計測の準備がまだです。確認の画面まで進んだら、どうする？</legend><label><input type="radio" name="q5" value="0"> <span>すぐに公開する</span></label><label><input type="radio" name="q5" value="1"> <span>公開せず、下書きに残す</span></label><label><input type="radio" name="q5" value="2"> <span>アカウントを削除する</span></label></fieldset>
+<button type="submit" class="primary-button">答え合わせ</button><p id="score" aria-live="polite"></p>
+</form>
+<h3 class="subheading">今日の要点</h3>
+<ul><li>キャンペーンは、目的・予算・場所を決める箱</li><li>広告グループは、同じテーマのキーワードと広告をまとめる箱</li><li>タイムゾーンと通貨は、あとから変えられない</li><li>最初は、キャンペーン1つ・広告グループ1つでよい</li><li>計測の準備ができるまでは、公開せず下書きに残す</li></ul>
+</section>
+<div class="completion-area">
+<section class="review" id="review">
+<div class="section-label">CHECK</div>
+<h2>今日のチェック</h2>
+<p>できたことにチェックを入れましょう。まだできない項目は、もう一度教材で確認できます。</p>
+<div class="check-progress"><strong id="check-count" aria-live="polite">0 / 5 達成</strong><span>一つずつ、できることを増やそう。</span></div>
+<div class="check-list"><label><input type="checkbox" class="completion-check"><span>3つの階層を、自分の言葉で説明できる</span></label><label><input type="checkbox" class="completion-check"><span>タイムゾーンと通貨を確かめられる</span></label><label><input type="checkbox" class="completion-check"><span>自社のキャンペーンの形を書けた</span></label><label><input type="checkbox" class="completion-check"><span>下書きを作る手順が分かった</span></label><label><input type="checkbox" class="completion-check"><span>まだ「公開」を押さない理由が分かった</span></label></div>
+<p id="completion-message" role="status"></p>
+</section>
+</div>
+<footer class="lesson-footer"><button type="button" class="previous unavailable" data-lesson="D07-01 目的設定と予算の決め方">← 前のレッスン</button><button type="button" class="primary-button unavailable" data-lesson="D07-03 コンバージョン計測の設定">D07-03 <span>コンバージョン計測の設定 →</span></button></footer>
+<div class="page-footer"><span>Google広告×AI 講座</span><p>D07-02 ログインと最初のキャンペーン（v1・たたき台）<br>本教材はGoogle公式の教材ではありません。会社名と数値は、すべて学習用の架空のものです。<br>参考：<a href="https://support.google.com/google-ads/answer/6366720?hl=ja">アカウントの作成</a> ／ <a href="https://support.google.com/google-ads/answer/1704396?hl=ja">Google広告の構成</a> ／ <a href="https://support.google.com/google-ads/answer/2375404?hl=ja">広告グループの仕組み</a> ／ <a href="https://support.google.com/google-ads/answer/6324971?hl=ja">キャンペーンの作成</a> ／ <a href="https://support.google.com/google-ads/answer/9510373?hl=ja">検索キャンペーンの作成</a> ／ <a href="https://support.google.com/google-ads/answer/6318725?hl=ja">下書き</a> ／ <a href="https://support.google.com/google-ads/answer/9842104?hl=ja">タイムゾーンと通貨</a> ／ <a href="https://support.google.com/google-ads/answer/9978556?hl=ja">アクセス権</a> ／ <a href="https://support.google.com/adspolicy/answer/9703665?hl=ja">広告主様の適格性確認</a></p><a href="#top">ページ上部へ ↑</a></div>
+</div>
+</main>
+<button type="button" class="help-fab" id="help-fab" aria-haspopup="dialog" aria-controls="help-dialog"><span aria-hidden="true">?</span>困ったとき</button>
+<dialog id="help-dialog" class="help-dialog" aria-labelledby="help-dialog-title">
+<div class="help-dialog-heading"><h2 id="help-dialog-title">困ったときは</h2><button type="button" class="screen-close help-dialog-close">閉じる ×</button></div>
+<p>つまずいたら、まずはこちらを確認しましょう。閉じると、読んでいた場所に戻ります。</p>
+<div class="help-dialog-body"><details><summary>キャンペーンと広告グループの違いが分からない<span aria-hidden="true">＋</span></summary><div class="detail-body"><p>お金と場所を決めるのがキャンペーン、テーマを決めるのが広告グループです。セクション02の図に戻って確認します。</p></div></details><details><summary>途中で、分からない設定が出てきた<span aria-hidden="true">＋</span></summary><div class="detail-body"><p>画面の名前をメモして、いったん止めます。下書きは自動で保存されるので、あとから再開できます。</p></div></details><details><summary>「キャンペーンを作らずに作成する」が見つからない<span aria-hidden="true">＋</span></summary><div class="detail-body"><p>画面は変わることがあります。見つからないときは、最後の「送信」や「公開」を押さずにいったん止め、公式ヘルプの「アカウントの作成」を確認するか、MOREに相談します。そのまま送信すると、キャンペーンも作られることがあります。</p></div></details><details><summary>タイムゾーンや通貨を間違えた<span aria-hidden="true">＋</span></summary><div class="detail-body"><p>開設したあとは変えられません。広告を出す前に、正しい設定で新しいアカウントを作ります。</p></div></details><details><summary>指示文をコピーできない<span aria-hidden="true">＋</span></summary><div class="detail-body"><p>黒い枠の中の文章を選択して、Ctrl + C（Macは ⌘ + C）でコピーします。</p></div></details></div>
+</dialog>
+<dialog id="lesson-dialog" aria-labelledby="dialog-title"><button type="button" class="dialog-close" aria-label="閉じる">×</button><span class="eyebrow">COMING NEXT</span><h2 id="dialog-title">次のレッスン</h2><p>こちらのレッスンは、それぞれの教材を開いてください。</p><button type="button" class="primary-button dialog-dismiss">D07-02に戻る</button></dialog>
+</body>
+</html>
